@@ -307,8 +307,8 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                       </div>
                       <ul style={{ color: "rgba(245, 245, 247, 0.78)", fontSize: "0.82rem", lineHeight: 1.6, paddingLeft: "1.25rem", margin: 0, display: "flex", flexDirection: "column", gap: "0.25rem" }}>
                         <li>Designed an advanced thermal imaging system for precise temperature measurement across different zones within a room.</li>
-                        <li>Developed an intelligent air conditioning control system utilizing real-time temperature data, optimizing AC energy consumption by up to 20% based on real-time data.</li>
-                        <li>Designed and developed a web application enabling seamless data transmission, providing users with intuitive tools to monitor temperatures and adjust settings effortlessly.</li>
+                        <li>Developed an automated air conditioning control system utilizing real-time temperature data, optimizing AC energy consumption by up to 20% based on real-time data.</li>
+                        <li>Designed and developed a web application enabling real-time data transmission, providing users with intuitive tools to monitor temperatures and adjust settings.</li>
                       </ul>
                     </div>
                   </div>
