@@ -3,19 +3,25 @@
 import { useState, useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence, animate, useScroll, useSpring } from "framer-motion";
+import { useLanguage } from "../context/LanguageContext";
 
-const navLinks = [
-  { label: "Education", href: "#education", accent: "#A5A1F5", isRoute: false },
-  { label: "Experience", href: "#experience", accent: "#F49B8B", isRoute: false },
-  { label: "Freelance", href: "#freelance", accent: "#7CE8FF", isRoute: false },
-  { label: "Skills", href: "#skills", accent: "#F7C46C", isRoute: false },
-  { label: "GitHub", href: "#github", accent: "#CBEF6C", isRoute: false },
+const navLinkMeta = [
+  { key: "education" as const, href: "#education", accent: "#A5A1F5", isRoute: false },
+  { key: "experience" as const, href: "#experience", accent: "#F49B8B", isRoute: false },
+  { key: "freelance" as const, href: "#freelance", accent: "#7CE8FF", isRoute: false },
+  { key: "skills" as const, href: "#skills", accent: "#F7C46C", isRoute: false },
+  { key: "github" as const, href: "#github", accent: "#CBEF6C", isRoute: false },
 ];
 
 export default function Navbar() {
+  const { lang, setLang, t } = useLanguage();
   const pathname = usePathname();
   const router = useRouter();
   const isHome = pathname === "/";
+  const navLinks = navLinkMeta.map((item) => ({
+    ...item,
+    label: t.nav[item.key],
+  }));
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -42,7 +48,7 @@ export default function Navbar() {
 
       const scrollOffset = window.scrollY + 220;
       let current = "";
-      for (const link of navLinks) {
+      for (const link of navLinkMeta) {
         if (link.isRoute) continue;
         const id = link.href.replace("#", "");
         const el = document.getElementById(id);
@@ -364,8 +370,54 @@ export default function Navbar() {
               </div>
             )}
 
-            {/* Right Side: Contact Button or Mobile Toggle */}
-            <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexShrink: 0 }}>
+            {/* Right Side: Language Toggle + Contact Button or Mobile Toggle */}
+            <div style={{ display: "flex", alignItems: "center", gap: isMobile ? "0.45rem" : "0.65rem", flexShrink: 0 }}>
+              {/* Compact ID / EN Language Switcher */}
+              <div
+                role="group"
+                aria-label={t.nav.switchLangAria}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  background: "rgba(255, 255, 255, 0.04)",
+                  border: "1px solid rgba(255, 255, 255, 0.12)",
+                  borderRadius: 9999,
+                  padding: "3px",
+                  gap: "2px",
+                }}
+              >
+                {(["id", "en"] as const).map((code) => {
+                  const active = lang === code;
+                  return (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() => setLang(code)}
+                      aria-pressed={active}
+                      className="font-condensed"
+                      style={{
+                        background: active ? "rgba(203, 239, 108, 0.18)" : "transparent",
+                        color: active ? "#CBEF6C" : "rgba(245, 245, 247, 0.58)",
+                        border: active
+                          ? "1px solid rgba(203, 239, 108, 0.45)"
+                          : "1px solid transparent",
+                        borderRadius: 9999,
+                        padding: isMobile ? "4px 8px" : "4px 10px",
+                        minHeight: isMobile ? 32 : 28,
+                        fontSize: "0.72rem",
+                        fontWeight: 700,
+                        letterSpacing: "0.06em",
+                        textTransform: "uppercase",
+                        cursor: "pointer",
+                        transition: "all 0.2s ease",
+                      }}
+                    >
+                      {code.toUpperCase()}
+                    </button>
+                  );
+                })}
+              </div>
+
               {!isMobile && (
                 <motion.a
                   href={isHome ? "#contact" : "/#contact"}
@@ -391,7 +443,7 @@ export default function Navbar() {
                     boxShadow: "0 4px 16px rgba(0, 0, 0, 0.35)",
                   }}
                 >
-                  Contact Me
+                  {t.nav.contactMe}
                 </motion.a>
               )}
 
@@ -400,7 +452,7 @@ export default function Navbar() {
                   id="mobile-menu-toggle"
                   type="button"
                   onClick={() => setMobileOpen(!mobileOpen)}
-                  aria-label="Toggle mobile menu"
+                  aria-label={t.nav.toggleMenu}
                   aria-expanded={mobileOpen}
                   whileTap={{ scale: 0.92 }}
                   style={{
@@ -531,7 +583,7 @@ export default function Navbar() {
                     boxShadow: "0 4px 16px rgba(203, 239, 108, 0.25)",
                   }}
                 >
-                  Contact Me
+                  {t.nav.contactMe}
                 </a>
               </div>
             </motion.div>

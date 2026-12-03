@@ -2,100 +2,34 @@
 
 import { motion } from "framer-motion";
 import TiltCard from "./TiltCard";
+import { useLanguage } from "../context/LanguageContext";
 
-const education = {
-  id: "edu-its",
-  institution: "Institut Teknologi Sepuluh Nopember",
-  shortName: "ITS",
-  location: "Surabaya, East Java",
-  degree: "Diploma 4 (D4) of Automation Electrical Engineering",
-  gpa: "3.51",
-  gpaMax: "4.00",
-  period: "July 2022 – Sep 2026",
-  yearSpan: "2022–2026",
-  status: "Ongoing",
-  highlights: [
-    "Industrial Automation, PLC Programming, and SCADA Systems",
-    "Machine Learning & Deep Learning for Industrial Applications",
-    "Embedded Systems, Microcontroller, and IoT",
-    "Thesis: Quality Prediction System Using LSTM Autoencoders",
-  ],
-  relevantCourses: [
-    "Industrial Automation",
-    "PLC & HMI",
-    "Machine Learning",
-    "Embedded Systems",
-    "Control Systems",
-    "Signal Processing",
-    "Industrial IoT",
-    "Digital Electronics",
-  ],
-};
-
-const researchProjects = [
+const researchAccentStyles = [
   {
-    id: "research-arsy",
-    index: "01",
-    title: "Development ARSY B MK II",
-    subtitle: "PT PERTAMINA Trans Kontinental (Remote Controlled Buoy)",
     accentColor: "#A5A1F5",
     accentBg: "rgba(165, 161, 245, 0.12)",
     accentBorder: "rgba(165, 161, 245, 0.34)",
-    tags: ["3D Printing", "Computer Vision", "Embedded Systems", "RC Systems"],
-    highlights: [
-      {
-        text: "Re-designed and built a more ergonomic and feature-upgraded Remote Controller using 3D printing, reducing remote controller weight by 30%.",
-        badge: "-30% Weight",
-      },
-      { text: "Maintenance of the ARSY B MARK II's hull and propulsion mechanism." },
-      { text: "Integrated a vision camera feature to facilitate more precise control." },
-      { text: "Added an automatic return-to-home feature for efficient navigation." },
-    ],
   },
   {
-    id: "research-shms",
-    index: "02",
-    title: "Building Structural Health Monitoring System",
-    subtitle: "Real-time structural anomaly detection & early warning platform",
     accentColor: "#7CE8FF",
     accentBg: "rgba(124, 232, 255, 0.1)",
     accentBorder: "rgba(124, 232, 255, 0.32)",
-    tags: ["Laravel", "ReactJS", "Socket.IO", "3D Printing", "IoT Sensors", "Real-time"],
-    highlights: [
-      {
-        text: "Developed a monitoring framework for collection and real-time analysis of structural data, detecting 95% of structural anomalies during initial testing.",
-        badge: "95% Detection Rate",
-      },
-      { text: "Implemented an early warning system to notify relevant stakeholders of potential structural issues." },
-      {
-        text: "Developed a responsive website using Laravel, ReactJS, and Socket.IO enabling real-time monitoring with latency as low as 200 ms.",
-        badge: "< 200ms Latency",
-      },
-      { text: "Designed custom 3D-printed enclosures for all sensors to ensure precision, functionality, and durability." },
-    ],
   },
   {
-    id: "research-hvac",
-    index: "03",
-    title: "CCTV Thermal for Automation HVAC",
-    subtitle: "Heating, Ventilation, and Air Conditioning thermal control",
     accentColor: "#F7C46C",
     accentBg: "rgba(247, 196, 108, 0.1)",
     accentBorder: "rgba(247, 196, 108, 0.32)",
-    tags: ["Thermal Imaging", "Computer Vision", "Web App", "HVAC", "IoT", "Energy Optimization"],
-    highlights: [
-      { text: "Designed a thermal imaging system for precise temperature measurement across different zones within a room." },
-      {
-        text: "Developed an air conditioning control system utilizing real-time temperature data, optimizing AC energy consumption by up to 20%.",
-        badge: "-20% Energy",
-      },
-      { text: "Built a web application for real-time temperature monitoring and zone setpoint adjustments." },
-    ],
   },
 ];
 
 export default function EducationSection() {
+  const { t } = useLanguage();
+  const ed = t.education;
   const gpaPercent = (3.51 / 4.0) * 100;
+  const researchProjects = ed.researchProjects.map((proj, idx) => ({
+    ...proj,
+    ...researchAccentStyles[idx],
+  }));
 
   return (
     <section
@@ -136,7 +70,7 @@ export default function EducationSection() {
               marginBottom: "0.65rem",
             }}
           >
-            Academic Foundation
+            {ed.eyebrow}
           </span>
           <h2
             className="font-display"
@@ -147,7 +81,7 @@ export default function EducationSection() {
               lineHeight: 1.12,
             }}
           >
-            Education &amp; <span style={{ color: "#A5A1F5" }}>Research</span>
+            {ed.titleStart} <span style={{ color: "#A5A1F5" }}>{ed.titleAccent}</span>
           </h2>
           <p
             style={{
@@ -159,7 +93,7 @@ export default function EducationSection() {
               marginRight: "auto",
             }}
           >
-            Automation Electrical Engineering coursework and applied campus research.
+            {ed.subtitle}
           </p>
         </motion.div>
 
@@ -228,17 +162,17 @@ export default function EducationSection() {
                     letterSpacing: "0.06em",
                   }}
                 >
-                  {education.shortName}
+                  {ed.shortName}
                 </div>
                 <div>
                   <h3
                     className="font-display"
                     style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "1.12rem", lineHeight: 1.25 }}
                   >
-                    {education.institution}
+                    {ed.institution}
                   </h3>
                   <div style={{ color: "rgba(245, 245, 247, 0.58)", fontSize: "0.78rem", marginTop: 4 }}>
-                    {education.location}
+                    {ed.location}
                   </div>
                 </div>
               </div>
@@ -258,7 +192,7 @@ export default function EducationSection() {
                     whiteSpace: "nowrap",
                   }}
                 >
-                  {education.period}
+                  {ed.period}
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   <span
@@ -271,7 +205,7 @@ export default function EducationSection() {
                     }}
                   />
                   <span style={{ color: "#CBEF6C", fontSize: "0.72rem", fontWeight: 600 }}>
-                    {education.status}
+                    {ed.status}
                   </span>
                 </div>
               </div>
@@ -292,13 +226,13 @@ export default function EducationSection() {
                 }}
               >
                 <span style={{ color: "#F5F5F7", fontWeight: 600, fontSize: "0.98rem" }}>
-                  {education.degree}
+                  {ed.degree}
                 </span>
                 <span
                   className="font-display"
                   style={{ color: "rgba(165, 161, 245, 0.5)", fontWeight: 800, fontSize: "0.95rem" }}
                 >
-                  {education.yearSpan}
+                  {ed.yearSpan}
                 </span>
               </div>
 
@@ -331,7 +265,7 @@ export default function EducationSection() {
                       marginBottom: 6,
                     }}
                   >
-                    Cumulative GPA
+                    {ed.gpaLabel}
                   </div>
                   <div style={{ display: "flex", alignItems: "baseline", gap: "0.45rem" }}>
                     <span
@@ -344,10 +278,10 @@ export default function EducationSection() {
                         textShadow: "0 0 24px rgba(165, 161, 245, 0.35)",
                       }}
                     >
-                      {education.gpa}
+                      3.51
                     </span>
                     <span style={{ color: "rgba(245, 245, 247, 0.65)", fontSize: "0.85rem", fontWeight: 600 }}>
-                      / {education.gpaMax}
+                      / 4.00
                     </span>
                   </div>
                   <div
@@ -372,7 +306,7 @@ export default function EducationSection() {
                     />
                   </div>
                   <div style={{ color: "rgba(245, 245, 247, 0.52)", fontSize: "0.7rem", marginTop: 8 }}>
-                    {gpaPercent.toFixed(0)}% of maximum scale
+                    {ed.gpaScalePrefix}{gpaPercent.toFixed(0)}{ed.gpaScaleSuffix}
                   </div>
                 </div>
 
@@ -389,9 +323,9 @@ export default function EducationSection() {
                       marginBottom: 4,
                     }}
                   >
-                    Key Focus Areas
+                    {ed.keyFocusLabel}
                   </div>
-                  {education.highlights.map((item, i) => (
+                  {ed.highlights.map((item, i) => (
                     <motion.div
                       key={i}
                       initial={{ opacity: 0, x: -10 }}
@@ -439,10 +373,10 @@ export default function EducationSection() {
                     marginBottom: 10,
                   }}
                 >
-                  Relevant Coursework
+                  {ed.relevantCourseworkLabel}
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem" }}>
-                  {education.relevantCourses.map((course) => (
+                  {ed.relevantCourses.map((course) => (
                     <span
                       key={course}
                       className="tag-pill"
@@ -485,7 +419,7 @@ export default function EducationSection() {
               textTransform: "uppercase",
             }}
           >
-            Campus Research Projects
+            {ed.campusResearchHeader}
           </span>
           <div style={{ flex: 1, height: 1, background: "linear-gradient(to left, transparent, rgba(165,161,245,0.28))" }} />
         </motion.div>
@@ -557,9 +491,9 @@ export default function EducationSection() {
                 {/* Highlight */}
                 <div style={{ padding: "0 1.25rem", flex: 1 }}>
                   <p style={{ color: "rgba(245, 245, 247, 0.7)", fontSize: "0.8rem", lineHeight: 1.68 }}>
-                    {project.highlights[0]?.text}
+                    {project.highlightText}
                   </p>
-                  {project.highlights[0]?.badge && (
+                  {project.badge && (
                     <span
                       className="font-condensed"
                       style={{
@@ -576,7 +510,7 @@ export default function EducationSection() {
                         letterSpacing: "0.06em",
                       }}
                     >
-                      {project.highlights[0].badge}
+                      {project.badge}
                     </span>
                   )}
                 </div>
