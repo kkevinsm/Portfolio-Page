@@ -10,6 +10,7 @@ interface PortfolioItem {
   serial: string;
   editionLabel: string;
   title: string;
+  subtitle?: string;
   url: string;
   href: string | null;
   type: string;
@@ -33,7 +34,7 @@ const portfolioItems: PortfolioItem[] = [
     id: "fl-safari",
     serial: "01",
     editionLabel: "1ST CLIENT PROJECT",
-    title: "Safari Karya Maju",
+    title: "PT. Safari Karya Maju",
     url: "safarikaryamaju.id",
     href: "https://safarikaryamaju.id",
     type: "Company Profile",
@@ -86,6 +87,7 @@ const portfolioItems: PortfolioItem[] = [
     serial: "03",
     editionLabel: "3RD INDUSTRIAL APP",
     title: "Production Monitoring",
+    subtitle: "(PT. Sharp Electronics Indonesia)",
     url: "realtime-mes-production-dashboard",
     href: "https://realtime-mes-production-dashboard-production.up.railway.app",
     type: "Industrial Dashboard",
@@ -450,12 +452,27 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                   {item.title}
                 </h3>
 
+                {item.subtitle && (
+                  <p
+                    style={{
+                      color: "rgba(255, 255, 255, 0.88)",
+                      fontSize: "0.72rem",
+                      fontWeight: 600,
+                      lineHeight: 1.2,
+                      marginTop: "0.25rem",
+                      letterSpacing: "0.01em",
+                    }}
+                  >
+                    {item.subtitle}
+                  </p>
+                )}
+
                 {/* Thin White Divider */}
                 <div
                   style={{
                     height: 1,
                     background: "rgba(255, 255, 255, 0.52)",
-                    marginTop: "0.7rem",
+                    marginTop: item.subtitle ? "0.5rem" : "0.7rem",
                     marginBottom: "0.65rem",
                   }}
                 />
@@ -809,6 +826,20 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                 >
                   {item.title}
                 </h3>
+
+                {item.subtitle && (
+                  <p
+                    style={{
+                      color: "rgba(255, 255, 255, 0.84)",
+                      fontSize: "0.64rem",
+                      fontWeight: 600,
+                      lineHeight: 1.2,
+                      marginTop: "0.15rem",
+                    }}
+                  >
+                    {item.subtitle}
+                  </p>
+                )}
 
                 {/* Thin Divider */}
                 <div
