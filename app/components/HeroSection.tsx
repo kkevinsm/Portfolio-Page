@@ -25,6 +25,12 @@ const codeLines = [
   { type: "indent2", content: "    optimizer.zero_grad(); loss.backward()" },
 ];
 
+const heroStats = [
+  { stat: "3+", label: "Years", sub: "Academic & Hands-on", accent: "#CBEF6C" },
+  { stat: "5+", label: "Projects", sub: "Systems & Web Built", accent: "#A5A1F5" },
+  { stat: "2", label: "Stints", sub: "Industry Internships", accent: "#F7C46C" },
+];
+
 export default function HeroSection() {
   const [isCvModalOpen, setIsCvModalOpen] = useState(false);
 
@@ -32,42 +38,55 @@ export default function HeroSection() {
     <section
       id="overview"
       className="bg-hero"
-      style={{ minHeight: "100vh", display: "flex", alignItems: "center", paddingTop: "6rem", paddingBottom: "4rem", position: "relative", overflow: "hidden" }}
+      style={{
+        minHeight: "100vh",
+        display: "flex",
+        alignItems: "center",
+        paddingTop: "6.5rem",
+        paddingBottom: "4.5rem",
+        position: "relative",
+        overflow: "hidden",
+      }}
     >
-      {/* Background orbs */}
+      {/* Thermal / Spectral Aura Ring & Orbs */}
       <div style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" }}>
         <div
           style={{
             position: "absolute",
-            top: "25%",
-            left: "-8rem",
-            width: "24rem",
-            height: "24rem",
-            background: "rgba(73,135,164,0.12)",
+            top: "-10rem",
+            right: "-8rem",
+            width: "34rem",
+            height: "34rem",
             borderRadius: "50%",
-            filter: "blur(80px)",
+            background:
+              "radial-gradient(circle, rgba(203,239,108,0.16) 0%, rgba(255,92,64,0.16) 38%, rgba(88,101,242,0.14) 68%, transparent 80%)",
+            filter: "blur(68px)",
           }}
         />
         <div
           style={{
             position: "absolute",
-            bottom: "25%",
-            right: "-8rem",
-            width: "20rem",
-            height: "20rem",
-            background: "rgba(211,235,249,0.06)",
+            bottom: "-10rem",
+            left: "-8rem",
+            width: "32rem",
+            height: "32rem",
             borderRadius: "50%",
-            filter: "blur(80px)",
+            background:
+              "radial-gradient(circle, rgba(124,232,255,0.16) 0%, rgba(165,161,245,0.2) 45%, rgba(203,239,108,0.08) 72%, transparent 82%)",
+            filter: "blur(74px)",
           }}
         />
       </div>
 
-      <div className="section-container hero-grid" style={{ paddingTop: "2rem", paddingBottom: "2rem" }}>
+      <div
+        className="section-container hero-grid"
+        style={{ paddingTop: "2rem", paddingBottom: "2rem", position: "relative", zIndex: 1 }}
+      >
         {/* Left Column */}
         <motion.div
-          initial={{ opacity: 0, y: 30, filter: "blur(20px)" }}
+          initial={{ opacity: 0, y: 28, filter: "blur(16px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           style={{ display: "flex", flexDirection: "column", gap: "1.75rem" }}
         >
           {/* Greeting Badge */}
@@ -76,29 +95,50 @@ export default function HeroSection() {
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: 8,
-                background: "rgba(255,255,255,0.05)",
+                gap: 10,
+                background: "rgba(18, 18, 22, 0.82)",
                 backdropFilter: "blur(12px)",
-                border: "1px solid rgba(73,135,164,0.35)",
-                color: "#D3EBF9",
-                fontSize: "0.85rem",
-                padding: "8px 18px",
-                borderRadius: 999,
-                fontWeight: 500,
+                border: "1px solid rgba(203, 239, 108, 0.38)",
+                color: "#CBEF6C",
+                fontSize: "0.82rem",
+                padding: "7px 18px",
+                borderRadius: 9999,
+                fontWeight: 600,
+                letterSpacing: "0.01em",
+                boxShadow: "0 0 24px -6px rgba(203, 239, 108, 0.28)",
               }}
             >
-              👋 Hi, I am Kevin Safrisal Maulana
+              <span
+                style={{
+                  width: 8,
+                  height: 8,
+                  borderRadius: "50%",
+                  background: "#CBEF6C",
+                  boxShadow: "0 0 10px #CBEF6C",
+                  display: "inline-block",
+                }}
+              />
+              Hi, I am Kevin Safrisal Maulana
             </span>
           </div>
 
-          {/* Headline */}
-          <h1 style={{ fontSize: "clamp(2.2rem, 5vw, 3.5rem)", fontWeight: 800, color: "white", lineHeight: 1.2 }}>
+          {/* Headline — Bold Extended Display */}
+          <h1
+            className="font-display"
+            style={{
+              fontSize: "clamp(2.35rem, 5vw, 3.85rem)",
+              fontWeight: 800,
+              color: "#F5F5F7",
+              lineHeight: 1.08,
+              letterSpacing: "-0.035em",
+            }}
+          >
             Bridging{" "}
-            <span style={{ color: "#D3EBF9" }}>industrial</span>{" "}
+            <span style={{ color: "#CBEF6C" }}>industrial</span>{" "}
             automation with{" "}
             <span
               style={{
-                backgroundImage: "linear-gradient(to right, #4987A4, #D3EBF9)",
+                backgroundImage: "linear-gradient(95deg, #A5A1F5 0%, #7CE8FF 52%, #CBEF6C 100%)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",
@@ -110,26 +150,35 @@ export default function HeroSection() {
           </h1>
 
           {/* Sub-headline */}
-          <p style={{ color: "rgba(255,255,255,0.6)", fontSize: "1.05rem", lineHeight: 1.7, maxWidth: "32rem" }}>
+          <p
+            style={{
+              color: "rgba(245, 245, 247, 0.72)",
+              fontSize: "1.02rem",
+              lineHeight: 1.72,
+              maxWidth: "33rem",
+            }}
+          >
             PLC programming meets responsive digital interfaces and data-driven
             systems. Building intelligent solutions that bridge OT and IT worlds.
           </p>
 
-          {/* CTA Buttons */}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+          {/* CTA Buttons — Wrapped Solid Pill + Minimalist Outline Pill */}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.9rem" }}>
             <motion.a
-              href="#projects"
+              href="#freelance"
               id="view-projects-btn"
-              whileHover={{ scale: 1.05, boxShadow: "0 0 25px rgba(73,135,164,0.5)" }}
-              whileTap={{ scale: 0.98 }}
+              whileHover={{ scale: 1.04, boxShadow: "0 0 28px rgba(203, 239, 108, 0.45)" }}
+              whileTap={{ scale: 0.97 }}
               style={{
-                background: "#4987A4",
-                color: "white",
-                fontWeight: 600,
-                padding: "12px 28px",
-                borderRadius: 999,
+                background: "#FFFFFF",
+                color: "#121212",
+                fontWeight: 700,
+                padding: "13px 30px",
+                borderRadius: 9999,
                 textDecoration: "none",
                 fontSize: "0.9rem",
+                letterSpacing: "-0.01em",
+                boxShadow: "0 10px 26px rgba(0, 0, 0, 0.4)",
               }}
             >
               View Projects
@@ -137,16 +186,20 @@ export default function HeroSection() {
             <motion.button
               id="download-cv-btn"
               onClick={() => setIsCvModalOpen(true)}
-              whileHover={{ scale: 1.05, background: "rgba(255,255,255,0.08)" }}
-              whileTap={{ scale: 0.98 }}
+              whileHover={{
+                scale: 1.04,
+                backgroundColor: "rgba(203, 239, 108, 0.12)",
+                borderColor: "#CBEF6C",
+              }}
+              whileTap={{ scale: 0.97 }}
               style={{
-                border: "1px solid rgba(255,255,255,0.3)",
-                color: "rgba(255,255,255,0.8)",
+                border: "1px solid rgba(203, 239, 108, 0.52)",
+                color: "#CBEF6C",
                 fontWeight: 600,
-                padding: "12px 28px",
-                borderRadius: 999,
+                padding: "13px 30px",
+                borderRadius: 9999,
                 fontSize: "0.9rem",
-                background: "rgba(255,255,255,0.04)",
+                background: "rgba(18, 18, 22, 0.72)",
                 backdropFilter: "blur(8px)",
                 cursor: "pointer",
               }}
@@ -156,44 +209,51 @@ export default function HeroSection() {
           </div>
 
           {/* Stats Row */}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", marginTop: "0.5rem" }}>
-            {[
-              { stat: "3+", label: "Years", sub: "Academic & Hands-on" },
-              { stat: "5+", label: "Projects", sub: "Projects Built" },
-              { stat: "2", label: "Stints", sub: "Industry Experience" },
-            ].map((item, i) => (
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.9rem", marginTop: "0.35rem" }}>
+            {heroStats.map((item, i) => (
               <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20, filter: "blur(12px)" }}
+                key={item.label}
+                initial={{ opacity: 0, y: 18, filter: "blur(10px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                transition={{ delay: 0.5 + i * 0.1, duration: 0.7 }}
-                whileHover={{ scale: 1.05 }}
+                transition={{ delay: 0.45 + i * 0.1, duration: 0.65 }}
+                whileHover={{ y: -3, borderColor: `${item.accent}66` }}
                 style={{
-                  background: "rgba(255,255,255,0.05)",
+                  background: "rgba(18, 18, 22, 0.85)",
                   backdropFilter: "blur(12px)",
-                  border: "1px solid rgba(255,255,255,0.12)",
-                  borderRadius: "1rem",
+                  border: "1px solid rgba(255, 255, 255, 0.1)",
+                  borderRadius: "1.15rem",
                   padding: "16px 20px",
                   display: "flex",
                   flexDirection: "column",
-                  alignItems: "center",
-                  minWidth: "100px",
+                  alignItems: "flex-start",
+                  minWidth: "126px",
+                  boxShadow: "0 14px 32px -12px rgba(0,0,0,0.65)",
+                  transition: "border-color 0.25s ease",
                 }}
               >
                 <span
+                  className="font-display"
                   style={{
                     fontWeight: 800,
-                    fontSize: "1.8rem",
-                    color: "#D3EBF9",
+                    fontSize: "2rem",
+                    color: item.accent,
                     lineHeight: 1,
+                    textShadow: `0 0 22px ${item.accent}33`,
                   }}
                 >
                   {item.stat}
                 </span>
-                <span style={{ color: "#D3EBF9", fontSize: "0.7rem", fontWeight: 600, marginTop: 4 }}>
+                <span
+                  style={{
+                    color: "#F5F5F7",
+                    fontSize: "0.75rem",
+                    fontWeight: 600,
+                    marginTop: 6,
+                  }}
+                >
                   {item.label}
                 </span>
-                <span style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.65rem", textAlign: "center" }}>
+                <span style={{ color: "rgba(245, 245, 247, 0.48)", fontSize: "0.66rem" }}>
                   {item.sub}
                 </span>
               </motion.div>
@@ -201,105 +261,222 @@ export default function HeroSection() {
           </div>
         </motion.div>
 
-        {/* Right Column — Code Editor */}
+        {/* Right Column — Aura-Bordered Code Card */}
         <motion.div
-          initial={{ opacity: 0, x: 40, filter: "blur(20px)" }}
+          initial={{ opacity: 0, x: 36, filter: "blur(16px)" }}
           animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-          transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+          transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1], delay: 0.18 }}
+          style={{ position: "relative" }}
         >
+          {/* Diffused Chromatic Thermal Halo behind Card */}
           <div
+            aria-hidden="true"
             style={{
-              background: "rgba(10,25,35,0.8)",
-              backdropFilter: "blur(16px)",
-              WebkitBackdropFilter: "blur(16px)",
-              border: "1px solid rgba(255,255,255,0.1)",
-              borderRadius: "1rem",
-              overflow: "hidden",
-              boxShadow: "0 25px 60px rgba(0,0,0,0.4)",
+              position: "absolute",
+              inset: "-10px",
+              borderRadius: "1.85rem",
+              background:
+                "linear-gradient(135deg, rgba(203,239,108,0.55) 0%, rgba(124,232,255,0.45) 32%, rgba(165,161,245,0.55) 66%, rgba(244,155,139,0.55) 100%)",
+              filter: "blur(22px)",
+              opacity: 0.55,
+              zIndex: 0,
+              pointerEvents: "none",
+            }}
+          />
+
+          {/* 4-Point Y2K Chrome Sparkle Accent */}
+          <svg
+            aria-hidden="true"
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            style={{
+              position: "absolute",
+              top: "-14px",
+              right: "-10px",
+              zIndex: 3,
+              filter: "drop-shadow(0 0 10px rgba(124,232,255,0.65))",
+              pointerEvents: "none",
             }}
           >
-            {/* Editor Header */}
+            <path
+              d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"
+              fill="url(#heroSparkleGrad)"
+            />
+            <defs>
+              <linearGradient id="heroSparkleGrad" x1="1" y1="1" x2="23" y2="23" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#CBEF6C" />
+                <stop offset="0.5" stopColor="#7CE8FF" />
+                <stop offset="1" stopColor="#A5A1F5" />
+              </linearGradient>
+            </defs>
+          </svg>
+
+          {/* Outer 1.5px Chromatic Rim */}
+          <div
+            style={{
+              position: "relative",
+              zIndex: 1,
+              padding: "1.5px",
+              borderRadius: "1.45rem",
+              background:
+                "linear-gradient(135deg, rgba(203,239,108,0.65), rgba(124,232,255,0.45), rgba(165,161,245,0.6), rgba(244,155,139,0.55))",
+            }}
+          >
             <div
               style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-                padding: "12px 16px",
-                background: "rgba(255,255,255,0.04)",
-                borderBottom: "1px solid rgba(255,255,255,0.08)",
+                background: "#131317",
+                borderRadius: "calc(1.45rem - 1.5px)",
+                overflow: "hidden",
+                boxShadow: "0 28px 64px rgba(0, 0, 0, 0.72)",
               }}
             >
-              <span style={{ width: 12, height: 12, borderRadius: "50%", background: "rgba(255,96,86,0.8)", display: "inline-block" }} />
-              <span style={{ width: 12, height: 12, borderRadius: "50%", background: "rgba(255,189,46,0.8)", display: "inline-block" }} />
-              <span style={{ width: 12, height: 12, borderRadius: "50%", background: "rgba(39,201,63,0.8)", display: "inline-block" }} />
-              <span style={{ marginLeft: 12, color: "rgba(255,255,255,0.35)", fontSize: "0.72rem", fontFamily: "monospace" }}>
-                lstm_autoencoder.py
-              </span>
-              <div style={{ marginLeft: "auto", display: "flex", gap: 12, color: "rgba(255,255,255,0.25)", fontSize: "0.7rem" }}>
-                <span>Python</span>
-                <span>PyTorch</span>
-              </div>
-            </div>
-
-            {/* Code Content */}
-            <div style={{ padding: "16px 20px", fontFamily: "monospace", fontSize: "0.72rem", lineHeight: 1.7, overflowX: "auto" }}>
-              {codeLines.map((line, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: -8 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.5 + i * 0.04, duration: 0.25 }}
-                  style={{ display: "flex" }}
+              {/* Editor Header */}
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 8,
+                  padding: "13px 18px",
+                  background: "rgba(255, 255, 255, 0.03)",
+                  borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
+                }}
+              >
+                <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#F49B8B", display: "inline-block" }} />
+                <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#F7C46C", display: "inline-block" }} />
+                <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#CBEF6C", display: "inline-block" }} />
+                <span
+                  style={{
+                    marginLeft: 10,
+                    color: "rgba(245, 245, 247, 0.52)",
+                    fontSize: "0.74rem",
+                    fontFamily: "monospace",
+                  }}
                 >
-                  <span style={{ color: "rgba(255,255,255,0.18)", userSelect: "none", width: 28, flexShrink: 0, textAlign: "right", paddingRight: 12 }}>
-                    {line.type !== "blank" ? i + 1 : ""}
+                  lstm_autoencoder.py
+                </span>
+                <div
+                  className="font-condensed"
+                  style={{
+                    marginLeft: "auto",
+                    display: "flex",
+                    gap: 8,
+                    fontSize: "0.75rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.06em",
+                    textTransform: "uppercase",
+                  }}
+                >
+                  <span
+                    style={{
+                      color: "#CBEF6C",
+                      background: "rgba(203, 239, 108, 0.1)",
+                      border: "1px solid rgba(203, 239, 108, 0.28)",
+                      padding: "2px 8px",
+                      borderRadius: 9999,
+                    }}
+                  >
+                    PyTorch
                   </span>
-                  {line.type === "blank" && <span>&nbsp;</span>}
-                  {line.type === "comment" && (
-                    <span style={{ color: "#546e7a" }}>{line.content}</span>
-                  )}
-                  {line.type === "keyword" && (
-                    <span>
-                      <span style={{ color: "#c792ea" }}>{line.content}</span>
-                      <span style={{ color: "rgba(255,255,255,0.75)" }}>{line.rest}</span>
+                  <span
+                    style={{
+                      color: "#A5A1F5",
+                      background: "rgba(165, 161, 245, 0.1)",
+                      border: "1px solid rgba(165, 161, 245, 0.28)",
+                      padding: "2px 8px",
+                      borderRadius: 9999,
+                    }}
+                  >
+                    IIoT
+                  </span>
+                </div>
+              </div>
+
+              {/* Code Content */}
+              <div
+                style={{
+                  padding: "18px 22px",
+                  fontFamily: "monospace",
+                  fontSize: "0.74rem",
+                  lineHeight: 1.75,
+                  overflowX: "auto",
+                }}
+              >
+                {codeLines.map((line, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.45 + i * 0.035, duration: 0.22 }}
+                    style={{ display: "flex" }}
+                  >
+                    <span
+                      style={{
+                        color: "rgba(245, 245, 247, 0.2)",
+                        userSelect: "none",
+                        width: 28,
+                        flexShrink: 0,
+                        textAlign: "right",
+                        paddingRight: 12,
+                      }}
+                    >
+                      {line.type !== "blank" ? i + 1 : ""}
                     </span>
-                  )}
-                  {line.type === "class" && (
-                    <span>
-                      <span style={{ color: "#c792ea" }}>{line.content}</span>
-                      <span style={{ color: "#ffcb6b" }}>{line.name}</span>
-                      <span style={{ color: "rgba(255,255,255,0.75)" }}>{line.rest}</span>
-                    </span>
-                  )}
-                  {line.type === "indent" && (
-                    <span>
-                      <span style={{ color: "rgba(255,255,255,0.75)" }}>{line.content}</span>
-                      <span style={{ color: "#82aaff" }}>{line.func}</span>
-                      <span style={{ color: "rgba(255,255,255,0.5)" }}>{line.rest}</span>
-                    </span>
-                  )}
-                  {line.type === "indent2" && (
-                    <span>
-                      {line.comment ? (
-                        <>
-                          <span style={{ color: "rgba(255,255,255,0.65)" }}>{line.content}</span>
-                          <span style={{ color: "#546e7a" }}>{line.comment}</span>
-                        </>
-                      ) : (
-                        <span style={{ color: "rgba(255,255,255,0.65)" }}>{line.content}</span>
-                      )}
-                    </span>
-                  )}
-                </motion.div>
-              ))}
-              {/* Blinking cursor */}
-              <div style={{ display: "flex", marginTop: 4 }}>
-                <span style={{ width: 28, flexShrink: 0 }} />
-                <motion.span
-                  animate={{ opacity: [1, 0, 1] }}
-                  transition={{ repeat: Infinity, duration: 1 }}
-                  style={{ width: 8, height: 16, background: "rgba(211,235,249,0.6)", borderRadius: 2 }}
-                />
+                    {line.type === "blank" && <span>&nbsp;</span>}
+                    {line.type === "comment" && (
+                      <span style={{ color: "rgba(203, 239, 108, 0.55)" }}>{line.content}</span>
+                    )}
+                    {line.type === "keyword" && (
+                      <span>
+                        <span style={{ color: "#A5A1F5" }}>{line.content}</span>
+                        <span style={{ color: "rgba(245, 245, 247, 0.84)" }}>{line.rest}</span>
+                      </span>
+                    )}
+                    {line.type === "class" && (
+                      <span>
+                        <span style={{ color: "#A5A1F5" }}>{line.content}</span>
+                        <span style={{ color: "#F7C46C" }}>{line.name}</span>
+                        <span style={{ color: "rgba(245, 245, 247, 0.84)" }}>{line.rest}</span>
+                      </span>
+                    )}
+                    {line.type === "indent" && (
+                      <span>
+                        <span style={{ color: "rgba(245, 245, 247, 0.8)" }}>{line.content}</span>
+                        <span style={{ color: "#7CE8FF" }}>{line.func}</span>
+                        <span style={{ color: "rgba(245, 245, 247, 0.55)" }}>{line.rest}</span>
+                      </span>
+                    )}
+                    {line.type === "indent2" && (
+                      <span>
+                        {line.comment ? (
+                          <>
+                            <span style={{ color: "rgba(245, 245, 247, 0.74)" }}>{line.content}</span>
+                            <span style={{ color: "rgba(244, 155, 139, 0.75)" }}>{line.comment}</span>
+                          </>
+                        ) : (
+                          <span style={{ color: "rgba(245, 245, 247, 0.74)" }}>{line.content}</span>
+                        )}
+                      </span>
+                    )}
+                  </motion.div>
+                ))}
+
+                {/* Blinking cursor */}
+                <div style={{ display: "flex", marginTop: 6 }}>
+                  <span style={{ width: 28, flexShrink: 0 }} />
+                  <motion.span
+                    animate={{ opacity: [1, 0, 1] }}
+                    transition={{ repeat: Infinity, duration: 1 }}
+                    style={{
+                      width: 8,
+                      height: 16,
+                      background: "#CBEF6C",
+                      borderRadius: 2,
+                      boxShadow: "0 0 8px rgba(203, 239, 108, 0.65)",
+                    }}
+                  />
+                </div>
               </div>
             </div>
           </div>
