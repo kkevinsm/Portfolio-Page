@@ -183,20 +183,31 @@ export default function GitHubActivityView() {
 
   return (
     <section
+      id="github"
       className="bg-hero"
       style={{
-        minHeight: "100vh",
-        paddingTop: "7.5rem",
-        paddingBottom: "5.5rem",
+        paddingTop: "6.5rem",
+        paddingBottom: "6.5rem",
         position: "relative",
         zIndex: 1,
       }}
     >
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 1,
+          background: "linear-gradient(to right, transparent, rgba(203, 239, 108, 0.36), transparent)",
+        }}
+      />
       <div className="section-container">
         {/* Header Split Row */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="github-header-grid"
           style={{ marginBottom: "2.75rem" }}
@@ -216,18 +227,18 @@ export default function GitHubActivityView() {
             >
               Open Source &amp; Engineering Pulse
             </span>
-            <h1
+            <h2
               className="font-display"
               style={{
-                fontSize: "clamp(2.2rem, 4.5vw, 3.35rem)",
+                fontSize: "clamp(2rem, 4vw, 2.85rem)",
                 fontWeight: 800,
                 color: "#F5F5F7",
-                lineHeight: 1.05,
+                lineHeight: 1.08,
                 letterSpacing: "-0.03em",
               }}
             >
               GitHub <span style={{ color: "#CBEF6C" }}>Activity</span>
-            </h1>
+            </h2>
           </div>
 
           <div

@@ -4,6 +4,7 @@ import EducationSection from "./components/EducationSection";
 import ExperienceSection from "./components/ExperienceSection";
 import FreelanceSection from "./components/FreelanceSection";
 import SkillsSection from "./components/SkillsSection";
+import GitHubActivityView from "./components/GitHubActivityView";
 import ContactSection from "./components/ContactSection";
 import Footer from "./components/Footer";
 
@@ -25,6 +26,7 @@ export default function Home() {
       <ExperienceSection />
       <FreelanceSection />
       <SkillsSection />
+      <GitHubActivityView />
       <ContactSection />
       <Footer />
     </main>

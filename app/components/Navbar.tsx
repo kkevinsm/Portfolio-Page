@@ -9,7 +9,7 @@ const navLinks = [
   { label: "Experience", href: "#experience", accent: "#F49B8B", isRoute: false },
   { label: "Freelance", href: "#freelance", accent: "#7CE8FF", isRoute: false },
   { label: "Skills", href: "#skills", accent: "#F7C46C", isRoute: false },
-  { label: "GitHub", href: "/github", accent: "#CBEF6C", isRoute: true },
+  { label: "GitHub", href: "#github", accent: "#CBEF6C", isRoute: false },
 ];
 
 export default function Navbar() {
