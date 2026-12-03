@@ -190,7 +190,9 @@
 
 @media (min-width: 1024px) {
   .contact-grid {
-    grid-template-columns: 3fr 2fr;
+    grid-template-columns: 2fr 3fr;
+    align-items: start;
+    gap: 2.5rem;
   }
 }
 

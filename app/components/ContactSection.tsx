@@ -3,6 +3,79 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 
+const contactChannels = [
+  {
+    id: "email",
+    label: "DIRECT EMAIL",
+    value: "kevinsafrisal@gmail.com",
+    href: "mailto:kevinsafrisal@gmail.com",
+    external: false,
+    icon: (
+      <svg
+        aria-hidden="true"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+      </svg>
+    ),
+  },
+  {
+    id: "linkedin",
+    label: "LINKEDIN PROFESSIONAL",
+    value: "linkedin.com/in/kevinsafrisal",
+    href: "https://www.linkedin.com/in/kevinsafrisal/",
+    external: true,
+    icon: (
+      <svg
+        aria-hidden="true"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+        <rect x="2" y="9" width="4" height="12" />
+        <circle cx="4" cy="4" r="2" />
+      </svg>
+    ),
+  },
+  {
+    id: "github",
+    label: "GITHUB REPOSITORIES",
+    value: "github.com/kkevinsm",
+    href: "https://github.com/kkevinsm",
+    external: true,
+    icon: (
+      <svg
+        aria-hidden="true"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+        <path d="M9 18c-4.51 2-5-2-7-2" />
+      </svg>
+    ),
+  },
+];
+
 export default function ContactSection() {
   const [formState, setFormState] = useState({ name: "", email: "", message: "" });
   const [isSending, setIsSending] = useState(false);
@@ -93,7 +166,7 @@ export default function ContactSection() {
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          style={{ textAlign: "center", marginBottom: "3.75rem" }}
+          style={{ marginBottom: "3.25rem" }}
         >
           <span
             className="font-condensed"
@@ -123,201 +196,312 @@ export default function ContactSection() {
           <p
             style={{
               color: "rgba(245, 245, 247, 0.65)",
-              marginTop: "0.85rem",
-              maxWidth: "35rem",
-              marginLeft: "auto",
-              marginRight: "auto",
+              marginTop: "0.75rem",
+              maxWidth: "36rem",
               fontSize: "0.92rem",
               lineHeight: 1.65,
             }}
           >
-            Whether it&apos;s an industrial automation challenge, a web application, or a machine learning problem, send a message below.
+            Whether it&apos;s an industrial automation challenge, a web application, or a machine learning problem, reach out directly or send a message.
           </p>
         </motion.div>
 
-        <div style={{ maxWidth: "44rem", margin: "0 auto", position: "relative" }}>
-          {/* Diffused Spectral Halo */}
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: "-8px",
-              borderRadius: "1.85rem",
-              background:
-                "linear-gradient(135deg, rgba(165,161,245,0.4) 0%, rgba(203,239,108,0.35) 52%, rgba(244,155,139,0.38) 100%)",
-              filter: "blur(24px)",
-              opacity: 0.45,
-              pointerEvents: "none",
-            }}
-          />
-
+        {/* 2-Column Split: Left 3 Contact Channel Cards | Right Message Form */}
+        <div className="contact-grid">
+          {/* Left Column: 3 Direct Contact Cards + Location/Timezone */}
           <motion.div
-            initial={{ opacity: 0, y: 26, filter: "blur(12px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            style={{
-              position: "relative",
-              padding: "1.5px",
-              borderRadius: "1.5rem",
-              background:
-                "linear-gradient(135deg, rgba(165,161,245,0.5), rgba(203,239,108,0.45), rgba(244,155,139,0.45))",
-            }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            style={{ display: "flex", flexDirection: "column", gap: "1rem" }}
           >
+            {contactChannels.map((ch) => (
+              <motion.a
+                key={ch.id}
+                href={ch.href}
+                target={ch.external ? "_blank" : undefined}
+                rel={ch.external ? "noopener noreferrer" : undefined}
+                whileHover={{
+                  borderColor: "#CBEF6C",
+                  backgroundColor: "rgba(203, 239, 108, 0.06)",
+                  x: 3,
+                }}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "1.15rem",
+                  padding: "1.25rem 1.4rem",
+                  background: "#131317",
+                  border: "1px solid rgba(255, 255, 255, 0.12)",
+                  borderRadius: "1rem",
+                  textDecoration: "none",
+                  transition: "border-color 0.2s ease, background-color 0.2s ease",
+                }}
+              >
+                <span
+                  style={{
+                    color: "#CBEF6C",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  {ch.icon}
+                </span>
+                <div style={{ minWidth: 0 }}>
+                  <div
+                    className="font-condensed"
+                    style={{
+                      color: "rgba(245, 245, 247, 0.6)",
+                      fontSize: "0.74rem",
+                      fontWeight: 700,
+                      letterSpacing: "0.12em",
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    {ch.label}
+                  </div>
+                  <div
+                    style={{
+                      color: "#F5F5F7",
+                      fontSize: "0.94rem",
+                      fontWeight: 700,
+                      marginTop: 2,
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {ch.value}
+                  </div>
+                </div>
+              </motion.a>
+            ))}
+
+            {/* Divider + Location & Timezone */}
             <div
               style={{
-                background: "#131317",
-                borderRadius: "calc(1.5rem - 1.5px)",
-                padding: "2.25rem",
-                boxShadow: "0 28px 60px -18px rgba(0, 0, 0, 0.78)",
+                borderTop: "1px solid rgba(255, 255, 255, 0.1)",
+                marginTop: "0.75rem",
+                paddingTop: "1.25rem",
+                display: "flex",
+                flexDirection: "column",
+                gap: "0.4rem",
+              }}
+            >
+              <div
+                className="font-condensed"
+                style={{
+                  color: "rgba(245, 245, 247, 0.62)",
+                  fontSize: "0.82rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                }}
+              >
+                LOCATION: SURABAYA, INDONESIA
+              </div>
+              <div
+                className="font-condensed"
+                style={{
+                  color: "rgba(245, 245, 247, 0.62)",
+                  fontSize: "0.82rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                }}
+              >
+                TIME ZONE: UTC+7 (GMT+7)
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right Column: Aura-Bordered Message Form */}
+          <div style={{ position: "relative" }}>
+            <div
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                inset: "-8px",
+                borderRadius: "1.85rem",
+                background:
+                  "linear-gradient(135deg, rgba(165,161,245,0.4) 0%, rgba(203,239,108,0.35) 52%, rgba(244,155,139,0.38) 100%)",
+                filter: "blur(24px)",
+                opacity: 0.45,
+                pointerEvents: "none",
+              }}
+            />
+
+            <motion.div
+              initial={{ opacity: 0, y: 26, filter: "blur(12px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              style={{
+                position: "relative",
+                padding: "1.5px",
+                borderRadius: "1.5rem",
+                background:
+                  "linear-gradient(135deg, rgba(165,161,245,0.5), rgba(203,239,108,0.45), rgba(244,155,139,0.45))",
               }}
             >
               <div
                 style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  marginBottom: "1.5rem",
-                  flexWrap: "wrap",
-                  gap: "0.5rem",
+                  background: "#131317",
+                  borderRadius: "calc(1.5rem - 1.5px)",
+                  padding: "2.25rem",
+                  boxShadow: "0 28px 60px -18px rgba(0, 0, 0, 0.78)",
                 }}
               >
-                <h3
-                  className="font-display"
-                  style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "1.2rem" }}
-                >
-                  Send a Message
-                </h3>
-                <span
-                  className="font-condensed"
+                <div
                   style={{
-                    color: "rgba(245, 245, 247, 0.5)",
-                    fontSize: "0.75rem",
-                    fontWeight: 700,
-                    letterSpacing: "0.1em",
-                    textTransform: "uppercase",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    marginBottom: "1.5rem",
+                    flexWrap: "wrap",
+                    gap: "0.5rem",
                   }}
                 >
-                  Direct Inbox
-                </span>
-              </div>
-
-              {submitted ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  role="status"
-                  style={{
-                    textAlign: "center",
-                    padding: "2.75rem 1rem",
-                    background: "rgba(203, 239, 108, 0.08)",
-                    border: "1px solid rgba(203, 239, 108, 0.35)",
-                    borderRadius: "1.1rem",
-                  }}
-                >
-                  <div
+                  <h3
                     className="font-display"
-                    style={{ color: "#CBEF6C", fontWeight: 800, fontSize: "1.3rem", marginBottom: 8 }}
+                    style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "1.2rem" }}
                   >
-                    Message sent
-                  </div>
-                  <div style={{ color: "rgba(245, 245, 247, 0.75)", fontSize: "0.9rem" }}>
-                    Thank you for reaching out. I will get back to you soon.
-                  </div>
-                </motion.div>
-              ) : (
-                <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-                  {errorMessage && (
-                    <div
-                      role="alert"
-                      style={{
-                        background: "rgba(244, 155, 139, 0.14)",
-                        border: "1px solid rgba(244, 155, 139, 0.45)",
-                        color: "#F49B8B",
-                        padding: "11px 14px",
-                        borderRadius: "0.75rem",
-                        fontSize: "0.84rem",
-                        fontWeight: 500,
-                      }}
-                    >
-                      {errorMessage}
-                    </div>
-                  )}
-
-                  <div>
-                    <label htmlFor="contact-name" className="font-condensed" style={labelStyle}>
-                      Name
-                    </label>
-                    <input
-                      id="contact-name"
-                      type="text"
-                      placeholder="Your Name"
-                      value={formState.name}
-                      onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                      required
-                      disabled={isSending}
-                      style={inputStyle}
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="contact-email" className="font-condensed" style={labelStyle}>
-                      Email
-                    </label>
-                    <input
-                      id="contact-email"
-                      type="email"
-                      placeholder="email@example.com"
-                      value={formState.email}
-                      onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                      required
-                      disabled={isSending}
-                      style={inputStyle}
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="contact-message" className="font-condensed" style={labelStyle}>
-                      Message
-                    </label>
-                    <textarea
-                      id="contact-message"
-                      placeholder="Share details about your project or inquiry..."
-                      rows={5}
-                      value={formState.message}
-                      onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                      required
-                      disabled={isSending}
-                      style={{ ...inputStyle, resize: "none" }}
-                    />
-                  </div>
-
-                  <motion.button
-                    type="submit"
-                    id="send-message-btn"
-                    disabled={isSending}
-                    whileHover={!isSending ? { scale: 1.015, boxShadow: "0 0 26px rgba(203, 239, 108, 0.45)" } : {}}
-                    whileTap={!isSending ? { scale: 0.985 } : {}}
+                    Send a Message
+                  </h3>
+                  <span
+                    className="font-condensed"
                     style={{
-                      background: isSending ? "rgba(203, 239, 108, 0.45)" : "#CBEF6C",
-                      color: "#121212",
+                      color: "rgba(245, 245, 247, 0.62)",
+                      fontSize: "0.75rem",
                       fontWeight: 700,
-                      padding: "14px 24px",
-                      borderRadius: 9999,
-                      fontSize: "0.92rem",
-                      border: "1px solid rgba(203, 239, 108, 0.7)",
-                      cursor: isSending ? "not-allowed" : "pointer",
-                      fontFamily: "var(--font-body)",
-                      marginTop: 6,
-                      transition: "all 0.2s",
+                      letterSpacing: "0.1em",
+                      textTransform: "uppercase",
                     }}
                   >
-                    {isSending ? "Sending message..." : "Send Message"}
-                  </motion.button>
-                </form>
-              )}
-            </div>
-          </motion.div>
+                    Direct Inbox
+                  </span>
+                </div>
+
+                {submitted ? (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    role="status"
+                    style={{
+                      textAlign: "center",
+                      padding: "2.75rem 1rem",
+                      background: "rgba(203, 239, 108, 0.08)",
+                      border: "1px solid rgba(203, 239, 108, 0.35)",
+                      borderRadius: "1.1rem",
+                    }}
+                  >
+                    <div
+                      className="font-display"
+                      style={{ color: "#CBEF6C", fontWeight: 800, fontSize: "1.3rem", marginBottom: 8 }}
+                    >
+                      Message sent
+                    </div>
+                    <div style={{ color: "rgba(245, 245, 247, 0.75)", fontSize: "0.9rem" }}>
+                      Thank you for reaching out. I will get back to you soon.
+                    </div>
+                  </motion.div>
+                ) : (
+                  <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+                    {errorMessage && (
+                      <div
+                        role="alert"
+                        style={{
+                          background: "rgba(244, 155, 139, 0.14)",
+                          border: "1px solid rgba(244, 155, 139, 0.45)",
+                          color: "#F49B8B",
+                          padding: "11px 14px",
+                          borderRadius: "0.75rem",
+                          fontSize: "0.84rem",
+                          fontWeight: 500,
+                        }}
+                      >
+                        {errorMessage}
+                      </div>
+                    )}
+
+                    <div>
+                      <label htmlFor="contact-name" className="font-condensed" style={labelStyle}>
+                        Name
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        placeholder="Your Name"
+                        value={formState.name}
+                        onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                        required
+                        disabled={isSending}
+                        style={inputStyle}
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="contact-email" className="font-condensed" style={labelStyle}>
+                        Email
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        placeholder="email@example.com"
+                        value={formState.email}
+                        onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                        required
+                        disabled={isSending}
+                        style={inputStyle}
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="contact-message" className="font-condensed" style={labelStyle}>
+                        Message
+                      </label>
+                      <textarea
+                        id="contact-message"
+                        placeholder="Share details about your project or inquiry..."
+                        rows={5}
+                        value={formState.message}
+                        onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+                        required
+                        disabled={isSending}
+                        style={{ ...inputStyle, resize: "none" }}
+                      />
+                    </div>
+
+                    <motion.button
+                      type="submit"
+                      id="send-message-btn"
+                      disabled={isSending}
+                      whileHover={!isSending ? { scale: 1.015, boxShadow: "0 0 26px rgba(203, 239, 108, 0.45)" } : {}}
+                      whileTap={!isSending ? { scale: 0.985 } : {}}
+                      style={{
+                        background: isSending ? "rgba(203, 239, 108, 0.45)" : "#CBEF6C",
+                        color: "#121212",
+                        fontWeight: 700,
+                        padding: "14px 24px",
+                        borderRadius: 9999,
+                        fontSize: "0.92rem",
+                        border: "1px solid rgba(203, 239, 108, 0.7)",
+                        cursor: isSending ? "not-allowed" : "pointer",
+                        fontFamily: "var(--font-body)",
+                        marginTop: 6,
+                        transition: "all 0.2s",
+                      }}
+                    >
+                      {isSending ? "Sending message..." : "Send Message"}
+                    </motion.button>
+                  </form>
+                )}
+              </div>
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -3,12 +3,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence, animate } from "framer-motion";
 
-const socials = [
-  { label: "GitHub", href: "https://github.com/kkevinsm" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/kevinsafrisal" },
-  { label: "Email", href: "mailto:kevinsafrisal@gmail.com" },
-];
-
 export default function Footer() {
   const year = new Date().getFullYear();
   const [isTopHovered, setIsTopHovered] = useState(false);
@@ -71,33 +65,6 @@ export default function Footer() {
             >
               Bridging industrial automation with modern web engineering.
             </p>
-
-            {/* Social links */}
-            <div style={{ display: "flex", gap: "0.55rem", flexWrap: "wrap", marginTop: "0.2rem" }}>
-              {socials.map((s) => (
-                <motion.a
-                  key={s.label}
-                  href={s.href}
-                  target={s.href.startsWith("mailto:") ? undefined : "_blank"}
-                  rel={s.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                  whileHover={{ borderColor: "#CBEF6C", color: "#CBEF6C" }}
-                  style={{
-                    color: "rgba(245, 245, 247, 0.78)",
-                    fontSize: "0.78rem",
-                    fontWeight: 500,
-                    padding: "7px 16px",
-                    borderRadius: 9999,
-                    border: "1px solid rgba(255, 255, 255, 0.14)",
-                    background: "rgba(255, 255, 255, 0.04)",
-                    textDecoration: "none",
-                    display: "inline-block",
-                    transition: "all 0.2s",
-                  }}
-                >
-                  {s.label}
-                </motion.a>
-              ))}
-            </div>
           </div>
 
           {/* Col 2: Location & Availability */}
