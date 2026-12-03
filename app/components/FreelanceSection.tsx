@@ -227,10 +227,10 @@ function TradingCard({ item }: { item: PortfolioItem }) {
       glowColor={`${item.accentColor}40`}
       style={{
         height: "100%",
-        minHeight: "470px",
+        minHeight: "390px",
         borderRadius: flipped
-          ? "1.25rem 2.85rem 1.25rem 1.25rem"
-          : "2.85rem 1.25rem 1.25rem 1.25rem",
+          ? "1.1rem 2.35rem 1.1rem 1.1rem"
+          : "2.35rem 1.1rem 1.1rem 1.1rem",
       }}
     >
       <div
@@ -244,7 +244,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
           position: "relative",
           width: "100%",
           height: "100%",
-          minHeight: "470px",
+          minHeight: "390px",
           perspective: "1200px",
           cursor: "pointer",
         }}
@@ -256,7 +256,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
             position: "relative",
             width: "100%",
             height: "100%",
-            minHeight: "470px",
+            minHeight: "390px",
             transformStyle: "preserve-3d",
           }}
         >
@@ -267,14 +267,14 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               inset: 0,
               backfaceVisibility: "hidden",
               WebkitBackfaceVisibility: "hidden",
-              borderRadius: "2.85rem 1.25rem 1.25rem 1.25rem",
+              borderRadius: "2.35rem 1.1rem 1.1rem 1.1rem",
               background: item.frontGradient,
               boxShadow:
-                "0 26px 52px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.45)",
+                "0 22px 44px -16px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.45)",
               border: "1px solid rgba(255, 255, 255, 0.28)",
               overflow: "hidden",
               display: "grid",
-              gridTemplateColumns: "1fr 44px",
+              gridTemplateColumns: "1fr 34px",
             }}
           >
             {/* Glitter micro-starfield texture */}
@@ -294,7 +294,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               style={{
                 position: "relative",
                 zIndex: 1,
-                padding: "1.35rem 1.15rem 1.25rem 1.35rem",
+                padding: "1rem 0.85rem 1rem 1rem",
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
@@ -307,17 +307,17 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                   position: "relative",
                   width: "100%",
                   aspectRatio: "16 / 10",
-                  margin: "0.15rem 0 0.85rem",
+                  margin: "0 0 0.65rem",
                 }}
               >
                 <div
                   style={{
                     width: "100%",
                     height: "100%",
-                    borderRadius: "2rem 0.85rem 0.85rem 0.85rem",
+                    borderRadius: "1.6rem 0.7rem 0.7rem 0.7rem",
                     overflow: "hidden",
-                    border: "2.5px solid rgba(255, 255, 255, 0.72)",
-                    boxShadow: "0 14px 30px rgba(15, 16, 48, 0.42)",
+                    border: "2px solid rgba(255, 255, 255, 0.72)",
+                    boxShadow: "0 12px 24px rgba(15, 16, 48, 0.4)",
                     background: "rgba(18, 18, 28, 0.82)",
                     position: "relative",
                     display: "flex",
@@ -330,15 +330,15 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                       src={item.screenshot}
                       alt={item.screenshotAlt}
                       fill
-                      sizes="(max-width: 640px) 85vw, (max-width: 1024px) 45vw, 30vw"
+                      sizes="(max-width: 640px) 82vw, (max-width: 1024px) 45vw, 24vw"
                       style={{ objectFit: "cover" }}
                     />
                   ) : (
-                    <div style={{ textAlign: "center", padding: "1rem" }}>
+                    <div style={{ textAlign: "center", padding: "0.75rem" }}>
                       <div
                         className="font-display"
                         style={{
-                          fontSize: "2.2rem",
+                          fontSize: "1.8rem",
                           fontWeight: 800,
                           color: item.accentColor,
                           lineHeight: 1,
@@ -349,9 +349,9 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                       <div
                         className="font-condensed"
                         style={{
-                          marginTop: 6,
+                          marginTop: 4,
                           color: "rgba(255, 255, 255, 0.85)",
-                          fontSize: "0.8rem",
+                          fontSize: "0.72rem",
                           fontWeight: 700,
                           letterSpacing: "0.08em",
                           textTransform: "uppercase",
@@ -365,12 +365,12 @@ function TradingCard({ item }: { item: PortfolioItem }) {
 
                 {/* Chrome 4-Point Sparkles */}
                 <ChromeSparkle
-                  size={28}
-                  style={{ position: "absolute", top: -10, right: -10, zIndex: 3 }}
+                  size={22}
+                  style={{ position: "absolute", top: -8, right: -8, zIndex: 3 }}
                 />
                 <ChromeSparkle
-                  size={20}
-                  style={{ position: "absolute", bottom: -8, left: -8, zIndex: 3 }}
+                  size={16}
+                  style={{ position: "absolute", bottom: -6, left: -6, zIndex: 3 }}
                 />
               </div>
 
@@ -381,10 +381,10 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                   style={{
                     color: "#FFFFFF",
                     fontWeight: 800,
-                    fontSize: "2.05rem",
-                    lineHeight: 0.98,
+                    fontSize: "1.55rem",
+                    lineHeight: 1.02,
                     letterSpacing: "-0.01em",
-                    textShadow: "0 2px 14px rgba(18, 18, 48, 0.35)",
+                    textShadow: "0 2px 12px rgba(18, 18, 48, 0.35)",
                   }}
                 >
                   {item.title}
@@ -394,9 +394,9 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                 <div
                   style={{
                     height: 1,
-                    background: "rgba(255, 255, 255, 0.55)",
-                    marginTop: "0.95rem",
-                    marginBottom: "0.8rem",
+                    background: "rgba(255, 255, 255, 0.52)",
+                    marginTop: "0.7rem",
+                    marginBottom: "0.65rem",
                   }}
                 />
 
@@ -405,7 +405,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                   style={{
                     display: "grid",
                     gridTemplateColumns: "1fr 1fr",
-                    gap: "0.75rem",
+                    gap: "0.5rem",
                   }}
                 >
                   <div>
@@ -413,7 +413,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                       className="font-display"
                       style={{
                         color: "rgba(255, 255, 255, 0.85)",
-                        fontSize: "0.6rem",
+                        fontSize: "0.54rem",
                         fontWeight: 800,
                         letterSpacing: "0.06em",
                         textTransform: "uppercase",
@@ -425,7 +425,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                       className="font-condensed"
                       style={{
                         color: "#FFFFFF",
-                        fontSize: "1.45rem",
+                        fontSize: "1.18rem",
                         fontWeight: 800,
                         lineHeight: 1.1,
                         marginTop: 2,
@@ -440,7 +440,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                       className="font-display"
                       style={{
                         color: "rgba(255, 255, 255, 0.85)",
-                        fontSize: "0.6rem",
+                        fontSize: "0.54rem",
                         fontWeight: 800,
                         letterSpacing: "0.06em",
                         textTransform: "uppercase",
@@ -452,7 +452,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                       className="font-condensed"
                       style={{
                         color: "#FFFFFF",
-                        fontSize: "1.45rem",
+                        fontSize: "1.18rem",
                         fontWeight: 800,
                         lineHeight: 1.1,
                         marginTop: 2,
@@ -466,24 +466,24 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                 {/* Bottom Action Bar: Flip Cue + Clickable Live Link Icon */}
                 <div
                   style={{
-                    marginTop: "0.9rem",
+                    marginTop: "0.75rem",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
-                    gap: "0.5rem",
+                    gap: "0.4rem",
                   }}
                 >
                   <span
                     className="font-condensed"
                     style={{
                       color: "rgba(255, 255, 255, 0.88)",
-                      fontSize: "0.74rem",
+                      fontSize: "0.68rem",
                       fontWeight: 700,
-                      letterSpacing: "0.08em",
+                      letterSpacing: "0.06em",
                       textTransform: "uppercase",
                     }}
                   >
-                    Tap card for specs →
+                    Tap for specs →
                   </span>
 
                   {item.href && (
@@ -497,24 +497,23 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                       style={{
                         display: "inline-flex",
                         alignItems: "center",
-                        gap: 6,
-                        padding: "6px 12px",
-                        minHeight: 36,
+                        gap: 5,
+                        padding: "5px 10px",
+                        minHeight: 32,
                         borderRadius: 9999,
                         background: "rgba(17, 17, 24, 0.72)",
                         border: "1px solid rgba(255, 255, 255, 0.45)",
                         color: "#FFFFFF",
-                        fontSize: "0.72rem",
+                        fontSize: "0.68rem",
                         fontWeight: 700,
                         textDecoration: "none",
-                        transition: "transform 0.2s ease, background-color 0.2s ease",
                       }}
                     >
                       <span>Visit</span>
                       <svg
                         aria-hidden="true"
-                        width="13"
-                        height="13"
+                        width="12"
+                        height="12"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -543,22 +542,22 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                 flexDirection: "column",
                 alignItems: "center",
                 justifyContent: "space-between",
-                padding: "1.1rem 0",
+                padding: "0.9rem 0",
                 userSelect: "none",
               }}
             >
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 5 }}>
                 <span
                   style={{
-                    width: 18,
-                    height: 18,
+                    width: 16,
+                    height: 16,
                     borderRadius: "50%",
                     background: "#121216",
                     color: "#CBEF6C",
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontSize: "0.62rem",
+                    fontSize: "0.56rem",
                     fontWeight: 800,
                   }}
                 >
@@ -570,7 +569,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                     writingMode: "vertical-rl",
                     textOrientation: "mixed",
                     color: "#111116",
-                    fontSize: "1.08rem",
+                    fontSize: "0.9rem",
                     fontWeight: 800,
                     letterSpacing: "0.03em",
                   }}
@@ -585,25 +584,25 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                   writingMode: "vertical-rl",
                   textOrientation: "mixed",
                   color: "rgba(17, 17, 22, 0.85)",
-                  fontSize: "0.7rem",
+                  fontSize: "0.6rem",
                   fontWeight: 700,
-                  letterSpacing: "0.1em",
+                  letterSpacing: "0.09em",
                   textTransform: "uppercase",
                 }}
               >
                 {item.editionLabel}
               </span>
 
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-                <span style={{ width: 1, height: 18, background: "rgba(17, 17, 22, 0.35)" }} />
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 5 }}>
+                <span style={{ width: 1, height: 14, background: "rgba(17, 17, 22, 0.35)" }} />
                 <span
                   className="font-condensed"
                   style={{
                     writingMode: "vertical-rl",
                     color: "#111116",
-                    fontSize: "0.8rem",
+                    fontSize: "0.7rem",
                     fontWeight: 800,
-                    letterSpacing: "0.06em",
+                    letterSpacing: "0.05em",
                   }}
                 >
                   #{item.serial}
@@ -620,14 +619,14 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               backfaceVisibility: "hidden",
               WebkitBackfaceVisibility: "hidden",
               transform: "rotateY(180deg)",
-              borderRadius: "1.25rem 2.85rem 1.25rem 1.25rem",
+              borderRadius: "1.1rem 2.35rem 1.1rem 1.1rem",
               background: item.backGradient,
               boxShadow:
-                "0 26px 52px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.38)",
+                "0 22px 44px -16px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.38)",
               border: "1px solid rgba(255, 255, 255, 0.28)",
               overflow: "hidden",
               display: "grid",
-              gridTemplateColumns: "44px 1fr",
+              gridTemplateColumns: "34px 1fr",
             }}
           >
             {/* Glitter micro-starfield texture */}
@@ -653,22 +652,22 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                 flexDirection: "column",
                 alignItems: "center",
                 justifyContent: "space-between",
-                padding: "1.1rem 0",
+                padding: "0.9rem 0",
                 userSelect: "none",
               }}
             >
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 5 }}>
                 <span
                   style={{
-                    width: 18,
-                    height: 18,
+                    width: 16,
+                    height: 16,
                     borderRadius: "50%",
                     background: "#121216",
                     color: "#CBEF6C",
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontSize: "0.62rem",
+                    fontSize: "0.56rem",
                     fontWeight: 800,
                   }}
                 >
@@ -680,7 +679,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                     writingMode: "vertical-rl",
                     textOrientation: "mixed",
                     color: "#111116",
-                    fontSize: "1.08rem",
+                    fontSize: "0.9rem",
                     fontWeight: 800,
                     letterSpacing: "0.03em",
                   }}
@@ -689,7 +688,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                 </span>
               </div>
 
-              <ChromeSparkle size={20} />
+              <ChromeSparkle size={16} />
 
               <span
                 className="font-condensed"
@@ -697,9 +696,9 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                   writingMode: "vertical-rl",
                   textOrientation: "mixed",
                   color: "rgba(17, 17, 22, 0.85)",
-                  fontSize: "0.7rem",
+                  fontSize: "0.6rem",
                   fontWeight: 700,
-                  letterSpacing: "0.1em",
+                  letterSpacing: "0.09em",
                   textTransform: "uppercase",
                 }}
               >
@@ -711,9 +710,9 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                 style={{
                   writingMode: "vertical-rl",
                   color: "#111116",
-                  fontSize: "0.8rem",
+                  fontSize: "0.7rem",
                   fontWeight: 800,
-                  letterSpacing: "0.06em",
+                  letterSpacing: "0.05em",
                 }}
               >
                 #{item.serial}
@@ -725,7 +724,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               style={{
                 position: "relative",
                 zIndex: 1,
-                padding: "1.5rem 1.35rem 1.25rem 1.15rem",
+                padding: "1.1rem 1rem 1rem 0.9rem",
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
@@ -738,9 +737,9 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                   style={{
                     color: "#FFFFFF",
                     fontWeight: 800,
-                    fontSize: "1.95rem",
-                    lineHeight: 1,
-                    paddingRight: "1.5rem",
+                    fontSize: "1.45rem",
+                    lineHeight: 1.02,
+                    paddingRight: "0.75rem",
                   }}
                 >
                   {item.title}
@@ -751,61 +750,61 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                   style={{
                     height: 1,
                     background: "rgba(255, 255, 255, 0.45)",
-                    marginTop: "0.95rem",
-                    marginBottom: "1rem",
+                    marginTop: "0.7rem",
+                    marginBottom: "0.75rem",
                   }}
                 />
 
-                {/* 2x2 Spec Grid (Matching Wrapped Back Card) */}
+                {/* 2x2 Spec Grid */}
                 <div
                   style={{
                     display: "grid",
                     gridTemplateColumns: "1fr 1fr",
-                    gap: "0.85rem 0.75rem",
-                    marginBottom: "1rem",
+                    gap: "0.6rem 0.5rem",
+                    marginBottom: "0.75rem",
                   }}
                 >
                   <div>
                     <div
                       className="font-display"
-                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.56rem", fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase" }}
+                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.5rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
                     >
-                      PROJECT TYPE
+                      TYPE
                     </div>
-                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "1.15rem", fontWeight: 800, marginTop: 2 }}>
+                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.96rem", fontWeight: 800, marginTop: 1 }}>
                       {item.type}
                     </div>
                   </div>
                   <div>
                     <div
                       className="font-display"
-                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.56rem", fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase" }}
+                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.5rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
                     >
-                      CORE STACK
+                      STACK
                     </div>
-                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "1.15rem", fontWeight: 800, marginTop: 2 }}>
+                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.96rem", fontWeight: 800, marginTop: 1 }}>
                       {item.primaryStack}
                     </div>
                   </div>
                   <div>
                     <div
                       className="font-display"
-                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.56rem", fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase" }}
+                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.5rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
                     >
                       DELIVERY
                     </div>
-                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "1.15rem", fontWeight: 800, marginTop: 2 }}>
+                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.96rem", fontWeight: 800, marginTop: 1 }}>
                       {item.delivery}
                     </div>
                   </div>
                   <div>
                     <div
                       className="font-display"
-                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.56rem", fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase" }}
+                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.5rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
                     >
-                      RELEASE
+                      YEAR
                     </div>
-                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "1.15rem", fontWeight: 800, marginTop: 2 }}>
+                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.96rem", fontWeight: 800, marginTop: 1 }}>
                       {item.year}
                     </div>
                   </div>
@@ -815,25 +814,25 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                 <p
                   style={{
                     color: "rgba(255, 255, 255, 0.9)",
-                    fontSize: "0.78rem",
-                    lineHeight: 1.55,
-                    marginBottom: "0.85rem",
+                    fontSize: "0.72rem",
+                    lineHeight: 1.5,
+                    marginBottom: "0.65rem",
                   }}
                 >
                   {item.description}
                 </p>
 
                 {/* Tech Tags */}
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.3rem" }}>
-                  {item.tags.slice(0, 4).map((tag) => (
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.25rem" }}>
+                  {item.tags.slice(0, 3).map((tag) => (
                     <span
                       key={tag}
                       style={{
                         background: "rgba(17, 17, 26, 0.38)",
                         border: "1px solid rgba(255, 255, 255, 0.28)",
                         color: "#FFFFFF",
-                        fontSize: "0.66rem",
-                        padding: "2px 8px",
+                        fontSize: "0.6rem",
+                        padding: "2px 7px",
                         borderRadius: 9999,
                         fontWeight: 500,
                       }}
@@ -844,22 +843,22 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                 </div>
               </div>
 
-              {/* Bottom Feature Strip (Matching Mini Album + TOP SONG Row) */}
+              {/* Bottom Feature Strip */}
               <div
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  gap: "0.7rem",
-                  paddingTop: "0.85rem",
+                  gap: "0.55rem",
+                  paddingTop: "0.65rem",
                   borderTop: "1px solid rgba(255, 255, 255, 0.25)",
-                  marginTop: "0.75rem",
+                  marginTop: "0.55rem",
                 }}
               >
                 <div
                   style={{
-                    width: 42,
-                    height: 42,
-                    borderRadius: "0.5rem",
+                    width: 34,
+                    height: 34,
+                    borderRadius: "0.45rem",
                     overflow: "hidden",
                     border: "1px solid rgba(255, 255, 255, 0.4)",
                     background: "rgba(18, 18, 28, 0.7)",
@@ -875,11 +874,11 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                       src={item.screenshot}
                       alt={item.screenshotAlt}
                       fill
-                      sizes="42px"
+                      sizes="34px"
                       style={{ objectFit: "cover" }}
                     />
                   ) : (
-                    <span className="font-condensed" style={{ color: "#FFFFFF", fontWeight: 800, fontSize: "0.85rem" }}>
+                    <span className="font-condensed" style={{ color: "#FFFFFF", fontWeight: 800, fontSize: "0.76rem" }}>
                       #{item.serial}
                     </span>
                   )}
@@ -890,13 +889,13 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                     className="font-display"
                     style={{
                       color: "rgba(255, 255, 255, 0.75)",
-                      fontSize: "0.55rem",
+                      fontSize: "0.48rem",
                       fontWeight: 800,
                       letterSpacing: "0.08em",
                       textTransform: "uppercase",
                     }}
                   >
-                    {item.href ? "LIVE DESTINATION" : "DEPLOYMENT"}
+                    {item.href ? "LIVE LINK" : "DEPLOYMENT"}
                   </div>
                   {item.href ? (
                     <a
@@ -907,13 +906,13 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                       aria-label={`Visit ${item.title} (${item.url})`}
                       style={{
                         color: "#FFFFFF",
-                        fontSize: "0.82rem",
+                        fontSize: "0.74rem",
                         fontWeight: 700,
                         textDecoration: "underline",
                         textUnderlineOffset: 3,
                         display: "inline-flex",
                         alignItems: "center",
-                        gap: 6,
+                        gap: 5,
                         maxWidth: "100%",
                       }}
                     >
@@ -928,8 +927,8 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                       </span>
                       <svg
                         aria-hidden="true"
-                        width="13"
-                        height="13"
+                        width="11"
+                        height="11"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -947,7 +946,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                     <div
                       style={{
                         color: "#FFFFFF",
-                        fontSize: "0.82rem",
+                        fontSize: "0.74rem",
                         fontWeight: 700,
                         overflow: "hidden",
                         textOverflow: "ellipsis",
@@ -976,7 +975,7 @@ export default function FreelanceSection() {
       const container = scrollRef.current;
       const firstCard = container.querySelector<HTMLElement>(".portfolio-carousel-item");
       if (firstCard) {
-        const cardWidth = firstCard.offsetWidth + 24;
+        const cardWidth = firstCard.offsetWidth + 16;
         const setWidth = portfolioItems.length * cardWidth;
         container.style.scrollSnapType = "none";
         container.scrollLeft = setWidth;
@@ -993,7 +992,7 @@ export default function FreelanceSection() {
     const firstCard = container.querySelector<HTMLElement>(".portfolio-carousel-item");
     if (!firstCard) return;
 
-    const cardWidth = firstCard.offsetWidth + 24;
+    const cardWidth = firstCard.offsetWidth + 16;
     const setWidth = portfolioItems.length * cardWidth;
     const currentScroll = container.scrollLeft;
 
@@ -1210,7 +1209,7 @@ export default function FreelanceSection() {
           className="portfolio-carousel"
           style={{
             display: "flex",
-            gap: "1.5rem",
+            gap: "1rem",
             overflowX: "auto",
             scrollSnapType: "x mandatory",
             paddingTop: "1.75rem",

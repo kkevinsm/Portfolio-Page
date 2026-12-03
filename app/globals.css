@@ -429,19 +429,19 @@ textarea:focus {
   display: none;
 }
 .portfolio-carousel-item {
-  flex: 0 0 85% !important;
-  max-width: 85% !important;
+  flex: 0 0 82% !important;
+  max-width: 82% !important;
 }
 @media (min-width: 640px) {
   .portfolio-carousel-item {
-    flex: 0 0 calc(50% - 0.65rem) !important;
-    max-width: calc(50% - 0.65rem) !important;
+    flex: 0 0 calc(50% - 0.5rem) !important;
+    max-width: calc(50% - 0.5rem) !important;
   }
 }
 @media (min-width: 1024px) {
   .portfolio-carousel-item {
-    flex: 0 0 calc(33.333% - 0.85rem) !important;
-    max-width: calc(33.333% - 0.85rem) !important;
+    flex: 0 0 calc(25% - 0.75rem) !important;
+    max-width: calc(25% - 0.75rem) !important;
   }
 }
 
