@@ -365,9 +365,6 @@ function ChromeSparkle({
         />
         <ellipse cx="32.4" cy="49.7" rx="2.4" ry="3.6" fill="#FFFFFF" opacity="0.95" filter={`url(#${uid}-blur)`} />
       </g>
-
-      {/* Crisp Dark Metallic Rim */}
-      <path d={CHROME_STAR_PATH} stroke="#090E22" strokeWidth="1.35" strokeLinejoin="round" />
     </svg>
   );
 }
