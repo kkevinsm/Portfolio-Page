@@ -40,7 +40,7 @@ export default function ContactSection() {
       } else {
         setErrorMessage(data.message || "Failed to send message. Please try again.");
       }
-    } catch (err) {
+    } catch {
       setErrorMessage("Something went wrong. Please check your internet connection.");
     } finally {
       setIsSending(false);
@@ -48,120 +48,210 @@ export default function ContactSection() {
   };
 
   const inputStyle: React.CSSProperties = {
-    background: "rgba(255,255,255,0.05)",
-    border: "1px solid rgba(255,255,255,0.1)",
-    borderRadius: "0.75rem",
-    padding: "12px 16px",
-    color: "white",
-    fontSize: "0.875rem",
+    background: "#1B1B21",
+    border: "1px solid rgba(255, 255, 255, 0.14)",
+    borderRadius: "0.9rem",
+    padding: "13px 16px",
+    color: "#F5F5F7",
+    fontSize: "0.9rem",
     width: "100%",
-    outline: "none",
-    fontFamily: "Poppins, sans-serif",
-    transition: "border-color 0.2s",
+    fontFamily: "var(--font-body)",
+    transition: "border-color 0.2s, background-color 0.2s",
   };
 
   const labelStyle: React.CSSProperties = {
-    color: "rgba(255,255,255,0.55)",
-    fontSize: "0.7rem",
-    fontWeight: 600,
+    color: "rgba(245, 245, 247, 0.72)",
+    fontSize: "0.75rem",
+    fontWeight: 700,
     textTransform: "uppercase",
-    letterSpacing: "0.08em",
-    marginBottom: 6,
+    letterSpacing: "0.1em",
+    marginBottom: 7,
     display: "block",
   };
 
-  const glassCard: React.CSSProperties = {
-    background: "rgba(255,255,255,0.04)",
-    backdropFilter: "blur(12px)",
-    WebkitBackdropFilter: "blur(12px)",
-    border: "1px solid rgba(255,255,255,0.1)",
-    borderRadius: "1rem",
-  };
-
   return (
-    <section id="contact" className="bg-contact" style={{ paddingTop: "6rem", paddingBottom: "6rem", position: "relative" }}>
+    <section
+      id="contact"
+      className="bg-contact"
+      style={{ paddingTop: "6.5rem", paddingBottom: "6.5rem", position: "relative" }}
+    >
       <div
         style={{
-          position: "absolute", top: 0, left: 0, right: 0, height: 1,
-          background: "linear-gradient(to right, transparent, rgba(73,135,164,0.4), transparent)",
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 1,
+          background: "linear-gradient(to right, transparent, rgba(203, 239, 108, 0.36), transparent)",
         }}
       />
 
       <div className="section-container">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30, filter: "blur(16px)" }}
+          initial={{ opacity: 0, y: 24, filter: "blur(12px)" }}
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          style={{ textAlign: "center", marginBottom: "4rem" }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          style={{ textAlign: "center", marginBottom: "3.75rem" }}
         >
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
-            <span style={{ width: 32, height: 1, background: "#4987A4", display: "inline-block" }} />
-            <span style={{ color: "#4987A4", fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase" }}>
-              Get In Touch
-            </span>
-            <span style={{ width: 32, height: 1, background: "#4987A4", display: "inline-block" }} />
-          </div>
-          <h2 style={{ fontSize: "2rem", fontWeight: 700, color: "white", lineHeight: 1.3 }}>
-            Let&apos;s{" "}
-            <span style={{ backgroundImage: "linear-gradient(to right, #4987A4, #D3EBF9)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
-              Work Together
-            </span>
+          <span
+            className="font-condensed"
+            style={{
+              display: "inline-block",
+              color: "#CBEF6C",
+              fontSize: "0.85rem",
+              fontWeight: 700,
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+              marginBottom: "0.65rem",
+            }}
+          >
+            Get In Touch
+          </span>
+          <h2
+            className="font-display"
+            style={{
+              fontSize: "clamp(2rem, 4vw, 2.75rem)",
+              fontWeight: 800,
+              color: "#F5F5F7",
+              lineHeight: 1.12,
+            }}
+          >
+            Let&apos;s <span style={{ color: "#CBEF6C" }}>Work Together</span>
           </h2>
-          <p style={{ color: "rgba(255,255,255,0.5)", marginTop: "1rem", maxWidth: "36rem", margin: "1rem auto 0" }}>
-            Whether it&apos;s an automation challenge, a web project, or a machine
-            learning problem — I&apos;m ready to collaborate.
+          <p
+            style={{
+              color: "rgba(245, 245, 247, 0.65)",
+              marginTop: "0.85rem",
+              maxWidth: "35rem",
+              marginLeft: "auto",
+              marginRight: "auto",
+              fontSize: "0.92rem",
+              lineHeight: 1.65,
+            }}
+          >
+            Whether it&apos;s an industrial automation challenge, a web application, or a machine learning problem, send a message below.
           </p>
         </motion.div>
 
-        <div style={{ maxWidth: "44rem", margin: "0 auto" }}>
-          {/* Contact Form */}
+        <div style={{ maxWidth: "44rem", margin: "0 auto", position: "relative" }}>
+          {/* Diffused Spectral Halo */}
+          <div
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              inset: "-8px",
+              borderRadius: "1.85rem",
+              background:
+                "linear-gradient(135deg, rgba(165,161,245,0.4) 0%, rgba(203,239,108,0.35) 52%, rgba(244,155,139,0.38) 100%)",
+              filter: "blur(24px)",
+              opacity: 0.45,
+              pointerEvents: "none",
+            }}
+          />
+
           <motion.div
-            initial={{ opacity: 0, y: 30, filter: "blur(16px)" }}
+            initial={{ opacity: 0, y: 26, filter: "blur(12px)" }}
             whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            style={{ width: "100%" }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              position: "relative",
+              padding: "1.5px",
+              borderRadius: "1.5rem",
+              background:
+                "linear-gradient(135deg, rgba(165,161,245,0.5), rgba(203,239,108,0.45), rgba(244,155,139,0.45))",
+            }}
           >
-            <div style={{ ...glassCard, padding: "2rem" }}>
-              <h3 style={{ color: "white", fontWeight: 700, fontSize: "1.1rem", marginBottom: "1.5rem" }}>
-                Send a Message
-              </h3>
+            <div
+              style={{
+                background: "#131317",
+                borderRadius: "calc(1.5rem - 1.5px)",
+                padding: "2.25rem",
+                boxShadow: "0 28px 60px -18px rgba(0, 0, 0, 0.78)",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  marginBottom: "1.5rem",
+                  flexWrap: "wrap",
+                  gap: "0.5rem",
+                }}
+              >
+                <h3
+                  className="font-display"
+                  style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "1.2rem" }}
+                >
+                  Send a Message
+                </h3>
+                <span
+                  className="font-condensed"
+                  style={{
+                    color: "rgba(245, 245, 247, 0.5)",
+                    fontSize: "0.75rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.1em",
+                    textTransform: "uppercase",
+                  }}
+                >
+                  Direct Inbox
+                </span>
+              </div>
 
               {submitted ? (
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  style={{ textAlign: "center", padding: "3rem 0" }}
+                  role="status"
+                  style={{
+                    textAlign: "center",
+                    padding: "2.75rem 1rem",
+                    background: "rgba(203, 239, 108, 0.08)",
+                    border: "1px solid rgba(203, 239, 108, 0.35)",
+                    borderRadius: "1.1rem",
+                  }}
                 >
-                  <div style={{ fontSize: "3rem", marginBottom: 16 }}>🎉</div>
-                  <div style={{ color: "#D3EBF9", fontWeight: 700, fontSize: "1.2rem", marginBottom: 8 }}>Success! Your message has been sent.</div>
-                  <div style={{ color: "rgba(255,255,255,0.5)", fontSize: "0.875rem" }}>Thank you for reaching out. I&apos;ll get back to you soon.</div>
+                  <div
+                    className="font-display"
+                    style={{ color: "#CBEF6C", fontWeight: 800, fontSize: "1.3rem", marginBottom: 8 }}
+                  >
+                    Message sent
+                  </div>
+                  <div style={{ color: "rgba(245, 245, 247, 0.75)", fontSize: "0.9rem" }}>
+                    Thank you for reaching out. I will get back to you soon.
+                  </div>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
                   {errorMessage && (
                     <div
+                      role="alert"
                       style={{
-                        background: "rgba(239, 68, 68, 0.15)",
-                        border: "1px solid rgba(239, 68, 68, 0.3)",
-                        color: "#fca5a5",
-                        padding: "10px 14px",
-                        borderRadius: "0.5rem",
-                        fontSize: "0.8rem",
+                        background: "rgba(244, 155, 139, 0.14)",
+                        border: "1px solid rgba(244, 155, 139, 0.45)",
+                        color: "#F49B8B",
+                        padding: "11px 14px",
+                        borderRadius: "0.75rem",
+                        fontSize: "0.84rem",
+                        fontWeight: 500,
                       }}
                     >
-                      ⚠️ {errorMessage}
+                      {errorMessage}
                     </div>
                   )}
 
                   <div>
-                    <label htmlFor="contact-name" style={labelStyle}>Name</label>
+                    <label htmlFor="contact-name" className="font-condensed" style={labelStyle}>
+                      Name
+                    </label>
                     <input
                       id="contact-name"
                       type="text"
-                      placeholder="Your full name"
+                      placeholder="Your Name"
                       value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                       required
@@ -171,11 +261,13 @@ export default function ContactSection() {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-email" style={labelStyle}>Email</label>
+                    <label htmlFor="contact-email" className="font-condensed" style={labelStyle}>
+                      Email
+                    </label>
                     <input
                       id="contact-email"
                       type="email"
-                      placeholder="your.email@example.com"
+                      placeholder="email@example.com"
                       value={formState.email}
                       onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                       required
@@ -185,10 +277,12 @@ export default function ContactSection() {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-message" style={labelStyle}>Message</label>
+                    <label htmlFor="contact-message" className="font-condensed" style={labelStyle}>
+                      Message
+                    </label>
                     <textarea
                       id="contact-message"
-                      placeholder="Tell me about your project or opportunity..."
+                      placeholder="Share details about your project or inquiry..."
                       rows={5}
                       value={formState.message}
                       onChange={(e) => setFormState({ ...formState, message: e.target.value })}
@@ -202,23 +296,23 @@ export default function ContactSection() {
                     type="submit"
                     id="send-message-btn"
                     disabled={isSending}
-                    whileHover={!isSending ? { scale: 1.02, boxShadow: "0 0 20px rgba(73,135,164,0.4)" } : {}}
-                    whileTap={!isSending ? { scale: 0.98 } : {}}
+                    whileHover={!isSending ? { scale: 1.015, boxShadow: "0 0 26px rgba(203, 239, 108, 0.45)" } : {}}
+                    whileTap={!isSending ? { scale: 0.985 } : {}}
                     style={{
-                      background: isSending ? "rgba(73,135,164,0.5)" : "#4987A4",
-                      color: "white",
+                      background: isSending ? "rgba(203, 239, 108, 0.45)" : "#CBEF6C",
+                      color: "#121212",
                       fontWeight: 700,
-                      padding: "14px",
-                      borderRadius: "0.75rem",
-                      fontSize: "0.9rem",
-                      border: "none",
+                      padding: "14px 24px",
+                      borderRadius: 9999,
+                      fontSize: "0.92rem",
+                      border: "1px solid rgba(203, 239, 108, 0.7)",
                       cursor: isSending ? "not-allowed" : "pointer",
-                      fontFamily: "Poppins, sans-serif",
-                      marginTop: 8,
+                      fontFamily: "var(--font-body)",
+                      marginTop: 6,
                       transition: "all 0.2s",
                     }}
                   >
-                    {isSending ? "Sending..." : "Send Message →"}
+                    {isSending ? "Sending message..." : "Send Message"}
                   </motion.button>
                 </form>
               )}
