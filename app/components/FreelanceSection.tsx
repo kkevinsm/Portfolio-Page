@@ -229,8 +229,8 @@ function TradingCard({ item }: { item: PortfolioItem }) {
         height: "100%",
         minHeight: "470px",
         borderRadius: flipped
-          ? "1.25rem 6.5rem 1.25rem 1.25rem"
-          : "6.5rem 1.25rem 1.25rem 1.25rem",
+          ? "1.25rem 2.85rem 1.25rem 1.25rem"
+          : "2.85rem 1.25rem 1.25rem 1.25rem",
       }}
     >
       <div
@@ -267,7 +267,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               inset: 0,
               backfaceVisibility: "hidden",
               WebkitBackfaceVisibility: "hidden",
-              borderRadius: "6.5rem 1.25rem 1.25rem 1.25rem",
+              borderRadius: "2.85rem 1.25rem 1.25rem 1.25rem",
               background: item.frontGradient,
               boxShadow:
                 "0 26px 52px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.45)",
@@ -301,23 +301,22 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                 minWidth: 0,
               }}
             >
-              {/* Circular Visual Frame */}
+              {/* Rounded Rectangle Screenshot Frame */}
               <div
                 style={{
                   position: "relative",
                   width: "100%",
-                  maxWidth: "215px",
-                  aspectRatio: "1 / 1",
-                  margin: "0.25rem auto 0.75rem",
+                  aspectRatio: "16 / 10",
+                  margin: "0.15rem 0 0.85rem",
                 }}
               >
                 <div
                   style={{
                     width: "100%",
                     height: "100%",
-                    borderRadius: "50%",
+                    borderRadius: "2rem 0.85rem 0.85rem 0.85rem",
                     overflow: "hidden",
-                    border: "3px solid rgba(255, 255, 255, 0.72)",
+                    border: "2.5px solid rgba(255, 255, 255, 0.72)",
                     boxShadow: "0 14px 30px rgba(15, 16, 48, 0.42)",
                     background: "rgba(18, 18, 28, 0.82)",
                     position: "relative",
@@ -331,7 +330,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                       src={item.screenshot}
                       alt={item.screenshotAlt}
                       fill
-                      sizes="(max-width: 640px) 60vw, 220px"
+                      sizes="(max-width: 640px) 85vw, (max-width: 1024px) 45vw, 30vw"
                       style={{ objectFit: "cover" }}
                     />
                   ) : (
@@ -339,7 +338,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                       <div
                         className="font-display"
                         style={{
-                          fontSize: "2.3rem",
+                          fontSize: "2.2rem",
                           fontWeight: 800,
                           color: item.accentColor,
                           lineHeight: 1,
@@ -351,8 +350,8 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                         className="font-condensed"
                         style={{
                           marginTop: 6,
-                          color: "rgba(255, 255, 255, 0.8)",
-                          fontSize: "0.78rem",
+                          color: "rgba(255, 255, 255, 0.85)",
+                          fontSize: "0.8rem",
                           fontWeight: 700,
                           letterSpacing: "0.08em",
                           textTransform: "uppercase",
@@ -364,14 +363,14 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                   )}
                 </div>
 
-                {/* Chrome 4-Point Sparkles hugging the circle */}
+                {/* Chrome 4-Point Sparkles */}
                 <ChromeSparkle
-                  size={30}
-                  style={{ position: "absolute", top: -6, right: -10, zIndex: 3 }}
+                  size={28}
+                  style={{ position: "absolute", top: -10, right: -10, zIndex: 3 }}
                 />
                 <ChromeSparkle
-                  size={22}
-                  style={{ position: "absolute", bottom: 14, left: -12, zIndex: 3 }}
+                  size={20}
+                  style={{ position: "absolute", bottom: -8, left: -8, zIndex: 3 }}
                 />
               </div>
 
@@ -464,19 +463,71 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                   </div>
                 </div>
 
-                {/* Flip Cue */}
+                {/* Bottom Action Bar: Flip Cue + Clickable Live Link Icon */}
                 <div
-                  className="font-condensed"
                   style={{
-                    marginTop: "0.75rem",
-                    color: "rgba(255, 255, 255, 0.85)",
-                    fontSize: "0.72rem",
-                    fontWeight: 700,
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
+                    marginTop: "0.9rem",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "0.5rem",
                   }}
                 >
-                  Tap card for specs →
+                  <span
+                    className="font-condensed"
+                    style={{
+                      color: "rgba(255, 255, 255, 0.88)",
+                      fontSize: "0.74rem",
+                      fontWeight: 700,
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    Tap card for specs →
+                  </span>
+
+                  {item.href && (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      aria-label={`Visit ${item.title} (${item.url})`}
+                      title={`Open ${item.url}`}
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 6,
+                        padding: "6px 12px",
+                        minHeight: 36,
+                        borderRadius: 9999,
+                        background: "rgba(17, 17, 24, 0.72)",
+                        border: "1px solid rgba(255, 255, 255, 0.45)",
+                        color: "#FFFFFF",
+                        fontSize: "0.72rem",
+                        fontWeight: 700,
+                        textDecoration: "none",
+                        transition: "transform 0.2s ease, background-color 0.2s ease",
+                      }}
+                    >
+                      <span>Visit</span>
+                      <svg
+                        aria-hidden="true"
+                        width="13"
+                        height="13"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                      </svg>
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
@@ -569,7 +620,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               backfaceVisibility: "hidden",
               WebkitBackfaceVisibility: "hidden",
               transform: "rotateY(180deg)",
-              borderRadius: "1.25rem 6.5rem 1.25rem 1.25rem",
+              borderRadius: "1.25rem 2.85rem 1.25rem 1.25rem",
               background: item.backGradient,
               boxShadow:
                 "0 26px 52px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.38)",
@@ -853,20 +904,44 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
+                      aria-label={`Visit ${item.title} (${item.url})`}
                       style={{
                         color: "#FFFFFF",
                         fontSize: "0.82rem",
                         fontWeight: 700,
                         textDecoration: "underline",
                         textUnderlineOffset: 3,
-                        display: "inline-block",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 6,
                         maxWidth: "100%",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        whiteSpace: "nowrap",
                       }}
                     >
-                      {item.url}
+                      <span
+                        style={{
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {item.url}
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        width="13"
+                        height="13"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        style={{ flexShrink: 0 }}
+                      >
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                      </svg>
                     </a>
                   ) : (
                     <div
