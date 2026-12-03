@@ -189,17 +189,17 @@ const portfolioItems: PortfolioItem[] = [
     id: "fl-ragmon",
     serial: "07",
     editionLabel: "7TH AI RAG AGENT",
-    title: "RAGMon Agent",
+    title: "RAGMON",
     url: "github.com/kkevinsm/ragmon-agent",
     href: "https://github.com/kkevinsm/ragmon-agent",
     type: "Multi-Format RAG",
     category: "AI Backend Agent",
-    primaryStack: "Python / Qdrant",
+    primaryStack: "FastAPI / Qdrant",
     delivery: "Inngest + OCR",
     year: "2026",
     description:
-      "Production-ready multi-format RAG agent with Inngest orchestration, Qdrant hybrid search, OCR, and BYOK multi-provider LLM.",
-    tags: ["Python", "RAG", "Qdrant", "Inngest"],
+      "Production-ready multi-format RAG agent with Inngest orchestration, Qdrant hybrid search, BM25, and Tesseract OCR.",
+    tags: ["FastAPI", "Inngest", "Qdrant", "LlamaIndex"],
     accentColor: "#F49B8B",
     frontGradient:
       "linear-gradient(145deg, #f5b3a2 0%, #a5a1f5 34%, #3d48b5 72%, #5944b5 88%, #cbe889 100%)",
@@ -208,7 +208,7 @@ const portfolioItems: PortfolioItem[] = [
     spineGradient:
       "linear-gradient(180deg, rgba(252,206,194,0.72) 0%, rgba(176,170,248,0.52) 55%, rgba(206,236,144,0.64) 100%)",
     screenshot: null,
-    screenshotAlt: "RAGMon Agent preview coming soon",
+    screenshotAlt: "RAGMON preview coming soon",
     status: "Open Source",
   },
 ];
