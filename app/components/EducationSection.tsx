@@ -223,7 +223,7 @@ export default function EducationSection() {
                 </div>
               </div>
 
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 6 }}>
+              <div className="edu-meta-group">
                 <div
                   className="font-condensed"
                   style={{
