@@ -134,35 +134,9 @@ const portfolioItems: PortfolioItem[] = [
     status: "Live",
   },
   {
-    id: "fl-evote",
-    serial: "05",
-    editionLabel: "5TH WEB PLATFORM",
-    title: "Organization E-Vote",
-    url: "Organization E-Voting",
-    href: null,
-    type: "Voting Platform",
-    category: "Web Application",
-    primaryStack: "Laravel / React",
-    delivery: "Real-time Tally",
-    year: "2025",
-    description:
-      "Customizable online e-voting platform for organization elections with real-time vote counting and ballot verification.",
-    tags: ["Laravel", "React", "E-Voting", "Real-time"],
-    accentColor: "#CBEF6C",
-    frontGradient:
-      "linear-gradient(145deg, #d7f28a 0%, #7ad8cb 32%, #4d50bd 70%, #6b49ba 88%, #f2b499 100%)",
-    backGradient:
-      "linear-gradient(215deg, #6aa8b8 0%, #494bb0 48%, #5a42ad 78%, #84a89e 100%)",
-    spineGradient:
-      "linear-gradient(180deg, rgba(224,248,176,0.7) 0%, rgba(145,204,224,0.52) 55%, rgba(242,188,162,0.62) 100%)",
-    screenshot: null,
-    screenshotAlt: "Organization E-Vote platform preview",
-    status: "Live",
-  },
-  {
     id: "fl-genmagang",
-    serial: "06",
-    editionLabel: "6TH AI PLATFORM",
+    serial: "05",
+    editionLabel: "5TH AI PLATFORM",
     title: "GenMagang",
     url: "genmagang.web.id",
     href: "https://genmagang.web.id",
@@ -187,8 +161,8 @@ const portfolioItems: PortfolioItem[] = [
   },
   {
     id: "fl-ragmon",
-    serial: "07",
-    editionLabel: "7TH AI RAG AGENT",
+    serial: "06",
+    editionLabel: "6TH AI RAG AGENT",
     title: "RAGMON",
     url: "github.com/kkevinsm/ragmon-agent",
     href: "https://github.com/kkevinsm/ragmon-agent",
@@ -210,6 +184,32 @@ const portfolioItems: PortfolioItem[] = [
     screenshot: null,
     screenshotAlt: "RAGMON preview coming soon",
     status: "Open Source",
+  },
+  {
+    id: "fl-evote",
+    serial: "07",
+    editionLabel: "7TH WEB PLATFORM",
+    title: "Organization E-Vote",
+    url: "Organization E-Voting",
+    href: null,
+    type: "Voting Platform",
+    category: "Web Application",
+    primaryStack: "Laravel / React",
+    delivery: "Real-time Tally",
+    year: "2025",
+    description:
+      "Customizable online e-voting platform for organization elections with real-time vote counting and ballot verification.",
+    tags: ["Laravel", "React", "E-Voting", "Real-time"],
+    accentColor: "#CBEF6C",
+    frontGradient:
+      "linear-gradient(145deg, #d7f28a 0%, #7ad8cb 32%, #4d50bd 70%, #6b49ba 88%, #f2b499 100%)",
+    backGradient:
+      "linear-gradient(215deg, #6aa8b8 0%, #494bb0 48%, #5a42ad 78%, #84a89e 100%)",
+    spineGradient:
+      "linear-gradient(180deg, rgba(224,248,176,0.7) 0%, rgba(145,204,224,0.52) 55%, rgba(242,188,162,0.62) 100%)",
+    screenshot: null,
+    screenshotAlt: "Organization E-Vote platform preview",
+    status: "Live",
   },
 ];
 
