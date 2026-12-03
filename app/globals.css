@@ -86,11 +86,6 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-.aura-pill-solid:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 0 24px rgba(203, 239, 108, 0.38);
-}
-
 .aura-pill-outline {
   background: rgba(255, 255, 255, 0.05);
   color: #F5F5F7;
@@ -98,11 +93,6 @@
   border-radius: 9999px;
   font-weight: 600;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-.aura-pill-outline:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.48);
 }
 
 .aura-circle-btn {
@@ -116,9 +106,21 @@
   transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
-.aura-circle-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.5);
+@media (hover: hover) and (pointer: fine) {
+  .aura-pill-solid:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 24px rgba(203, 239, 108, 0.38);
+  }
+
+  .aura-pill-outline:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.48);
+  }
+
+  .aura-circle-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
 }
 
 /* ── Layout helpers (guaranteed to work, no Tailwind scanning needed) ── */

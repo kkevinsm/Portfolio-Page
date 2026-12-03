@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useCanHover } from "../hooks/useCanHover";
 
 interface CvModalProps {
   isOpen: boolean;
@@ -9,6 +10,7 @@ interface CvModalProps {
 }
 
 export default function CvModal({ isOpen, onClose }: CvModalProps) {
+  const canHover = useCanHover();
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -118,11 +120,12 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                   transition: "all 0.2s",
                   flexShrink: 0,
                 }}
-                onMouseEnter={(e) => {
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== "mouse") return;
                   e.currentTarget.style.background = "rgba(255, 255, 255, 0.12)";
                   e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.45)";
                 }}
-                onMouseLeave={(e) => {
+                onPointerLeave={(e) => {
                   e.currentTarget.style.background = "rgba(255, 255, 255, 0.05)";
                   e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.22)";
                 }}
@@ -487,10 +490,14 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                       window.print();
                     } catch { }
                   }}
-                  whileHover={{
-                    scale: 1.04,
-                    boxShadow: "0 0 22px rgba(203, 239, 108, 0.42)",
-                  }}
+                  whileHover={
+                    canHover
+                      ? {
+                          scale: 1.04,
+                          boxShadow: "0 0 22px rgba(203, 239, 108, 0.42)",
+                        }
+                      : undefined
+                  }
                   whileTap={{ scale: 0.96 }}
                   style={{
                     background: "#CBEF6C",
@@ -526,8 +533,12 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                     cursor: "pointer",
                     transition: "all 0.2s",
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(255, 255, 255, 0.14)")}
-                  onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(255, 255, 255, 0.05)")}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === "mouse") e.currentTarget.style.background = "rgba(255, 255, 255, 0.14)";
+                  }}
+                  onPointerLeave={(e) => {
+                    e.currentTarget.style.background = "rgba(255, 255, 255, 0.05)";
+                  }}
                 >
                   Close
                 </button>

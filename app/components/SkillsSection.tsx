@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import TiltCard from "./TiltCard";
+import { useCanHover } from "../hooks/useCanHover";
 
 const skillCategories = [
   {
@@ -57,6 +58,7 @@ const skillCategories = [
 ];
 
 export default function SkillsSection() {
+  const canHover = useCanHover();
   return (
     <section
       id="skills"
@@ -203,7 +205,7 @@ export default function SkillsSection() {
                   {cat.skills.map((skill, sIdx) => (
                     <motion.div
                       key={skill}
-                      whileHover={{ x: 4 }}
+                      whileHover={canHover ? { x: 4 } : undefined}
                       transition={{ type: "spring", stiffness: 420, damping: 28 }}
                       style={{
                         display: "flex",

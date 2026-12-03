@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence, animate, useScroll, useSpring } from "framer-motion";
+import { useCanHover } from "../hooks/useCanHover";
 
 const navLinks = [
   { label: "Education", href: "#education", accent: "#CBEF6C", isRoute: false },
@@ -16,6 +17,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const isHome = pathname === "/";
+  const canHover = useCanHover();
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -219,7 +221,7 @@ export default function Navbar() {
             <motion.a
               href={isHome ? "#overview" : "/"}
               onClick={(e) => handleNavClick(e, "#overview", false)}
-              whileHover={{ scale: 1.03 }}
+              whileHover={canHover ? { scale: 1.03 } : undefined}
               whileTap={{ scale: 0.97 }}
               transition={{ type: "spring", stiffness: 400, damping: 24 }}
               style={{
@@ -371,10 +373,14 @@ export default function Navbar() {
                   href={isHome ? "#contact" : "/#contact"}
                   id="hire-me-btn"
                   onClick={(e) => handleNavClick(e, "#contact", false)}
-                  whileHover={{
-                    scale: 1.05,
-                    boxShadow: "0 0 24px rgba(203, 239, 108, 0.42)",
-                  }}
+                  whileHover={
+                    canHover
+                      ? {
+                          scale: 1.05,
+                          boxShadow: "0 0 24px rgba(203, 239, 108, 0.42)",
+                        }
+                      : undefined
+                  }
                   whileTap={{ scale: 0.95 }}
                   transition={{ type: "spring", stiffness: 420, damping: 24 }}
                   style={{

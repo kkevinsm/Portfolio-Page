@@ -2,19 +2,23 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence, animate } from "framer-motion";
+import { useCanHover } from "../hooks/useCanHover";
 
 export default function Footer() {
   const year = new Date().getFullYear();
   const [isTopHovered, setIsTopHovered] = useState(false);
+  const canHover = useCanHover();
 
   const handleScrollToTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
+    setIsTopHovered(false);
     const start = window.scrollY;
+    if (start <= 0) return;
     animate(start, 0, {
-      duration: 0.85,
+      duration: 0.75,
       ease: [0.22, 1, 0.36, 1],
       onUpdate: (latest) => {
-        window.scrollTo(0, latest);
+        window.scrollTo({ top: latest, behavior: "instant" });
       },
     });
   };
@@ -133,13 +137,19 @@ export default function Footer() {
           <motion.a
             href="#overview"
             onClick={handleScrollToTop}
-            onMouseEnter={() => setIsTopHovered(true)}
-            onMouseLeave={() => setIsTopHovered(false)}
-            whileHover={{
-              scale: 1.05,
-              borderColor: "rgba(255, 255, 255, 0.55)",
-              backgroundColor: "rgba(255, 255, 255, 0.1)",
+            onPointerEnter={(e) => {
+              if (canHover && e.pointerType === "mouse") setIsTopHovered(true);
             }}
+            onPointerLeave={() => setIsTopHovered(false)}
+            whileHover={
+              canHover
+                ? {
+                    scale: 1.05,
+                    borderColor: "rgba(255, 255, 255, 0.55)",
+                    backgroundColor: "rgba(255, 255, 255, 0.1)",
+                  }
+                : undefined
+            }
             whileTap={{ scale: 0.95 }}
             aria-label="Scroll back to top"
             title="Scroll back to top"
@@ -150,8 +160,8 @@ export default function Footer() {
               gap: 6,
               height: 44,
               minWidth: 44,
-              paddingLeft: isTopHovered ? 16 : 12,
-              paddingRight: isTopHovered ? 16 : 12,
+              paddingLeft: canHover && isTopHovered ? 16 : 12,
+              paddingRight: canHover && isTopHovered ? 16 : 12,
               borderRadius: 9999,
               background: "rgba(255, 255, 255, 0.05)",
               border: "1px solid rgba(255, 255, 255, 0.22)",
@@ -159,13 +169,14 @@ export default function Footer() {
               textDecoration: "none",
               fontSize: "0.9rem",
               fontWeight: 700,
-              transition: "all 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
+              transition: "padding 0.22s ease, border-color 0.2s ease, background-color 0.2s ease",
               cursor: "pointer",
+              WebkitTapHighlightColor: "transparent",
             }}
           >
             <span aria-hidden="true">↑</span>
             <AnimatePresence>
-              {isTopHovered && (
+              {canHover && isTopHovered && (
                 <motion.span
                   initial={{ opacity: 0, width: 0 }}
                   animate={{ opacity: 1, width: "auto" }}

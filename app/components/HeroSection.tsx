@@ -4,6 +4,7 @@ import { useState } from "react";
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import CvModal from "./CvModal";
+import { useCanHover } from "../hooks/useCanHover";
 
 const BoosterPack3D = dynamic(() => import("./BoosterPack3D"), {
   ssr: false,
@@ -35,6 +36,7 @@ const heroStats = [
 
 export default function HeroSection() {
   const [isCvModalOpen, setIsCvModalOpen] = useState(false);
+  const canHover = useCanHover();
 
   return (
     <section
@@ -149,7 +151,7 @@ export default function HeroSection() {
             <motion.a
               href="#freelance"
               id="view-projects-btn"
-              whileHover={{ scale: 1.04, boxShadow: "0 0 26px rgba(255, 255, 255, 0.25)" }}
+              whileHover={canHover ? { scale: 1.04, boxShadow: "0 0 26px rgba(255, 255, 255, 0.25)" } : undefined}
               whileTap={{ scale: 0.97 }}
               style={{
                 background: "#FFFFFF",
@@ -168,11 +170,15 @@ export default function HeroSection() {
             <motion.button
               id="download-cv-btn"
               onClick={() => setIsCvModalOpen(true)}
-              whileHover={{
-                scale: 1.04,
-                backgroundColor: "rgba(255, 255, 255, 0.1)",
-                borderColor: "rgba(255, 255, 255, 0.55)",
-              }}
+              whileHover={
+                canHover
+                  ? {
+                      scale: 1.04,
+                      backgroundColor: "rgba(255, 255, 255, 0.1)",
+                      borderColor: "rgba(255, 255, 255, 0.55)",
+                    }
+                  : undefined
+              }
               whileTap={{ scale: 0.97 }}
               style={{
                 border: "1px solid rgba(255, 255, 255, 0.26)",
@@ -197,7 +203,7 @@ export default function HeroSection() {
                 initial={{ opacity: 0, y: 18, filter: "blur(10px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ delay: 0.45 + i * 0.1, duration: 0.65 }}
-                whileHover={{ y: -3, borderColor: `${item.accent}66` }}
+                whileHover={canHover ? { y: -3, borderColor: `${item.accent}66` } : undefined}
                 style={{
                   background: "#15151A",
                   border: "1px solid rgba(255, 255, 255, 0.1)",

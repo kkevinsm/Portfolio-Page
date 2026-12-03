@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { useRef, useEffect, useState, useId } from "react";
 import TiltCard from "./TiltCard";
+import { useCanHover } from "../hooks/useCanHover";
 
 interface PortfolioItem {
   id: string;
@@ -1170,6 +1171,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
 export default function FreelanceSection() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const isAnimatingRef = useRef(false);
+  const canHover = useCanHover();
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -1306,7 +1308,7 @@ export default function FreelanceSection() {
               <div style={{ display: "flex", alignItems: "center", gap: "0.55rem" }}>
                 <motion.button
                   type="button"
-                  whileHover={{ scale: 1.06, borderColor: "rgba(255,255,255,0.55)", backgroundColor: "rgba(255,255,255,0.1)" }}
+                  whileHover={canHover ? { scale: 1.06, borderColor: "rgba(255,255,255,0.55)", backgroundColor: "rgba(255,255,255,0.1)" } : undefined}
                   whileTap={{ scale: 0.94 }}
                   onClick={() => scroll("left")}
                   aria-label="Scroll projects left"
@@ -1328,7 +1330,7 @@ export default function FreelanceSection() {
                 </motion.button>
                 <motion.button
                   type="button"
-                  whileHover={{ scale: 1.06, borderColor: "rgba(255,255,255,0.55)", backgroundColor: "rgba(255,255,255,0.1)" }}
+                  whileHover={canHover ? { scale: 1.06, borderColor: "rgba(255,255,255,0.55)", backgroundColor: "rgba(255,255,255,0.1)" } : undefined}
                   whileTap={{ scale: 0.94 }}
                   onClick={() => scroll("right")}
                   aria-label="Scroll projects right"

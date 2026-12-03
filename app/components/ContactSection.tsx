@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useState } from "react";
+import { useCanHover } from "../hooks/useCanHover";
 
 const contactChannels = [
   {
@@ -77,6 +78,7 @@ const contactChannels = [
 ];
 
 export default function ContactSection() {
+  const canHover = useCanHover();
   const [formState, setFormState] = useState({ name: "", email: "", message: "" });
   const [isSending, setIsSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -222,11 +224,15 @@ export default function ContactSection() {
                 href={ch.href}
                 target={ch.external ? "_blank" : undefined}
                 rel={ch.external ? "noopener noreferrer" : undefined}
-                whileHover={{
-                  borderColor: "rgba(255, 255, 255, 0.42)",
-                  backgroundColor: "rgba(255, 255, 255, 0.04)",
-                  x: 5,
-                }}
+                whileHover={
+                  canHover
+                    ? {
+                        borderColor: "rgba(255, 255, 255, 0.42)",
+                        backgroundColor: "rgba(255, 255, 255, 0.04)",
+                        x: 5,
+                      }
+                    : undefined
+                }
                 whileTap={{ scale: 0.99 }}
                 transition={{ type: "spring", stiffness: 380, damping: 26 }}
                 style={{
@@ -481,7 +487,7 @@ export default function ContactSection() {
                       type="submit"
                       id="send-message-btn"
                       disabled={isSending}
-                      whileHover={!isSending ? { scale: 1.015, boxShadow: "0 0 24px rgba(203, 239, 108, 0.38)" } : {}}
+                      whileHover={canHover && !isSending ? { scale: 1.015, boxShadow: "0 0 24px rgba(203, 239, 108, 0.38)" } : undefined}
                       whileTap={!isSending ? { scale: 0.985 } : {}}
                       style={{
                         background: isSending ? "rgba(203, 239, 108, 0.45)" : "#CBEF6C",

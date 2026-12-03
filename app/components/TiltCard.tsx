@@ -90,19 +90,19 @@ export default function TiltCard({
       <motion.div
         ref={cardRef}
         onPointerEnter={(e) => {
-          setIsActive(true);
-          updateTiltFromClient(e.clientX, e.clientY);
-        }}
-        onPointerDown={(e) => {
+          if (e.pointerType !== "mouse") return;
           setIsActive(true);
           updateTiltFromClient(e.clientX, e.clientY);
         }}
         onPointerMove={(e) => {
+          if (e.pointerType !== "mouse") return;
           updateTiltFromClient(e.clientX, e.clientY);
         }}
         onPointerUp={resetTilt}
         onPointerCancel={resetTilt}
-        onPointerLeave={resetTilt}
+        onPointerLeave={(e) => {
+          if (e.pointerType === "mouse") resetTilt();
+        }}
         onTouchStart={(e) => {
           setIsActive(true);
           if (e.touches[0]) {

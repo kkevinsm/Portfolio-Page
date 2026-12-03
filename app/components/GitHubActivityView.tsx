@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { motion } from "framer-motion";
+import { useCanHover } from "../hooks/useCanHover";
 
 const GITHUB_USERNAME = "kkevinsm";
 
@@ -106,6 +107,7 @@ function getLevelStyle(level: 0 | 1 | 2 | 3 | 4): React.CSSProperties {
 }
 
 export default function GitHubActivityView() {
+  const canHover = useCanHover();
   const [user, setUser] = useState<GitHubUser | null>(null);
   const [weeks, setWeeks] = useState<ContributionDay[][]>([]);
   const [totalLast6Months, setTotalLast6Months] = useState<number>(0);
@@ -561,7 +563,7 @@ export default function GitHubActivityView() {
                     href={repo.html_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    whileHover={{ x: 4 }}
+                    whileHover={canHover ? { x: 4 } : undefined}
                     transition={{ type: "spring", stiffness: 420, damping: 28 }}
                     style={{
                       display: "flex",
@@ -703,7 +705,7 @@ export default function GitHubActivityView() {
                       href={`https://github.com/${ev.repo.name}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      whileHover={{ x: 4 }}
+                      whileHover={canHover ? { x: 4 } : undefined}
                       transition={{ type: "spring", stiffness: 420, damping: 28 }}
                       style={{
                         display: "flex",
