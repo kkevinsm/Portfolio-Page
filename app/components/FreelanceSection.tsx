@@ -279,7 +279,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
       holographic={false}
       style={{
         height: "100%",
-        minHeight: "440px",
+        minHeight: "396px",
         borderRadius: flipped
           ? "1.1rem 2.35rem 1.1rem 1.1rem"
           : "2.35rem 1.1rem 1.1rem 1.1rem",
@@ -296,7 +296,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
           position: "relative",
           width: "100%",
           height: "100%",
-          minHeight: "440px",
+          minHeight: "396px",
           perspective: "1200px",
           cursor: "pointer",
           WebkitTapHighlightColor: "transparent",
@@ -309,7 +309,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
             position: "relative",
             width: "100%",
             height: "100%",
-            minHeight: "440px",
+            minHeight: "396px",
             transformStyle: "preserve-3d",
             WebkitTransformStyle: "preserve-3d",
           }}
@@ -879,9 +879,9 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                 <p
                   style={{
                     color: "rgba(255, 255, 255, 0.9)",
-                    fontSize: "0.7rem",
-                    lineHeight: 1.48,
-                    marginBottom: "0.55rem",
+                    fontSize: "0.69rem",
+                    lineHeight: 1.42,
+                    marginBottom: "0.45rem",
                     display: "-webkit-box",
                     WebkitLineClamp: 3,
                     WebkitBoxOrient: "vertical",
