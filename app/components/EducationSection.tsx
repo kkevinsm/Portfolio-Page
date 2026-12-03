@@ -196,21 +196,21 @@ export default function EducationSection() {
                     width: 52,
                     height: 52,
                     borderRadius: "0.9rem",
-                    background: "rgba(255, 255, 255, 0.05)",
-                    border: "1px solid rgba(255, 255, 255, 0.18)",
+                    background: "#FFFFFF",
+                    border: "1px solid rgba(255, 255, 255, 0.22)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     flexShrink: 0,
-                    padding: 6,
+                    padding: 5,
                     overflow: "hidden",
                   }}
                 >
                   <Image
-                    src="/its_logo.png"
+                    src="/logo-its-biru-transparan2.png"
                     alt={education.institution}
-                    width={40}
-                    height={40}
+                    width={1400}
+                    height={902}
                     style={{ objectFit: "contain", width: "100%", height: "100%" }}
                   />
                 </div>
