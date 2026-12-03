@@ -5,33 +5,58 @@ import TiltCard from "./TiltCard";
 
 const experiences = [
   {
-    id: "exp-sharp",
+    id: "exp-bni",
     index: "01",
-    company: "PT Sharp Electronics Indonesia",
+    company: "PT Bank Negara Indonesia",
+    location: "Central Jakarta",
+    role: "IT Strategy & Architecture (IT Project Manager Intern)",
+    period: "Sep 2026 – Present",
+    yearBadge: "2026–Present",
+    duration: "Maganghub by KEMNAKER RI",
+    type: "IT PM Intern",
+    metric: "6–11 Wks",
+    metricLabel: "Accelerated time-to-market",
+    accentColor: "#CBEF6C",
+    accentBg: "rgba(203, 239, 108, 0.12)",
+    accentBorder: "rgba(203, 239, 108, 0.36)",
+    tags: ["Jira", "SDLC Governance", "Critical Path", "GitLab", "REST/SOA API", "Excel Modelling"],
+    description:
+      "Governed master schedules, end-to-end SDLC, and large-scale API & database release readiness across BNIdirect Supply Chain (FSCM) Release 3.",
+    highlights: [
+      "Governed a 241-working-day master schedule and testing plan for 8,904 test cases (10 testers) across BNIdirect Supply Chain apps (FSCM) Release 3 using Jira and Excel critical path models.",
+      "Coordinated end-to-end SDLC across 4 parallel development streams and 10+ divisions, verifying GitLab code sign-offs, Delivery Forms (DF), and microservices readiness to accelerate time-to-market by 6 to 11 weeks.",
+      "Collaborated with developers and QA team to triage production incidents, coordinate query optimization in Pre-Production environments (reducing response latency to <30s), and manage controlled rollback/re-promotion workflows.",
+      "Aligned technical specifications and validation workflows for REST/SOA API integrations and large-scale database migrations (239,000+ records), resolving 14–15 data discrepancies ahead of year-end change freezes.",
+    ],
+  },
+  {
+    id: "exp-sharp",
+    index: "02",
+    company: "PT SHARP Electronics Indonesia",
     location: "Karawang, West Java",
     role: "Production Engineering Intern",
     period: "Nov 2025 – Feb 2026",
     yearBadge: "2025–2026",
     duration: "4 Months",
-    type: "Internship & Thesis",
+    type: "Internship & Final Project",
     metric: "22 PLCs",
-    metricLabel: "Integrated over TCP/IP SLMP",
+    metricLabel: "Integrated over TCP protocols",
     accentColor: "#F49B8B",
     accentBg: "rgba(244, 155, 139, 0.12)",
     accentBorder: "rgba(244, 155, 139, 0.36)",
-    tags: ["Deep Learning", "LSTM", "Node-RED", ".NET", "Mitsubishi PLC", "IIoT"],
+    tags: ["Deep Learning", "LSTM Autoencoders", "Node-RED", ".NET Framework", "SQL", "Mitsubishi PLC", "IIoT"],
     description:
-      "Engineered industrial AI prediction systems and real-time production monitoring platforms across 22 factory PLCs and HMIs for PT Sharp Electronics Indonesia.",
+      "Engineered industrial AI quality prediction systems and real-time production monitoring dashboards across 22 factory PLCs and HMIs for PT SHARP Electronics Indonesia.",
     highlights: [
-      "Developed a Quality Prediction System based on Auto Bellow Machine torque profiles using LSTM Autoencoders.",
-      "Built a Centralized Production Monitoring dashboard with Node-RED and .NET Framework for real-time visualization.",
-      "Integrated 22 PLCs & HMIs over TCP/IP SLMP protocol for continuous factory floor data acquisition.",
-      "Established IIoT data pipelines interfacing Mitsubishi FX-Series PLCs directly to modern web interfaces.",
+      "Developed a Quality Prediction System based on Torque Profiles Analysis at Auto Bellow Machine using Deep Learning (LSTM Autoencoders) Method (Final Project).",
+      "Engineered a Centralized Production Monitoring System dashboard using Node-RED, .NET Framework, and SQL databases for real-time visualization of manufacturing operations.",
+      "Integrated 22 PLCs and HMIs across multiple workstations utilizing TCP-based communication protocols for centralized monitoring data transmission.",
+      "Established robust Industrial IoT data pipelines to interface Mitsubishi PLCs with the web platform, ensuring reliable data streaming of key process parameters.",
     ],
   },
   {
     id: "exp-petrokimia",
-    index: "02",
+    index: "03",
     company: "PT Petrokimia Gresik",
     location: "Gresik, East Java",
     role: "Instrumentation Maintenance Engineering Intern",
@@ -46,12 +71,37 @@ const experiences = [
     accentBorder: "rgba(124, 232, 255, 0.34)",
     tags: ["DCS", "HMI", "Instrumentation", "PFD", "Control System", "Maintenance"],
     description:
-      "Hands-on field instrumentation troubleshooting, DCS monitoring, and control system PFD design for strategic turbine retrofits at PT Petrokimia Gresik.",
+      "Hands-on field instrumentation troubleshooting, DCS monitoring, and control system PFD design for strategic steam turbine retrofits at PT Petrokimia Gresik.",
     highlights: [
-      "Monitored DCS and HMI process telemetry to analyze control loops and detect operational anomalies.",
-      "Supported field technicians with transmitter calibration, control valve troubleshooting, and preventive maintenance.",
-      "Designed control system architecture & Process Flow Diagrams (PFD) for a strategic steam turbine DCS retrofit.",
-      "Defined component integration specifications, reducing critical instrument downtime by an estimated 15%.",
+      "Analyzed control system performance by monitoring DCS and HMI data to identify operational anomalies and support system optimization efforts.",
+      "Supported field technicians in calibration, troubleshooting, and preventive maintenance of critical process instruments (e.g., transmitters, control valves).",
+      "Designed control system architecture and Process Flow Diagram (PFD) for a strategic steam turbine retrofit project, migrating from conventional control to a modern DCS.",
+      "Defined technical specifications and integration workflows for critical new components, reducing downtime of critical instruments by an estimated 15%.",
+    ],
+  },
+  {
+    id: "exp-pertamina",
+    index: "04",
+    company: "PT Pertamina Trans Kontinental",
+    location: "Semarang, Central Java",
+    role: "Research Engineering Intern — ARSY B Mark II",
+    period: "Aug 2023 – Nov 2023",
+    yearBadge: "2023",
+    duration: "4 Months",
+    type: "Research Internship",
+    metric: "-40%",
+    metricLabel: "Remote controller weight reduction",
+    accentColor: "#A5A1F5",
+    accentBg: "rgba(165, 161, 245, 0.12)",
+    accentBorder: "rgba(165, 161, 245, 0.36)",
+    tags: ["3D Printing", "Computer Vision", "Embedded Systems", "RC Systems", "Return-to-Home"],
+    description:
+      "Redesigned the ARSY B Mark II remote-controlled buoy controller, integrated real-time vision navigation, and engineered automated return-to-home recovery protocols.",
+    highlights: [
+      "Product redesign and manufacturing of a feature-upgraded remote controller using 3D printing technology, improving ergonomic usability and reducing overall weight by 40%.",
+      "Executed comprehensive maintenance and system troubleshooting on the ARSY B MARK II's hull and propulsion mechanisms for maximum operational readiness.",
+      "Integrated an advanced vision camera system into the remote-controlled buoy, enhancing real-time monitoring capabilities and enabling more precise navigation control.",
+      "Engineered and implemented an automated \"return-to-home\" feature, significantly improving operational efficiency and ensuring secure recovery protocols.",
     ],
   },
 ];
@@ -119,7 +169,7 @@ export default function ExperienceSection() {
               marginRight: "auto",
             }}
           >
-            Industrial internship roles building automation, AI monitoring, and control system pipelines.
+            Industry roles spanning IT project management &amp; SDLC governance, industrial automation, IIoT monitoring, and marine robotics.
           </p>
         </motion.div>
 

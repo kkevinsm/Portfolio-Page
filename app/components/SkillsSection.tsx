@@ -5,55 +5,53 @@ import TiltCard from "./TiltCard";
 
 const skillCategories = [
   {
-    id: "industrial-automation",
+    id: "web-software",
     index: "01",
+    title: "Web, Cloud & AI Engineering",
+    accent: "#CBEF6C",
+    accentBg: "rgba(203, 239, 108, 0.12)",
+    accentBorder: "rgba(203, 239, 108, 0.34)",
+    skills: [
+      "HTML5 / CSS3 / JS / TypeScript / PHP",
+      "Laravel, Next.js, ReactJS, Tailwind CSS",
+      "Python & Deep Learning (LSTM Autoencoders)",
+      "Computer Vision",
+      "MySQL, PostgreSQL, Cloudflare R2",
+      "Vercel, Cloudflare Workers, Docker",
+      "Git / GitLab, Socket.IO & WebSockets",
+    ],
+  },
+  {
+    id: "industrial-automation",
+    index: "02",
     title: "Industrial Automation & Hardware",
     accent: "#F7C46C",
     accentBg: "rgba(247, 196, 108, 0.12)",
     accentBorder: "rgba(247, 196, 108, 0.34)",
     skills: [
-      "PLC Programming",
-      "SCADA Systems",
-      "Automation & IoT (C/C++/C#)",
-      "Embedded Systems",
-      "3D Design (Autodesk Fusion)",
-      "Mitsubishi FX-Series",
-      "Node-RED",
-      "Sensors & Microcontrollers",
+      "PLC Programming (Mitsubishi)",
+      "SCADA & DCS Systems",
+      "Automation & IoT (C, C++, C#)",
+      ".NET Framework & Node-RED",
+      "Embedded Systems & Sensors",
+      "3D CAD (Autodesk Fusion)",
     ],
   },
   {
-    id: "web-software",
-    index: "02",
-    title: "Web & Software Engineering",
-    accent: "#CBEF6C",
-    accentBg: "rgba(203, 239, 108, 0.12)",
-    accentBorder: "rgba(203, 239, 108, 0.34)",
-    skills: [
-      "Frontend & Backend",
-      "HTML / CSS / JS",
-      "PHP & Laravel",
-      "ReactJS & Next.js",
-      "Python Programming",
-      "MySQL",
-      "TypeScript",
-      "Socket.IO",
-    ],
-  },
-  {
-    id: "creative-tools",
+    id: "it-governance-tools",
     index: "03",
-    title: "Creative & Production Tools",
+    title: "IT Governance & Project Tools",
     accent: "#A5A1F5",
     accentBg: "rgba(165, 161, 245, 0.12)",
     accentBorder: "rgba(165, 161, 245, 0.34)",
     skills: [
+      "IT Project Management & SDLC Governance",
+      "Critical Path Scheduling & Risk Mitigation",
+      "Test Capacity Planning & Stakeholder Mgmt",
+      "Jira, PVCS, Remedy",
+      "Microsoft Excel (Advanced Tracker Modelling)",
+      "Microsoft Teams, SharePoint, Google Workspace",
       "Adobe Creative Software",
-      "Capcut",
-      "Canva Design",
-      "Videography & Video Editing",
-      "Microsoft Office",
-      "Google Workspace",
     ],
   },
 ];
@@ -120,7 +118,7 @@ export default function SkillsSection() {
               marginRight: "auto",
             }}
           >
-            Core engineering tools across factory floor automation, full-stack web apps, and visual production.
+            Core engineering capabilities across full-stack web &amp; cloud, industrial automation &amp; IIoT, and enterprise IT governance.
           </p>
         </motion.div>
 

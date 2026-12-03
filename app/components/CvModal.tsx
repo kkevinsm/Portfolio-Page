@@ -197,7 +197,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                 {/* ── SUMMARY ── */}
                 <div>
                   <p style={{ color: "rgba(245, 245, 247, 0.85)", fontSize: "0.85rem", lineHeight: 1.7, textAlign: "justify" }}>
-                    A highly motivated last-year Electrical Automation Engineering student with a <strong style={{ color: "#CBEF6C" }}>GPA of 3.51</strong>, passionate about industrial automation, IoT Integration, and Technology Innovation. Complemented by strong capabilities in full-stack web development. Successfully developing various projects involving smart system, PLCs, SCADA, microcontrollers, and web applications. Experienced as a committee member and active participant in organizational activities. Adept at complex problem-solving, critical thinking, and collaborating in multidisciplinary teams to drive impactful technological innovations.
+                    A highly motivated 2026 Automation Electrical Engineering graduate from Institut Teknologi Sepuluh Nopember (ITS) with a <strong style={{ color: "#CBEF6C" }}>GPA of 3.51</strong>, passionate about industrial automation, IoT Integration, and Technology Innovation. Complemented by strong capabilities in Full-Stack Web Development, and SDLC Workflows. Successfully developing various projects involving smart system, PLCs, SCADA, microcontrollers, and web applications. Experienced as a committee member and active participant in organizational activities. Adept at complex problem-solving, critical thinking, and collaborating in multidisciplinary teams to drive impactful technological innovations.
                   </p>
                 </div>
 
@@ -210,6 +210,25 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                   </div>
 
                   <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+                    {/* PT Bank Negara Indonesia */}
+                    <div>
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "0.5rem" }}>
+                        <span style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.9rem" }}>
+                          PT Bank Negara Indonesia <span style={{ fontWeight: 400, color: "rgba(245,245,247,0.58)" }}>(Central Jakarta)</span>
+                        </span>
+                        <span style={{ color: "#A5A1F5", fontSize: "0.8rem", fontWeight: 600 }}>Sep 2026 – Present</span>
+                      </div>
+                      <div style={{ color: "#F49B8B", fontStyle: "italic", fontSize: "0.82rem", marginBottom: "0.5rem" }}>
+                        IT Strategy &amp; Architecture (IT Project Manager Intern) - Maganghub by KEMNAKER RI
+                      </div>
+                      <ul style={{ color: "rgba(245, 245, 247, 0.78)", fontSize: "0.82rem", lineHeight: 1.65, paddingLeft: "1.25rem", margin: 0, display: "flex", flexDirection: "column", gap: "0.35rem" }}>
+                        <li>Governed a 241-working-day master schedule and testing plan for 8,904 test cases (10 testers) across BNIdirect Supply Chain apps (FSCM) Release 3 using Jira and Excel critical path models.</li>
+                        <li>Coordinated end-to-end SDLC across 4 parallel development streams and 10+ divisions for BNIdirect Supply Chain, verifying GitLab code sign-offs, Delivery Forms (DF), and microservices readiness to accelerate time-to-market by 6 to 11 weeks.</li>
+                        <li>Collaborated with developers and QA team to triage production incidents, coordinate query optimization in Pre-Production environments (reducing response latency to &lt;30s), and manage controlled rollback/re-promotion workflows.</li>
+                        <li>Aligned technical specifications and validation workflows for REST/SOA API integrations and large-scale database migrations (239,000+ records), resolving 14–15 data discrepancies ahead of year-end change freezes.</li>
+                      </ul>
+                    </div>
+
                     {/* PT Sharp */}
                     <div>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "0.5rem" }}>
@@ -219,11 +238,11 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                         <span style={{ color: "#A5A1F5", fontSize: "0.8rem", fontWeight: 600 }}>Nov 2025 – Feb 2026</span>
                       </div>
                       <div style={{ color: "#F49B8B", fontStyle: "italic", fontSize: "0.82rem", marginBottom: "0.5rem" }}>
-                        Production Engineering (Internship &amp; Thesis)
+                        Production Engineering Intern
                       </div>
                       <ul style={{ color: "rgba(245, 245, 247, 0.78)", fontSize: "0.82rem", lineHeight: 1.65, paddingLeft: "1.25rem", margin: 0, display: "flex", flexDirection: "column", gap: "0.35rem" }}>
-                        <li>Developed a Quality Prediction System Based on Torque Profiles Analysis at Auto Bellow Machine using Deep Learning (LSTM Autoencoders) Method. <em>(Thesis)</em></li>
-                        <li>Engineered a Centralized Production Monitoring System dashboard using Node-RED and .NET Framework, enabling real-time visualization of manufacturing operations and critical factory floor data.</li>
+                        <li>Developed a Quality Prediction System Based on Torque Profiles Analysis at Auto Bellow Machine using Deep Learning (LSTM Autoencoders) Method. <em>(Final Project)</em></li>
+                        <li>Engineered a Centralized Production Monitoring System dashboard using Node-RED, .NET Framework and SQL databases, enabling real-time visualization of manufacturing operations and critical factory floor data.</li>
                         <li>Integrated 22 PLCs and HMIs across multiple workstations utilizing TCP-based communication protocols to fulfill the networking and data transmission requirements of the centralized monitoring project.</li>
                         <li>Established robust Industrial IoT data pipelines to interface Mitsubishi PLCs with the web platform, ensuring reliable data streaming and connectivity of key process parameters.</li>
                       </ul>
@@ -238,13 +257,42 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                         <span style={{ color: "#A5A1F5", fontSize: "0.8rem", fontWeight: 600 }}>May 2025 – Aug 2025</span>
                       </div>
                       <div style={{ color: "#F49B8B", fontStyle: "italic", fontSize: "0.82rem", marginBottom: "0.5rem" }}>
-                        Instrumentation Maintenance Engineering (Internship)
+                        Instrumentation Maintenance Engineering Intern
                       </div>
                       <ul style={{ color: "rgba(245, 245, 247, 0.78)", fontSize: "0.82rem", lineHeight: 1.65, paddingLeft: "1.25rem", margin: 0, display: "flex", flexDirection: "column", gap: "0.35rem" }}>
                         <li>Analyzed control system performance by monitoring DCS and HMI data to identify operational anomalies and support system optimization efforts.</li>
                         <li>Supported field technicians in the calibration, troubleshooting, and preventive maintenance of critical process instruments (e.g., transmitters, control valves) to ensure plant operational reliability.</li>
                         <li>Successfully designed control system architecture and Process Flow Diagram (PFD) for a strategic steam turbine retrofit project, migrating the system from conventional control to a modern DCS.</li>
                         <li>Contributed directly to the engineering phase by defining technical specifications and integration workflows for critical new components, successfully reducing downtime of critical instruments by an estimated 15%.</li>
+                      </ul>
+                    </div>
+
+                    {/* PT Pertamina Trans Kontinental */}
+                    <div>
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "0.5rem" }}>
+                        <span style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.9rem" }}>
+                          PT Pertamina Trans Kontinental <span style={{ fontWeight: 400, color: "rgba(245,245,247,0.58)" }}>(Semarang, Central Java)</span>
+                        </span>
+                        <span style={{ color: "#A5A1F5", fontSize: "0.8rem", fontWeight: 600 }}>Aug 2023 – Nov 2023</span>
+                      </div>
+                      <div style={{ color: "#F49B8B", fontStyle: "italic", fontSize: "0.82rem", marginBottom: "0.5rem" }}>
+                        Research Engineering Intern - ARSY B Mark II (Remote-Controlled Buoy)
+                      </div>
+                      <ul style={{ color: "rgba(245, 245, 247, 0.78)", fontSize: "0.82rem", lineHeight: 1.65, paddingLeft: "1.25rem", margin: 0, display: "flex", flexDirection: "column", gap: "0.35rem" }}>
+                        <li>Product redesign and manufacturing of a feature-upgraded remote controller using 3D printing technology, improving ergonomic usability and successfully reducing the device&apos;s overall weight by 40%.</li>
+                        <li>Executed comprehensive maintenance and system troubleshooting on the ARSY B MARK II&apos;s hull and propulsion mechanisms to ensure maximum operational readiness and reliability.</li>
+                        <li>Integrated an advanced vision camera system into the remote-controlled buoy, enhancing real-time monitoring capabilities and enabling more precise navigation control.</li>
+                        <li>Engineered and implemented an automated &quot;return-to-home&quot; feature, significantly improving the device&apos;s operational efficiency and ensuring secure recovery protocols.</li>
+                      </ul>
+                    </div>
+
+                    {/* Freelance Full-Stack Web Developer */}
+                    <div>
+                      <div style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.9rem", marginBottom: "0.35rem" }}>
+                        Freelance Full-Stack Web Developer <span style={{ fontWeight: 400, color: "rgba(245,245,247,0.58)" }}>(Remote/Surabaya)</span>
+                      </div>
+                      <ul style={{ color: "rgba(245, 245, 247, 0.78)", fontSize: "0.82rem", lineHeight: 1.65, paddingLeft: "1.25rem", margin: 0 }}>
+                        <li><strong style={{ color: "#F5F5F7" }}>Modern Full-Stack Web Development &amp; UI/UX:</strong> Architected, prototyped (Figma), and built responsive full-stack web applications including Company profile, Project management trackers, online voting systems, real-time IoT dashboards, etc. Proficient in utilizing frameworks to create dynamic, functional, and responsive web applications.</li>
                       </ul>
                     </div>
                   </div>
@@ -279,58 +327,25 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                   <div style={{ display: "flex", flexDirection: "column", gap: "1.1rem" }}>
                     <div>
                       <div style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.875rem", marginBottom: "0.4rem" }}>
-                        Development ARSY B MK II For PT PERTAMINA Trans Kontinental (Remote Controlled Buoy)
-                      </div>
-                      <ul style={{ color: "rgba(245, 245, 247, 0.78)", fontSize: "0.82rem", lineHeight: 1.6, paddingLeft: "1.25rem", margin: 0, display: "flex", flexDirection: "column", gap: "0.25rem" }}>
-                        <li>Re-designed and built a more ergonomic and feature-upgraded Remote Controller using 3D printing, successfully reducing remote controller weight by 30%.</li>
-                        <li>Maintenance of the ARSY B MARK II&apos;s hull and propulsion mechanism.</li>
-                        <li>Integrated a vision camera feature to facilitate more precise control.</li>
-                        <li>Adding an automatic return to home feature for efficient control.</li>
-                      </ul>
-                    </div>
-
-                    <div>
-                      <div style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.875rem", marginBottom: "0.4rem" }}>
                         Building Structural Health Monitoring System
                       </div>
                       <ul style={{ color: "rgba(245, 245, 247, 0.78)", fontSize: "0.82rem", lineHeight: 1.6, paddingLeft: "1.25rem", margin: 0, display: "flex", flexDirection: "column", gap: "0.25rem" }}>
-                        <li>Developed a monitoring framework that allows the collection and analysis of structural data in real-time, successfully detecting 95% of structural anomalies during initial testing.</li>
+                        <li>Developed a monitoring framework that allows the collection and analysis of structural data in real-time, successfully identifying 95% of structural anomalies during initial testing.</li>
                         <li>Implemented an early warning system to notify relevant stakeholders of potential structural issues.</li>
-                        <li>Developed a responsive website utilizing Laravel, ReactJS, and Socket.IO to enable real-time monitoring with a latency as low as 200 milliseconds.</li>
+                        <li>Developed a responsive website utilizing Laravel, ReactJS, Socket.IO, and MySQL for robust data storage, to enable real-time monitoring with a latency as low as 200 milliseconds.</li>
                         <li>Designed custom enclosures for all sensors utilized in the project, implemented using 3D printing technology to ensure precision, functionality, and durability.</li>
                       </ul>
                     </div>
 
                     <div>
                       <div style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.875rem", marginBottom: "0.4rem" }}>
-                        CCTV Thermal for Automation HVAC (Heating, Ventilation, and Air Conditioning)
+                        Thermal Imaging for Automation HVAC (Heating, Ventilation, and Air Conditioning) &amp; Web Control Platform
                       </div>
                       <ul style={{ color: "rgba(245, 245, 247, 0.78)", fontSize: "0.82rem", lineHeight: 1.6, paddingLeft: "1.25rem", margin: 0, display: "flex", flexDirection: "column", gap: "0.25rem" }}>
                         <li>Designed an advanced thermal imaging system for precise temperature measurement across different zones within a room.</li>
-                        <li>Developed an automated air conditioning control system utilizing real-time temperature data, optimizing AC energy consumption by up to 20% based on real-time data.</li>
-                        <li>Designed and developed a web application enabling real-time data transmission, providing users with intuitive tools to monitor temperatures and adjust settings.</li>
+                        <li>Developed an intelligent air conditioning control system utilizing real-time temperature data, optimizing AC energy consumption by up to 20% based on real-time data.</li>
+                        <li>Designed and developed a web application with an optimized SQL database architecture enabling seamless API data transmission, providing users with intuitive tools to monitor temperatures and adjust settings effortlessly.</li>
                       </ul>
-                    </div>
-                  </div>
-                </div>
-
-                {/* ── FREELANCE & CREATIVE EXPERIENCES ── */}
-                <div>
-                  <div style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.12)", paddingBottom: "0.35rem", marginBottom: "0.85rem" }}>
-                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#CBEF6C", letterSpacing: "0.06em", textTransform: "uppercase" }}>
-                      FREELANCE EXPERIENCES
-                    </h2>
-                  </div>
-
-                  <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", fontSize: "0.82rem", color: "rgba(245, 245, 247, 0.78)", lineHeight: 1.6 }}>
-                    <div>
-                      <strong style={{ color: "#F5F5F7" }}>Freelance Web Developer:</strong> As a freelance full-stack web developer, I have extensive experience in creating websites for company profiles, developing an online voting platform for an organization, and building sensor monitoring websites. I am proficient in utilizing frameworks such as Laravel and ReactJS to create dynamic, functional, and responsive web applications.
-                    </div>
-                    <div>
-                      <strong style={{ color: "#F5F5F7" }}>Freelance Video Editor and Photographer:</strong> Specialized in capturing and editing high-quality visuals for various projects, including events, promotional content, and creative campaigns using professional cameras, stabilizers, and drones.
-                    </div>
-                    <div>
-                      <strong style={{ color: "#F5F5F7" }}>Freelance Graphic Designer:</strong> Created visually compelling designs for branding, marketing materials, and digital content utilizing industry-standard design tools.
                     </div>
                   </div>
                 </div>
@@ -368,11 +383,11 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                   </div>
                 </div>
 
-                {/* ── COMMITTEE EXPERIENCE ── */}
+                {/* ── COMMITTEE/VOLUNTEER EXPERIENCE ── */}
                 <div>
                   <div style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.12)", paddingBottom: "0.35rem", marginBottom: "0.85rem" }}>
                     <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#CBEF6C", letterSpacing: "0.06em", textTransform: "uppercase" }}>
-                      COMMITTEE EXPERIENCE
+                      COMMITTEE/VOLUNTEER EXPERIENCE
                     </h2>
                   </div>
 
@@ -421,14 +436,28 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                     </h2>
                   </div>
 
-                  <ul style={{ color: "rgba(245, 245, 247, 0.8)", fontSize: "0.82rem", lineHeight: 1.7, paddingLeft: "1.25rem", margin: 0, display: "flex", flexDirection: "column", gap: "0.4rem" }}>
-                    <li><strong style={{ color: "#F5F5F7" }}>Languages:</strong> Indonesia (Native proficiency), English (TOEFL score 477).</li>
-                    <li><strong style={{ color: "#F5F5F7" }}>Soft Skills:</strong> Collaborative, Leadership, Project Management, Problem solver, Critical thinking, Adaptable.</li>
-                    <li><strong style={{ color: "#F5F5F7" }}>Hard Skills:</strong> Web Development Frontend/Backend (HTML, CSS, JS, PHP, Laravel, React), PLC Programming, SCADA, Automation/IoT Programming (C, C++, C#), Python Programming, Embedded System, 3D Design (Autodesk Fusion), Adobe Creative Software, Microsoft Office Software.</li>
-                    <li><strong style={{ color: "#F5F5F7" }}>Project-based Learning (College):</strong> Mobile Robot Vacuum Cleaner, Line Tracer Analog Robot.</li>
-                    <li><strong style={{ color: "#F5F5F7" }}>Achievement:</strong> 1st Winner, Final Project at High School with <em>&quot;Prototype Automatic Door Lock system using Mask and Thermal Detection Based on IoT for COVID19 Prevention&quot;</em>.</li>
-                    <li><strong style={{ color: "#F5F5F7" }}>Participant:</strong> LIGA PKM VGK ITS 2024 with <em>&quot;AquaVision: Optimising Fish Catching with a Real-Time Integrated Subsea Docking System for Mapping and Detecting Fish Types in the Sea&quot;</em>.</li>
+                  <div style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.84rem", marginBottom: "0.45rem" }}>
+                    Hard Skills/Technical:
+                  </div>
+                  <ul style={{ color: "rgba(245, 245, 247, 0.8)", fontSize: "0.82rem", lineHeight: 1.7, paddingLeft: "1.25rem", margin: "0 0 0.75rem 0", display: "flex", flexDirection: "column", gap: "0.35rem" }}>
+                    <li><strong style={{ color: "#F5F5F7" }}>Programming Languages:</strong> Web Development Frontend/Backend (HTML5, CSS3, JavaScript, TypeScript, PHP, SQL), PLC Programming, Automation/IoT Programming (C, C++, C#), and Python.</li>
+                    <li><strong style={{ color: "#F5F5F7" }}>Database Management:</strong> MySQL, PostgreSQL, Cloudflare R2.</li>
+                    <li><strong style={{ color: "#F5F5F7" }}>Frameworks &amp; Libraries:</strong> Laravel, NextJS, ReactJS, Tailwind CSS, .NET Framework, Node-RED, Socket.IO.</li>
+                    <li><strong style={{ color: "#F5F5F7" }}>Cloud, Deployment &amp; DevOps:</strong> Vercel, Cloudflare Workers, Docker, Git/Gitlab, WebSockets.</li>
+                    <li><strong style={{ color: "#F5F5F7" }}>AI &amp; Machine Learning:</strong> Deep Learning (LSTM Autoencoders), Computer Vision.</li>
+                    <li><strong style={{ color: "#F5F5F7" }}>Project &amp; IT Governance:</strong> IT Project Management, SDLC Governance, Critical Path Scheduling, Test Capacity Planning, Risk Mitigation, Cross-Functional Stakeholder Management.</li>
+                    <li><strong style={{ color: "#F5F5F7" }}>Project Tools:</strong> Jira, Microsoft Excel (Advanced Tracker Modelling), Microsoft Teams, SharePoint, PVCS, Remedy.</li>
+                    <li><strong style={{ color: "#F5F5F7" }}>Tools:</strong> Autodesk Fusion, Adobe Creative Software, Microsoft Office, Google Workspace, SCADA.</li>
                   </ul>
+
+                  <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem", color: "rgba(245, 245, 247, 0.8)", fontSize: "0.82rem", lineHeight: 1.65 }}>
+                    <div><strong style={{ color: "#F5F5F7" }}>Soft Skills:</strong> Collaborative, Leadership, Project Management, Problem solver, Critical thinking, Adaptive.</div>
+                    <div><strong style={{ color: "#F5F5F7" }}>Languages:</strong> Indonesia (Native proficiency), English (Professional Working Proficiency).</div>
+                    <div><strong style={{ color: "#F5F5F7" }}>Project-based learning (College):</strong> Mobile Robot Vacuum Cleaner, Line Tracer Analog Robot.</div>
+                    <div><strong style={{ color: "#F5F5F7" }}>Achievement:</strong> 1st Winner: Final Project at High School with <em>&quot;Prototype Automatic Door Lock system using Mask and Thermal Detection Based on IoT for COVID19 Prevention&quot;</em>.</div>
+                    <div><strong style={{ color: "#F5F5F7" }}>Certifications:</strong> Intro to Data Analytics by RevoU Online Course</div>
+                    <div><strong style={{ color: "#F5F5F7" }}>Participant:</strong> LIGA PKM VGK ITS 2024 with <em>&quot;AquaVision: Optimising Fish Catching with a Real-Time Integrated Subsea Docking System for Mapping and Detecting Fish Types in the Sea&quot;</em>.</div>
+                  </div>
                 </div>
               </div>
             </div>

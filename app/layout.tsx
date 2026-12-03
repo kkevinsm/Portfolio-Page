@@ -4,14 +4,18 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Kevin Safrisal Maulana | Industrial Automation & Full-Stack Engineer",
   description:
-    "Portfolio of Kevin Safrisal Maulana, Automation Engineering student at ITS specializing in PLC programming, SCADA systems, Machine Learning, and Full-Stack Web Development.",
+    "Portfolio of Kevin Safrisal Maulana, 2026 Automation Electrical Engineering graduate from ITS specializing in Industrial Automation, IoT Integration, Full-Stack Web Development, and IT Project Management / SDLC Workflows.",
   keywords: [
     "Kevin Safrisal Maulana",
     "PLC Programming",
     "Mitsubishi PLC",
     "SCADA",
     "Industrial Automation",
+    "IT Project Management",
+    "SDLC Governance",
     "Laravel",
+    "Next.js",
+    "Cloudflare Workers",
     "Machine Learning",
     "LSTM",
     "Node-RED",
@@ -21,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Kevin Safrisal Maulana | Industrial Automation & Web Engineer",
     description:
-      "Bridging industrial automation with modern web engineering. PLC programming meets responsive digital interfaces and data-driven systems.",
+      "Bridging industrial automation with modern web engineering and enterprise SDLC governance. PLC programming meets responsive digital interfaces and data-driven systems.",
     type: "website",
   },
 };

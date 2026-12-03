@@ -13,12 +13,12 @@ const education = {
   gpaMax: "4.00",
   period: "July 2022 – Sep 2026",
   yearSpan: "2022–2026",
-  status: "Ongoing",
+  status: "2026 Graduate",
   highlights: [
     "Industrial Automation, PLC Programming, and SCADA Systems",
     "Machine Learning & Deep Learning for Industrial Applications",
-    "Embedded Systems, Microcontroller, and IoT",
-    "Thesis: Quality Prediction System Using LSTM Autoencoders",
+    "Embedded Systems, Microcontroller, and IoT Integration",
+    "Final Project: Quality Prediction System Using LSTM Autoencoders",
   ],
   relevantCourses: [
     "Industrial Automation",
@@ -34,62 +34,42 @@ const education = {
 
 const researchProjects = [
   {
-    id: "research-arsy",
-    index: "01",
-    title: "Development ARSY B MK II",
-    subtitle: "PT PERTAMINA Trans Kontinental (Remote Controlled Buoy)",
-    accentColor: "#A5A1F5",
-    accentBg: "rgba(165, 161, 245, 0.12)",
-    accentBorder: "rgba(165, 161, 245, 0.34)",
-    tags: ["3D Printing", "Computer Vision", "Embedded Systems", "RC Systems"],
-    highlights: [
-      {
-        text: "Re-designed and built a more ergonomic and feature-upgraded Remote Controller using 3D printing, reducing remote controller weight by 30%.",
-        badge: "-30% Weight",
-      },
-      { text: "Maintenance of the ARSY B MARK II's hull and propulsion mechanism." },
-      { text: "Integrated a vision camera feature to facilitate more precise control." },
-      { text: "Added an automatic return-to-home feature for efficient navigation." },
-    ],
-  },
-  {
     id: "research-shms",
-    index: "02",
+    index: "01",
     title: "Building Structural Health Monitoring System",
     subtitle: "Real-time structural anomaly detection & early warning platform",
     accentColor: "#7CE8FF",
     accentBg: "rgba(124, 232, 255, 0.1)",
     accentBorder: "rgba(124, 232, 255, 0.32)",
-    tags: ["Laravel", "ReactJS", "Socket.IO", "3D Printing", "IoT Sensors", "Real-time"],
+    tags: ["Laravel", "ReactJS", "Socket.IO", "MySQL", "3D Printing", "IoT Sensors"],
     highlights: [
       {
-        text: "Developed a monitoring framework for collection and real-time analysis of structural data, detecting 95% of structural anomalies during initial testing.",
+        text: "Developed a monitoring framework that allows the collection and analysis of structural data in real-time, successfully identifying 95% of structural anomalies during initial testing.",
         badge: "95% Detection Rate",
       },
       { text: "Implemented an early warning system to notify relevant stakeholders of potential structural issues." },
       {
-        text: "Developed a responsive website using Laravel, ReactJS, and Socket.IO enabling real-time monitoring with latency as low as 200 ms.",
+        text: "Developed a responsive website utilizing Laravel, ReactJS, Socket.IO, and MySQL for robust data storage, enabling real-time monitoring with latency as low as 200 ms.",
         badge: "< 200ms Latency",
       },
-      { text: "Designed custom 3D-printed enclosures for all sensors to ensure precision, functionality, and durability." },
+      { text: "Designed custom 3D-printed enclosures for all sensors utilized in the project to ensure precision, functionality, and durability." },
     ],
   },
   {
     id: "research-hvac",
-    index: "03",
-    title: "CCTV Thermal for Automation HVAC",
-    subtitle: "Heating, Ventilation, and Air Conditioning thermal control",
+    index: "02",
+    title: "Thermal Imaging for Automation HVAC & Web Control Platform",
+    subtitle: "Heating, Ventilation, and Air Conditioning intelligent thermal control",
     accentColor: "#F7C46C",
     accentBg: "rgba(247, 196, 108, 0.1)",
     accentBorder: "rgba(247, 196, 108, 0.32)",
-    tags: ["Thermal Imaging", "Computer Vision", "Web App", "HVAC", "IoT", "Energy Optimization"],
+    tags: ["Thermal Imaging", "SQL", "REST API", "HVAC", "IoT", "Energy Optimization"],
     highlights: [
-      { text: "Designed a thermal imaging system for precise temperature measurement across different zones within a room." },
       {
-        text: "Developed an air conditioning control system utilizing real-time temperature data, optimizing AC energy consumption by up to 20%.",
+        text: "Designed an advanced thermal imaging system and intelligent AC control utilizing real-time zone temperature data, optimizing AC energy consumption by up to 20%.",
         badge: "-20% Energy",
       },
-      { text: "Built a web application for real-time temperature monitoring and zone setpoint adjustments." },
+      { text: "Designed and developed a web application with an optimized SQL database architecture enabling seamless API data transmission for monitoring temperatures and adjusting settings." },
     ],
   },
 ];
@@ -491,7 +471,15 @@ export default function EducationSection() {
         </motion.div>
 
         {/* Research Cards Grid */}
-        <div className="three-col-cards" style={{ maxWidth: "58rem", margin: "0 auto" }}>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+            gap: "1.5rem",
+            maxWidth: "58rem",
+            margin: "0 auto",
+          }}
+        >
           {researchProjects.map((project, idx) => (
             <motion.div
               key={project.id}

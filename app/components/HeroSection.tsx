@@ -26,9 +26,9 @@ const codeLines = [
 ];
 
 const heroStats = [
-  { stat: "3+", label: "Years", sub: "Academic & Hands-on", accent: "#CBEF6C" },
-  { stat: "5+", label: "Projects", sub: "Systems & Web Built", accent: "#A5A1F5" },
-  { stat: "2", label: "Stints", sub: "Industry Internships", accent: "#F7C46C" },
+  { stat: "4+", label: "Years", sub: "Academic & Hands-on", accent: "#CBEF6C" },
+  { stat: "7+", label: "Projects", sub: "Systems & Web Built", accent: "#A5A1F5" },
+  { stat: "4", label: "Stints", sub: "Industry Internships", accent: "#F7C46C" },
 ];
 
 export default function HeroSection() {
