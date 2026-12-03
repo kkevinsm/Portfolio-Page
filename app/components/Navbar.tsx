@@ -141,7 +141,9 @@ export default function Navbar() {
           right: 0,
           zIndex: 50,
           display: "flex",
-          justifyContent: "center",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: "0.6rem",
           pointerEvents: "none",
           paddingLeft: "1rem",
           paddingRight: "1rem",
@@ -155,7 +157,7 @@ export default function Navbar() {
             pointerEvents: "auto",
             width: "100%",
             maxWidth: "900px",
-            borderRadius: mobileOpen && isMobile ? "1.5rem" : "9999px",
+            borderRadius: "9999px",
             background: scrolled
               ? "rgba(16, 16, 20, 0.88)"
               : "rgba(20, 20, 24, 0.74)",
@@ -168,7 +170,7 @@ export default function Navbar() {
               ? "0 20px 44px -12px rgba(0,0,0,0.75), 0 0 26px -6px rgba(165,161,245,0.28), 0 0 18px -8px rgba(203,239,108,0.22), inset 0 1px 0 rgba(255,255,255,0.14)"
               : "0 14px 32px -8px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.12)",
             transition:
-              "background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, border-radius 0.3s ease",
+              "background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease",
             padding: "0.55rem 1.15rem",
           }}
         >
@@ -404,99 +406,105 @@ export default function Navbar() {
               )}
             </div>
           </div>
+        </motion.nav>
 
-          {/* Mobile Dropdown */}
-          <AnimatePresence>
-            {mobileOpen && isMobile && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        {/* Smooth GPU-accelerated Mobile Menu Drawer */}
+        <AnimatePresence>
+          {mobileOpen && isMobile && (
+            <motion.div
+              initial={{ opacity: 0, y: -12, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 360, damping: 28, mass: 0.8 }}
+              style={{
+                pointerEvents: "auto",
+                width: "100%",
+                maxWidth: "900px",
+                transformOrigin: "top center",
+                background: "rgba(16, 16, 20, 0.96)",
+                border: "1px solid rgba(255, 255, 255, 0.14)",
+                borderRadius: "1.35rem",
+                padding: "0.85rem",
+                boxShadow:
+                  "0 24px 48px -12px rgba(0, 0, 0, 0.82), 0 0 28px -8px rgba(165, 161, 245, 0.25)",
+                willChange: "transform, opacity",
+              }}
+            >
+              <div
                 style={{
-                  overflow: "hidden",
-                  borderTop: "1px solid rgba(255, 255, 255, 0.1)",
-                  marginTop: "0.7rem",
-                  paddingTop: "0.6rem",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "0.4rem",
                 }}
               >
-                <div
+                {navLinks.map((link, idx) => {
+                  const isActive = activeSection === link.href;
+                  const resolvedHref = !link.isRoute && !isHome ? `/${link.href}` : link.href;
+                  return (
+                    <motion.a
+                      key={link.href}
+                      href={resolvedHref}
+                      initial={{ opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: idx * 0.035, duration: 0.22 }}
+                      onClick={(e) =>
+                        handleNavClick(
+                          e as React.MouseEvent<HTMLAnchorElement>,
+                          link.href,
+                          link.isRoute
+                        )
+                      }
+                      style={{
+                        color: isActive ? link.accent : "rgba(245, 245, 247, 0.85)",
+                        textDecoration: "none",
+                        fontSize: "0.92rem",
+                        fontWeight: isActive ? 600 : 500,
+                        padding: "0.75rem 0.95rem",
+                        minHeight: 44,
+                        display: "flex",
+                        alignItems: "center",
+                        borderRadius: "0.85rem",
+                        background: isActive
+                          ? `${link.accent}18`
+                          : "rgba(255, 255, 255, 0.03)",
+                        border: isActive
+                          ? `1px solid ${link.accent}55`
+                          : "1px solid rgba(255, 255, 255, 0.06)",
+                        transition: "background 0.2s",
+                      }}
+                    >
+                      {link.label}
+                    </motion.a>
+                  );
+                })}
+                <a
+                  href={isHome ? "#contact" : "/#contact"}
+                  onClick={(e) =>
+                    handleNavClick(e as React.MouseEvent<HTMLAnchorElement>, "#contact", false)
+                  }
                   style={{
+                    background: "#CBEF6C",
+                    color: "#121212",
+                    textDecoration: "none",
+                    fontSize: "0.875rem",
+                    fontWeight: 700,
+                    padding: "0.75rem",
+                    minHeight: 44,
+                    borderRadius: 9999,
+                    textAlign: "center",
+                    marginTop: "0.35rem",
                     display: "flex",
-                    flexDirection: "column",
-                    gap: "0.4rem",
-                    paddingBottom: "0.45rem",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    boxShadow: "0 4px 16px rgba(203, 239, 108, 0.25)",
                   }}
                 >
-                  {navLinks.map((link, idx) => {
-                    const isActive = activeSection === link.href;
-                    const resolvedHref = !link.isRoute && !isHome ? `/${link.href}` : link.href;
-                    return (
-                      <motion.a
-                        key={link.href}
-                        href={resolvedHref}
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: idx * 0.04, duration: 0.25 }}
-                        onClick={(e) =>
-                          handleNavClick(
-                            e as React.MouseEvent<HTMLAnchorElement>,
-                            link.href,
-                            link.isRoute
-                          )
-                        }
-                        style={{
-                          color: isActive ? link.accent : "rgba(245, 245, 247, 0.85)",
-                          textDecoration: "none",
-                          fontSize: "0.92rem",
-                          fontWeight: isActive ? 600 : 500,
-                          padding: "0.75rem 0.9rem",
-                          minHeight: 44,
-                          display: "flex",
-                          alignItems: "center",
-                          borderRadius: "0.85rem",
-                          background: isActive
-                            ? `${link.accent}18`
-                            : "rgba(255, 255, 255, 0.03)",
-                          border: isActive
-                            ? `1px solid ${link.accent}55`
-                            : "1px solid rgba(255, 255, 255, 0.06)",
-                          transition: "background 0.2s",
-                        }}
-                      >
-                        {link.label}
-                      </motion.a>
-                    );
-                  })}
-                  <a
-                    href={isHome ? "#contact" : "/#contact"}
-                    onClick={(e) =>
-                      handleNavClick(e as React.MouseEvent<HTMLAnchorElement>, "#contact", false)
-                    }
-                    style={{
-                      background: "#CBEF6C",
-                      color: "#121212",
-                      textDecoration: "none",
-                      fontSize: "0.875rem",
-                      fontWeight: 700,
-                      padding: "0.75rem",
-                      minHeight: 44,
-                      borderRadius: 9999,
-                      textAlign: "center",
-                      marginTop: "0.45rem",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      boxShadow: "0 4px 16px rgba(203, 239, 108, 0.25)",
-                    }}
-                  >
-                    Contact Me
-                  </a>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.nav>
+                  Contact Me
+                </a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
     </>
   );
