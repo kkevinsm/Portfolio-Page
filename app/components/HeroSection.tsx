@@ -1,29 +1,31 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import CvModal from "./CvModal";
 
-const codeLines = [
-  { type: "comment", content: "# LSTM Autoencoder: Anomaly Detection" },
-  { type: "keyword", content: "import", rest: " torch" },
-  { type: "keyword", content: "from", rest: " torch.nn import LSTM, Linear, MSELoss" },
-  { type: "blank" },
-  { type: "class", content: "class", name: " LSTMAutoencoder", rest: "(nn.Module):" },
-  { type: "indent", content: "  def ", func: "__init__", rest: "(self, input_dim, latent):" },
-  { type: "indent2", content: "    self.encoder = LSTM(input_dim, latent)" },
-  { type: "indent2", content: "    self.decoder = LSTM(latent, input_dim)" },
-  { type: "blank" },
-  { type: "indent", content: "  def ", func: "forward", rest: "(self, x):" },
-  { type: "indent2", content: "    _, (h, c) = self.encoder(x)" },
-  { type: "indent2", content: "    out, _ = self.decoder(h.unsqueeze(0))" },
-  { type: "indent2", content: "    return out  ", comment: "# reconstruct" },
-  { type: "blank" },
-  { type: "comment", content: "# Training loop" },
-  { type: "keyword", content: "for", rest: " epoch in range(num_epochs):" },
-  { type: "indent2", content: "    loss = criterion(model(x), x)" },
-  { type: "indent2", content: "    optimizer.zero_grad(); loss.backward()" },
-];
+const BoosterPack3D = dynamic(() => import("./BoosterPack3D"), {
+  ssr: false,
+  loading: () => (
+    <div
+      style={{
+        width: "100%",
+        maxWidth: "390px",
+        height: "clamp(380px, 52vw, 455px)",
+        minHeight: "380px",
+        margin: "0 auto",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        color: "rgba(245, 245, 247, 0.45)",
+        fontSize: "0.82rem",
+      }}
+    >
+      Loading 3D pack...
+    </div>
+  ),
+});
 
 const heroStats = [
   { stat: "1+", label: "Year", sub: "Industry Experience", accent: "#F5F5F7" },
@@ -239,224 +241,19 @@ export default function HeroSection() {
           </div>
         </motion.div>
 
-        {/* Right Column — Aura-Bordered Code Card */}
+        {/* Right Column — Interactive 3D Trading Card Booster Pack */}
         <motion.div
-          initial={{ opacity: 0, x: 36, filter: "blur(16px)" }}
-          animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-          transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1], delay: 0.18 }}
-          style={{ position: "relative" }}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.16 }}
+          style={{
+            position: "relative",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
         >
-          {/* Subtle Deep Indigo Halo behind Card */}
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: "-10px",
-              borderRadius: "1.85rem",
-              background:
-                "linear-gradient(135deg, rgba(99,102,241,0.32) 0%, rgba(148,163,184,0.16) 55%, rgba(79,70,229,0.22) 100%)",
-              filter: "blur(26px)",
-              opacity: 0.5,
-              zIndex: 0,
-              pointerEvents: "none",
-            }}
-          />
-
-          {/* 4-Point Silver Chrome Sparkle Accent */}
-          <svg
-            aria-hidden="true"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            style={{
-              position: "absolute",
-              top: "-10px",
-              right: "10px",
-              zIndex: 3,
-              filter: "drop-shadow(0 0 8px rgba(255,255,255,0.4))",
-              pointerEvents: "none",
-            }}
-          >
-            <path
-              d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"
-              fill="url(#heroSparkleGrad)"
-            />
-            <defs>
-              <linearGradient id="heroSparkleGrad" x1="1" y1="1" x2="23" y2="23" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#FFFFFF" />
-                <stop offset="0.55" stopColor="#D4D4D8" />
-                <stop offset="1" stopColor="#94A3B8" />
-              </linearGradient>
-            </defs>
-          </svg>
-
-          {/* Outer 1.5px Silver Rim */}
-          <div
-            style={{
-              position: "relative",
-              zIndex: 1,
-              padding: "1px",
-              borderRadius: "1.45rem",
-              background:
-                "linear-gradient(135deg, rgba(255,255,255,0.24), rgba(255,255,255,0.08), rgba(165,180,252,0.22))",
-            }}
-          >
-            <div
-              style={{
-                background: "#131317",
-                borderRadius: "calc(1.45rem - 1.5px)",
-                overflow: "hidden",
-                boxShadow: "0 28px 64px rgba(0, 0, 0, 0.72)",
-              }}
-            >
-              {/* Editor Header */}
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 8,
-                  padding: "13px 18px",
-                  background: "rgba(255, 255, 255, 0.03)",
-                  borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
-                }}
-              >
-                <span style={{ width: 10, height: 10, borderRadius: "50%", background: "rgba(255,255,255,0.22)", display: "inline-block" }} />
-                <span style={{ width: 10, height: 10, borderRadius: "50%", background: "rgba(255,255,255,0.22)", display: "inline-block" }} />
-                <span style={{ width: 10, height: 10, borderRadius: "50%", background: "rgba(255,255,255,0.22)", display: "inline-block" }} />
-                <span
-                  style={{
-                    marginLeft: 10,
-                    color: "rgba(245, 245, 247, 0.52)",
-                    fontSize: "0.74rem",
-                    fontFamily: "monospace",
-                  }}
-                >
-                  lstm_autoencoder.py
-                </span>
-                <div
-                  className="font-condensed"
-                  style={{
-                    marginLeft: "auto",
-                    display: "flex",
-                    gap: 8,
-                    fontSize: "0.75rem",
-                    fontWeight: 700,
-                    letterSpacing: "0.06em",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  <span
-                    style={{
-                      color: "rgba(245, 245, 247, 0.85)",
-                      background: "rgba(255, 255, 255, 0.06)",
-                      border: "1px solid rgba(255, 255, 255, 0.16)",
-                      padding: "2px 8px",
-                      borderRadius: 9999,
-                    }}
-                  >
-                    PyTorch
-                  </span>
-                  <span
-                    style={{
-                      color: "rgba(245, 245, 247, 0.72)",
-                      background: "rgba(255, 255, 255, 0.04)",
-                      border: "1px solid rgba(255, 255, 255, 0.14)",
-                      padding: "2px 8px",
-                      borderRadius: 9999,
-                    }}
-                  >
-                    IIoT
-                  </span>
-                </div>
-              </div>
-
-              {/* Code Content */}
-              <div
-                style={{
-                  padding: "18px 22px",
-                  fontFamily: "monospace",
-                  fontSize: "0.74rem",
-                  lineHeight: 1.75,
-                  overflowX: "auto",
-                }}
-              >
-                {codeLines.map((line, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.45 + i * 0.035, duration: 0.22 }}
-                    style={{ display: "flex" }}
-                  >
-                    <span
-                      style={{
-                        color: "rgba(245, 245, 247, 0.2)",
-                        userSelect: "none",
-                        width: 28,
-                        flexShrink: 0,
-                        textAlign: "right",
-                        paddingRight: 12,
-                      }}
-                    >
-                      {line.type !== "blank" ? i + 1 : ""}
-                    </span>
-                    {line.type === "blank" && <span>&nbsp;</span>}
-                    {line.type === "comment" && (
-                      <span style={{ color: "rgba(245, 245, 247, 0.38)" }}>{line.content}</span>
-                    )}
-                    {line.type === "keyword" && (
-                      <span>
-                        <span style={{ color: "#C7D2FE" }}>{line.content}</span>
-                        <span style={{ color: "rgba(245, 245, 247, 0.84)" }}>{line.rest}</span>
-                      </span>
-                    )}
-                    {line.type === "class" && (
-                      <span>
-                        <span style={{ color: "#C7D2FE" }}>{line.content}</span>
-                        <span style={{ color: "#FFFFFF" }}>{line.name}</span>
-                        <span style={{ color: "rgba(245, 245, 247, 0.84)" }}>{line.rest}</span>
-                      </span>
-                    )}
-                    {line.type === "indent" && (
-                      <span>
-                        <span style={{ color: "rgba(245, 245, 247, 0.8)" }}>{line.content}</span>
-                        <span style={{ color: "#E4E4E7" }}>{line.func}</span>
-                        <span style={{ color: "rgba(245, 245, 247, 0.55)" }}>{line.rest}</span>
-                      </span>
-                    )}
-                    {line.type === "indent2" && (
-                      <span>
-                        {line.comment ? (
-                          <>
-                            <span style={{ color: "rgba(245, 245, 247, 0.74)" }}>{line.content}</span>
-                            <span style={{ color: "rgba(245, 245, 247, 0.38)" }}>{line.comment}</span>
-                          </>
-                        ) : (
-                          <span style={{ color: "rgba(245, 245, 247, 0.74)" }}>{line.content}</span>
-                        )}
-                      </span>
-                    )}
-                  </motion.div>
-                ))}
-
-                {/* Static terminal cursor */}
-                <div style={{ display: "flex", marginTop: 6 }}>
-                  <span style={{ width: 28, flexShrink: 0 }} />
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      width: 8,
-                      height: 16,
-                      background: "#CBEF6C",
-                      borderRadius: 2,
-                      display: "inline-block",
-                    }}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
+          <BoosterPack3D />
         </motion.div>
       </div>
 
