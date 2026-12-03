@@ -4,25 +4,40 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence, animate } from "framer-motion";
 
 const navLinks = [
-  { label: "Education", href: "#education" },
-  { label: "Experience", href: "#experience" },
-  { label: "Freelance", href: "#freelance" },
-  { label: "Skills", href: "#skills" },
+  { label: "Education", href: "#education", accent: "#A5A1F5" },
+  { label: "Experience", href: "#experience", accent: "#F49B8B" },
+  { label: "Freelance", href: "#freelance", accent: "#7CE8FF" },
+  { label: "Skills", href: "#skills", accent: "#F7C46C" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+
+      const scrollOffset = window.scrollY + 180;
+      let current = "";
+      for (const link of navLinks) {
+        const id = link.href.replace("#", "");
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollOffset) {
+          current = link.href;
+        }
+      }
+      setActiveSection(current);
+    };
+
     const handleResize = () => setIsMobile(window.innerWidth < 768);
 
     handleScroll();
     handleResize();
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleResize);
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -30,19 +45,11 @@ export default function Navbar() {
     };
   }, []);
 
-  /**
-   * Smooth scroll using framer-motion animate() — drives window.scrollTo() via
-   * requestAnimationFrame on every frame. Bypasses:
-   *   • CSS scroll-behavior (Tailwind v4 resets, etc.)
-   *   • browser prefers-reduced-motion override
-   *   • scrollIntoView / window.scrollTo({ behavior:'smooth' }) quirks
-   * This is the only approach guaranteed to animate in ALL environments.
-   */
   const smoothScrollTo = (targetY: number) => {
     const start = window.scrollY;
     animate(start, targetY, {
       duration: 0.85,
-      ease: [0.22, 1, 0.36, 1], // custom ease-out cubic
+      ease: [0.22, 1, 0.36, 1],
       onUpdate: (latest) => {
         window.scrollTo(0, latest);
       },
@@ -64,9 +71,6 @@ export default function Navbar() {
     const id = href.replace("#", "");
     const target = document.getElementById(id);
     if (target) {
-      // Land exactly at the top boundary of the target section.
-      // Since each section has paddingTop (6rem / 96px), the section title
-      // will be nicely framed below the floating navbar without showing any part of the previous section.
       const top = target.getBoundingClientRect().top + window.scrollY;
       smoothScrollTo(top);
     }
@@ -94,19 +98,21 @@ export default function Navbar() {
         style={{
           pointerEvents: "auto",
           width: "100%",
-          maxWidth: "840px",
+          maxWidth: "860px",
           borderRadius: mobileOpen && isMobile ? "1.5rem" : "9999px",
           background: scrolled
-            ? "rgba(14, 38, 52, 0.85)"
-            : "rgba(18, 47, 63, 0.72)",
+            ? "rgba(16, 16, 20, 0.88)"
+            : "rgba(20, 20, 24, 0.74)",
           backdropFilter: "blur(20px)",
           WebkitBackdropFilter: "blur(20px)",
-          border: "1px solid rgba(255, 255, 255, 0.18)",
+          border: scrolled
+            ? "1px solid rgba(255, 255, 255, 0.16)"
+            : "1px solid rgba(255, 255, 255, 0.11)",
           boxShadow: scrolled
-            ? "0 20px 40px -10px rgba(0,0,0,0.5), 0 0 20px rgba(73,135,164,0.2), inset 0 1px 0 rgba(255,255,255,0.25)"
-            : "0 12px 30px -5px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.2)",
-          transition: "all 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
-          padding: "0.55rem 1.25rem",
+            ? "0 20px 44px -12px rgba(0,0,0,0.75), 0 0 26px -6px rgba(165,161,245,0.28), 0 0 18px -8px rgba(203,239,108,0.22), inset 0 1px 0 rgba(255,255,255,0.14)"
+            : "0 14px 32px -8px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.12)",
+          transition: "all 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
+          padding: "0.55rem 1.15rem",
         }}
       >
         <div
@@ -126,47 +132,64 @@ export default function Navbar() {
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "0.6rem",
+              gap: "0.65rem",
               textDecoration: "none",
               flexShrink: 0,
             }}
           >
             <div
               style={{
-                width: 32,
-                height: 32,
+                width: 34,
+                height: 34,
                 borderRadius: "50%",
-                background: "linear-gradient(135deg, #4987A4 0%, #D3EBF9 100%)",
+                padding: 2,
+                background:
+                  "conic-gradient(from 140deg, #CBEF6C, #7CE8FF, #A5A1F5, #F49B8B, #CBEF6C)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                color: "#0f2535",
-                fontWeight: 800,
-                fontSize: "0.85rem",
-                boxShadow: "0 2px 10px rgba(73,135,164,0.4)",
+                boxShadow: "0 0 16px rgba(165, 161, 245, 0.32)",
               }}
             >
-              K
+              <div
+                className="font-display"
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  borderRadius: "50%",
+                  background: "#121215",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: "#CBEF6C",
+                  fontWeight: 800,
+                  fontSize: "0.85rem",
+                }}
+              >
+                K
+              </div>
             </div>
             <span
+              className="font-display"
               style={{
-                color: "white",
+                color: "#F5F5F7",
                 fontWeight: 700,
                 fontSize: "0.95rem",
-                letterSpacing: "-0.01em",
+                letterSpacing: "-0.02em",
                 whiteSpace: "nowrap",
               }}
             >
-              Kevin Safrisal <span style={{ color: "#D3EBF9" }}>Maulana</span>
+              Kevin Safrisal <span style={{ color: "#CBEF6C" }}>Maulana</span>
             </span>
             <motion.span
-              animate={{ scale: [1, 1.4, 1], opacity: [1, 0.5, 1] }}
-              transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+              animate={{ scale: [1, 1.35, 1], opacity: [1, 0.45, 1] }}
+              transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
               style={{
                 width: 6,
                 height: 6,
                 borderRadius: "50%",
-                background: "#D3EBF9",
+                background: "#CBEF6C",
+                boxShadow: "0 0 8px rgba(203, 239, 108, 0.7)",
                 display: "inline-block",
                 flexShrink: 0,
               }}
@@ -179,46 +202,41 @@ export default function Navbar() {
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: "1.75rem",
-                background: "rgba(255,255,255,0.05)",
-                padding: "6px 20px",
+                gap: "0.4rem",
+                background: "rgba(255, 255, 255, 0.04)",
+                padding: "4px 6px",
                 borderRadius: 9999,
-                border: "1px solid rgba(255,255,255,0.08)",
+                border: "1px solid rgba(255, 255, 255, 0.08)",
               }}
             >
-              {navLinks.map((link) => (
-                <motion.a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  whileHover={{ color: "#D3EBF9" }}
-                  style={{
-                    color: "rgba(255,255,255,0.75)",
-                    textDecoration: "none",
-                    fontSize: "0.85rem",
-                    fontWeight: 500,
-                    position: "relative",
-                    transition: "color 0.2s ease",
-                  }}
-                >
-                  {link.label}
-                  <motion.span
-                    initial={{ scaleX: 0 }}
-                    whileHover={{ scaleX: 1 }}
-                    transition={{ duration: 0.2 }}
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.href;
+                return (
+                  <motion.a
+                    key={link.href}
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    whileHover={{ color: link.accent }}
                     style={{
-                      position: "absolute",
-                      bottom: -3,
-                      left: 0,
-                      right: 0,
-                      height: 2,
-                      borderRadius: 1,
-                      background: "linear-gradient(90deg, #4987A4, #D3EBF9)",
-                      transformOrigin: "center",
+                      color: isActive ? link.accent : "rgba(245, 245, 247, 0.72)",
+                      textDecoration: "none",
+                      fontSize: "0.82rem",
+                      fontWeight: isActive ? 600 : 500,
+                      padding: "5px 14px",
+                      borderRadius: 9999,
+                      background: isActive
+                        ? "rgba(255, 255, 255, 0.08)"
+                        : "transparent",
+                      border: isActive
+                        ? `1px solid ${link.accent}55`
+                        : "1px solid transparent",
+                      transition: "all 0.2s ease",
                     }}
-                  />
-                </motion.a>
-              ))}
+                  >
+                    {link.label}
+                  </motion.a>
+                );
+              })}
             </div>
           )}
 
@@ -230,22 +248,22 @@ export default function Navbar() {
                 id="hire-me-btn"
                 onClick={(e) => handleNavClick(e, "#contact")}
                 whileHover={{
-                  scale: 1.05,
-                  boxShadow: "0 0 25px rgba(73,135,164,0.7)",
+                  scale: 1.04,
+                  boxShadow: "0 0 24px rgba(203, 239, 108, 0.55)",
                 }}
-                whileTap={{ scale: 0.95 }}
+                whileTap={{ scale: 0.96 }}
                 style={{
-                  background: "linear-gradient(135deg, #4987A4 0%, #3a6f87 100%)",
-                  color: "white",
+                  background: "#CBEF6C",
+                  color: "#121212",
                   fontSize: "0.8rem",
-                  fontWeight: 600,
+                  fontWeight: 700,
                   padding: "8px 20px",
                   borderRadius: 9999,
                   textDecoration: "none",
                   whiteSpace: "nowrap",
                   display: "inline-block",
-                  border: "1px solid rgba(255,255,255,0.25)",
-                  boxShadow: "0 4px 15px rgba(0,0,0,0.2)",
+                  border: "1px solid rgba(203, 239, 108, 0.6)",
+                  boxShadow: "0 4px 16px rgba(0, 0, 0, 0.35)",
                 }}
               >
                 Contact Me
@@ -258,18 +276,18 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(!mobileOpen)}
                 aria-label="Toggle mobile menu"
                 style={{
-                  background: "rgba(255,255,255,0.1)",
-                  border: "1px solid rgba(255,255,255,0.15)",
+                  background: "rgba(255, 255, 255, 0.04)",
+                  border: "1px solid rgba(203, 239, 108, 0.45)",
                   borderRadius: 9999,
                   cursor: "pointer",
-                  padding: "8px 12px",
+                  width: 38,
+                  height: 38,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  gap: 5,
                 }}
               >
-                <div style={{ display: "flex", flexDirection: "column", gap: 4, width: 18 }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: 4, width: 16 }}>
                   {[0, 1, 2].map((i) => (
                     <motion.span
                       key={i}
@@ -282,7 +300,7 @@ export default function Navbar() {
                       style={{
                         display: "block",
                         height: 2,
-                        background: "#D3EBF9",
+                        background: "#CBEF6C",
                         borderRadius: 2,
                       }}
                     />
@@ -303,9 +321,9 @@ export default function Navbar() {
               transition={{ duration: 0.35, ease: "easeOut" }}
               style={{
                 overflow: "hidden",
-                borderTop: "1px solid rgba(255,255,255,0.1)",
-                marginTop: "0.65rem",
-                paddingTop: "0.5rem",
+                borderTop: "1px solid rgba(255, 255, 255, 0.1)",
+                marginTop: "0.7rem",
+                paddingTop: "0.6rem",
               }}
             >
               <div
@@ -313,43 +331,55 @@ export default function Navbar() {
                   display: "flex",
                   flexDirection: "column",
                   gap: "0.4rem",
-                  paddingBottom: "0.5rem",
+                  paddingBottom: "0.45rem",
                 }}
               >
-                {navLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={(e) => handleNavClick(e as React.MouseEvent<HTMLAnchorElement>, link.href)}
-                    style={{
-                      color: "rgba(255,255,255,0.85)",
-                      textDecoration: "none",
-                      fontSize: "0.9rem",
-                      fontWeight: 500,
-                      padding: "0.6rem 0.75rem",
-                      borderRadius: "0.75rem",
-                      background: "rgba(255,255,255,0.04)",
-                      transition: "background 0.2s",
-                    }}
-                  >
-                    {link.label}
-                  </a>
-                ))}
+                {navLinks.map((link) => {
+                  const isActive = activeSection === link.href;
+                  return (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      onClick={(e) =>
+                        handleNavClick(e as React.MouseEvent<HTMLAnchorElement>, link.href)
+                      }
+                      style={{
+                        color: isActive ? link.accent : "rgba(245, 245, 247, 0.85)",
+                        textDecoration: "none",
+                        fontSize: "0.9rem",
+                        fontWeight: isActive ? 600 : 500,
+                        padding: "0.6rem 0.85rem",
+                        borderRadius: "0.85rem",
+                        background: isActive
+                          ? "rgba(255, 255, 255, 0.08)"
+                          : "rgba(255, 255, 255, 0.03)",
+                        border: isActive
+                          ? `1px solid ${link.accent}44`
+                          : "1px solid rgba(255, 255, 255, 0.06)",
+                        transition: "background 0.2s",
+                      }}
+                    >
+                      {link.label}
+                    </a>
+                  );
+                })}
                 <a
                   href="#contact"
-                  onClick={(e) => handleNavClick(e as React.MouseEvent<HTMLAnchorElement>, "#contact")}
+                  onClick={(e) =>
+                    handleNavClick(e as React.MouseEvent<HTMLAnchorElement>, "#contact")
+                  }
                   style={{
-                    background: "linear-gradient(135deg, #4987A4 0%, #3a6f87 100%)",
-                    color: "white",
+                    background: "#CBEF6C",
+                    color: "#121212",
                     textDecoration: "none",
                     fontSize: "0.875rem",
-                    fontWeight: 600,
+                    fontWeight: 700,
                     padding: "0.75rem",
                     borderRadius: 9999,
                     textAlign: "center",
-                    marginTop: "0.5rem",
+                    marginTop: "0.45rem",
                     display: "block",
-                    boxShadow: "0 4px 15px rgba(0,0,0,0.2)",
+                    boxShadow: "0 4px 16px rgba(203, 239, 108, 0.25)",
                   }}
                 >
                   Contact Me
@@ -362,4 +392,3 @@ export default function Navbar() {
     </header>
   );
 }
-
