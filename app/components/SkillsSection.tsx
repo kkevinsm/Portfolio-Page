@@ -87,7 +87,7 @@ export default function SkillsSection() {
             className="font-condensed"
             style={{
               display: "inline-block",
-              color: "rgba(245, 245, 247, 0.55)",
+              color: "#CBEF6C",
               fontSize: "0.82rem",
               fontWeight: 700,
               letterSpacing: "0.14em",
@@ -106,7 +106,7 @@ export default function SkillsSection() {
               lineHeight: 1.12,
             }}
           >
-            Skills &amp; <span style={{ color: "rgba(245, 245, 247, 0.55)" }}>Technologies</span>
+            Skills &amp; <span style={{ color: "#CBEF6C" }}>Technologies</span>
           </h2>
           <p
             style={{
@@ -159,9 +159,9 @@ export default function SkillsSection() {
                   <span
                     className="font-condensed"
                     style={{
-                      background: cat.accentBg,
-                      border: `1px solid ${cat.accentBorder}`,
-                      color: cat.accent,
+                      background: "rgba(203, 239, 108, 0.08)",
+                      border: "1px solid rgba(203, 239, 108, 0.25)",
+                      color: "#CBEF6C",
                       fontSize: "0.85rem",
                       fontWeight: 800,
                       padding: "3px 11px",
@@ -217,7 +217,7 @@ export default function SkillsSection() {
                         <span
                           className="font-condensed"
                           style={{
-                            color: cat.accent,
+                            color: "#CBEF6C",
                             fontSize: "0.78rem",
                             fontWeight: 700,
                             width: "1.1rem",
@@ -241,8 +241,8 @@ export default function SkillsSection() {
                           width: 6,
                           height: 6,
                           borderRadius: "50%",
-                          background: cat.accent,
-                          opacity: 0.45,
+                          background: "#CBEF6C",
+                          opacity: 0.55,
                           flexShrink: 0,
                         }}
                       />

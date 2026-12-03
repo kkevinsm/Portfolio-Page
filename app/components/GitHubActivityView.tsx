@@ -93,13 +93,13 @@ function formatEventAction(event: GitHubEvent): { verb: string; repoShort: strin
 function getLevelStyle(level: 0 | 1 | 2 | 3 | 4): React.CSSProperties {
   switch (level) {
     case 4:
-      return { background: "#4ADE80", boxShadow: "0 0 8px rgba(74, 222, 128, 0.45)" };
+      return { background: "#CBEF6C", boxShadow: "0 0 8px rgba(203, 239, 108, 0.5)" };
     case 3:
-      return { background: "rgba(74, 222, 128, 0.72)" };
+      return { background: "rgba(203, 239, 108, 0.74)" };
     case 2:
-      return { background: "rgba(74, 222, 128, 0.44)" };
+      return { background: "rgba(203, 239, 108, 0.46)" };
     case 1:
-      return { background: "rgba(74, 222, 128, 0.22)" };
+      return { background: "rgba(203, 239, 108, 0.22)" };
     default:
       return { background: "rgba(255, 255, 255, 0.08)" };
   }
@@ -215,7 +215,7 @@ export default function GitHubActivityView() {
               className="font-condensed"
               style={{
                 display: "inline-block",
-                color: "rgba(245, 245, 247, 0.55)",
+                color: "#CBEF6C",
                 fontSize: "0.82rem",
                 fontWeight: 700,
                 letterSpacing: "0.14em",
@@ -235,7 +235,7 @@ export default function GitHubActivityView() {
                 letterSpacing: "-0.03em",
               }}
             >
-              GitHub <span style={{ color: "rgba(245, 245, 247, 0.55)" }}>Activity</span>
+              GitHub <span style={{ color: "#CBEF6C" }}>Activity</span>
             </h2>
           </div>
 
@@ -266,7 +266,7 @@ export default function GitHubActivityView() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 6,
-                color: "#F5F5F7",
+                color: "#CBEF6C",
                 fontWeight: 600,
                 fontSize: "0.9rem",
                 textDecoration: "none",
@@ -308,7 +308,7 @@ export default function GitHubActivityView() {
               type="button"
               onClick={loadData}
               style={{
-                background: "#FFFFFF",
+                background: "#CBEF6C",
                 color: "#0F0F12",
                 border: "none",
                 borderRadius: 9999,
@@ -343,7 +343,7 @@ export default function GitHubActivityView() {
               style={{
                 fontSize: "clamp(1.75rem, 3vw, 2.25rem)",
                 fontWeight: 800,
-                color: "#FFFFFF",
+                color: "#CBEF6C",
                 lineHeight: 1.1,
               }}
             >
@@ -427,7 +427,7 @@ export default function GitHubActivityView() {
             </span>
             <span
               style={{
-                color: hoveredDay ? "#FFFFFF" : "rgba(245, 245, 247, 0.58)",
+                color: hoveredDay ? "#CBEF6C" : "rgba(245, 245, 247, 0.58)",
                 fontSize: "0.78rem",
                 fontWeight: 500,
                 minHeight: "1.2rem",
@@ -597,7 +597,7 @@ export default function GitHubActivityView() {
                         </span>
                         <span
                           aria-hidden="true"
-                          style={{ color: "rgba(245, 245, 247, 0.55)", fontSize: "0.85rem", flexShrink: 0 }}
+                          style={{ color: "#CBEF6C", fontSize: "0.85rem", flexShrink: 0 }}
                         >
                           ↗
                         </span>
@@ -720,9 +720,9 @@ export default function GitHubActivityView() {
                           width: 30,
                           height: 30,
                           borderRadius: "50%",
-                          background: "rgba(255, 255, 255, 0.05)",
-                          border: "1px solid rgba(255, 255, 255, 0.14)",
-                          color: "#F5F5F7",
+                          background: "rgba(203, 239, 108, 0.08)",
+                          border: "1px solid rgba(203, 239, 108, 0.25)",
+                          color: "#CBEF6C",
                           display: "inline-flex",
                           alignItems: "center",
                           justifyContent: "center",

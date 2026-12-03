@@ -172,7 +172,7 @@ export default function ContactSection() {
             className="font-condensed"
             style={{
               display: "inline-block",
-              color: "rgba(245, 245, 247, 0.55)",
+              color: "#CBEF6C",
               fontSize: "0.82rem",
               fontWeight: 700,
               letterSpacing: "0.14em",
@@ -191,7 +191,7 @@ export default function ContactSection() {
               lineHeight: 1.12,
             }}
           >
-            Let&apos;s <span style={{ color: "rgba(245, 245, 247, 0.55)" }}>Work Together</span>
+            Let&apos;s <span style={{ color: "#CBEF6C" }}>Work Together</span>
           </h2>
           <p
             style={{
@@ -223,8 +223,8 @@ export default function ContactSection() {
                 target={ch.external ? "_blank" : undefined}
                 rel={ch.external ? "noopener noreferrer" : undefined}
                 whileHover={{
-                  borderColor: "rgba(255, 255, 255, 0.42)",
-                  backgroundColor: "rgba(255, 255, 255, 0.04)",
+                  borderColor: "rgba(203, 239, 108, 0.55)",
+                  backgroundColor: "rgba(203, 239, 108, 0.05)",
                   x: 5,
                 }}
                 whileTap={{ scale: 0.99 }}
@@ -243,7 +243,7 @@ export default function ContactSection() {
               >
                 <span
                   style={{
-                    color: "#F5F5F7",
+                    color: "#CBEF6C",
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -329,7 +329,7 @@ export default function ContactSection() {
                 inset: "-8px",
                 borderRadius: "1.85rem",
                 background:
-                  "linear-gradient(135deg, rgba(99,102,241,0.22) 0%, rgba(255,255,255,0.06) 100%)",
+                  "linear-gradient(135deg, rgba(203,239,108,0.18) 0%, rgba(255,255,255,0.05) 100%)",
                 filter: "blur(26px)",
                 opacity: 0.45,
                 pointerEvents: "none",
@@ -346,7 +346,7 @@ export default function ContactSection() {
                 padding: "1px",
                 borderRadius: "1.5rem",
                 background:
-                  "linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.08), rgba(165,180,252,0.18))",
+                  "linear-gradient(135deg, rgba(203,239,108,0.36), rgba(255,255,255,0.1), rgba(255,255,255,0.14))",
               }}
             >
               <div
@@ -395,14 +395,14 @@ export default function ContactSection() {
                     style={{
                       textAlign: "center",
                       padding: "2.75rem 1rem",
-                      background: "rgba(74, 222, 128, 0.08)",
-                      border: "1px solid rgba(74, 222, 128, 0.3)",
+                      background: "rgba(203, 239, 108, 0.08)",
+                      border: "1px solid rgba(203, 239, 108, 0.32)",
                       borderRadius: "1.1rem",
                     }}
                   >
                     <div
                       className="font-display"
-                      style={{ color: "#4ADE80", fontWeight: 800, fontSize: "1.3rem", marginBottom: 8 }}
+                      style={{ color: "#CBEF6C", fontWeight: 800, fontSize: "1.3rem", marginBottom: 8 }}
                     >
                       Message sent
                     </div>
@@ -481,16 +481,16 @@ export default function ContactSection() {
                       type="submit"
                       id="send-message-btn"
                       disabled={isSending}
-                      whileHover={!isSending ? { scale: 1.015, boxShadow: "0 0 24px rgba(255, 255, 255, 0.24)" } : {}}
+                      whileHover={!isSending ? { scale: 1.015, boxShadow: "0 0 24px rgba(203, 239, 108, 0.38)" } : {}}
                       whileTap={!isSending ? { scale: 0.985 } : {}}
                       style={{
-                        background: isSending ? "rgba(255, 255, 255, 0.45)" : "#FFFFFF",
+                        background: isSending ? "rgba(203, 239, 108, 0.45)" : "#CBEF6C",
                         color: "#0F0F12",
                         fontWeight: 700,
                         padding: "14px 24px",
                         borderRadius: 9999,
                         fontSize: "0.92rem",
-                        border: "1px solid rgba(255, 255, 255, 0.85)",
+                        border: "1px solid rgba(203, 239, 108, 0.7)",
                         cursor: isSending ? "not-allowed" : "pointer",
                         fontFamily: "var(--font-body)",
                         marginTop: 6,
