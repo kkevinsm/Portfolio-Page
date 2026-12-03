@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import TiltCard from "./TiltCard";
 
@@ -191,7 +192,6 @@ export default function EducationSection() {
             >
               <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
                 <div
-                  className="font-condensed"
                   style={{
                     width: 52,
                     height: 52,
@@ -202,13 +202,17 @@ export default function EducationSection() {
                     alignItems: "center",
                     justifyContent: "center",
                     flexShrink: 0,
-                    fontSize: "1.05rem",
-                    fontWeight: 800,
-                    color: "#F5F5F7",
-                    letterSpacing: "0.06em",
+                    padding: 6,
+                    overflow: "hidden",
                   }}
                 >
-                  {education.shortName}
+                  <Image
+                    src="/its_logo.png"
+                    alt={education.institution}
+                    width={40}
+                    height={40}
+                    style={{ objectFit: "contain", width: "100%", height: "100%" }}
+                  />
                 </div>
                 <div>
                   <h3
