@@ -16,9 +16,9 @@ const experiences = [
     type: "IT PM Intern",
     metric: "6–11 Wks",
     metricLabel: "Accelerated time-to-market",
-    accentColor: "#CBEF6C",
-    accentBg: "rgba(203, 239, 108, 0.12)",
-    accentBorder: "rgba(203, 239, 108, 0.36)",
+    accentColor: "#F5F5F7",
+    accentBg: "rgba(255, 255, 255, 0.06)",
+    accentBorder: "rgba(255, 255, 255, 0.14)",
     tags: ["Jira", "SDLC Governance", "Critical Path", "GitLab", "REST/SOA API", "Excel Modelling"],
     description:
       "Governed master schedules, end-to-end SDLC, and large-scale API & database release readiness across BNIdirect Supply Chain (FSCM) Release 3.",
@@ -41,9 +41,9 @@ const experiences = [
     type: "Internship & Final Project",
     metric: "22 PLCs",
     metricLabel: "Integrated over TCP protocols",
-    accentColor: "#F49B8B",
-    accentBg: "rgba(244, 155, 139, 0.12)",
-    accentBorder: "rgba(244, 155, 139, 0.36)",
+    accentColor: "#F5F5F7",
+    accentBg: "rgba(255, 255, 255, 0.06)",
+    accentBorder: "rgba(255, 255, 255, 0.14)",
     tags: ["Deep Learning", "LSTM Autoencoders", "Node-RED", ".NET Framework", "SQL", "Mitsubishi PLC", "IIoT"],
     description:
       "Engineered industrial AI quality prediction systems and real-time production monitoring dashboards across 22 factory PLCs and HMIs for PT SHARP Electronics Indonesia.",
@@ -66,9 +66,9 @@ const experiences = [
     type: "Internship",
     metric: "-15%",
     metricLabel: "Estimated instrument downtime",
-    accentColor: "#7CE8FF",
-    accentBg: "rgba(124, 232, 255, 0.1)",
-    accentBorder: "rgba(124, 232, 255, 0.34)",
+    accentColor: "#F5F5F7",
+    accentBg: "rgba(255, 255, 255, 0.06)",
+    accentBorder: "rgba(255, 255, 255, 0.14)",
     tags: ["DCS", "HMI", "Instrumentation", "PFD", "Control System", "Maintenance"],
     description:
       "Hands-on field instrumentation troubleshooting, DCS monitoring, and control system PFD design for strategic steam turbine retrofits at PT Petrokimia Gresik.",
@@ -91,9 +91,9 @@ const experiences = [
     type: "Research Internship",
     metric: "-40%",
     metricLabel: "Remote controller weight reduction",
-    accentColor: "#A5A1F5",
-    accentBg: "rgba(165, 161, 245, 0.12)",
-    accentBorder: "rgba(165, 161, 245, 0.36)",
+    accentColor: "#F5F5F7",
+    accentBg: "rgba(255, 255, 255, 0.06)",
+    accentBorder: "rgba(255, 255, 255, 0.14)",
     tags: ["3D Printing", "Computer Vision", "Embedded Systems", "RC Systems", "Return-to-Home"],
     description:
       "Redesigned the ARSY B Mark II remote-controlled buoy controller, integrated real-time vision navigation, and engineered automated return-to-home recovery protocols.",
@@ -121,7 +121,7 @@ export default function ExperienceSection() {
           left: 0,
           right: 0,
           height: 1,
-          background: "linear-gradient(to right, transparent, rgba(244, 155, 139, 0.38), transparent)",
+          background: "linear-gradient(to right, transparent, rgba(255, 255, 255, 0.14), transparent)",
         }}
       />
 
@@ -138,8 +138,8 @@ export default function ExperienceSection() {
             className="font-condensed"
             style={{
               display: "inline-block",
-              color: "#F49B8B",
-              fontSize: "0.85rem",
+              color: "rgba(245, 245, 247, 0.55)",
+              fontSize: "0.82rem",
               fontWeight: 700,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
@@ -157,7 +157,7 @@ export default function ExperienceSection() {
               lineHeight: 1.12,
             }}
           >
-            Professional <span style={{ color: "#F49B8B" }}>Experience</span>
+            Professional <span style={{ color: "rgba(245, 245, 247, 0.55)" }}>Experience</span>
           </h2>
           <p
             style={{
@@ -186,7 +186,7 @@ export default function ExperienceSection() {
               width: 2,
               transform: "translateX(-50%)",
               background:
-                "linear-gradient(to bottom, rgba(244,155,139,0.55), rgba(124,232,255,0.35), rgba(255,255,255,0.06))",
+                "linear-gradient(to bottom, rgba(255,255,255,0.28), rgba(255,255,255,0.12), rgba(255,255,255,0.03))",
               borderRadius: 2,
               zIndex: 1,
             }}
@@ -220,12 +220,12 @@ export default function ExperienceSection() {
                         viewport={{ once: true }}
                         transition={{ delay: 0.2, type: "spring", stiffness: 240 }}
                         style={{
-                          width: 14,
-                          height: 14,
+                          width: 12,
+                          height: 12,
                           borderRadius: "50%",
-                          background: exp.accentColor,
-                          boxShadow: `0 0 16px ${exp.accentColor}`,
-                          border: "3px solid #141213",
+                          background: "#F5F5F7",
+                          boxShadow: "0 0 12px rgba(255,255,255,0.35)",
+                          border: "3px solid #101014",
                         }}
                       />
                     </div>
@@ -279,9 +279,9 @@ function ExperienceCard({ exp, idx }: { exp: (typeof experiences)[0]; idx: numbe
           position: "absolute",
           inset: "-5px",
           borderRadius: "1.45rem",
-          background: `radial-gradient(circle at 20% 0%, ${exp.accentColor}38, transparent 70%)`,
-          filter: "blur(16px)",
-          opacity: 0.65,
+          background: "radial-gradient(circle at 20% 0%, rgba(99, 102, 241, 0.16), transparent 70%)",
+          filter: "blur(18px)",
+          opacity: 0.55,
           pointerEvents: "none",
         }}
       />
@@ -291,7 +291,7 @@ function ExperienceCard({ exp, idx }: { exp: (typeof experiences)[0]; idx: numbe
         glowColor={`${exp.accentColor}35`}
         style={{
           position: "relative",
-          background: "#151316",
+          background: "#141418",
           border: `1px solid ${exp.accentBorder}`,
           borderRadius: "1.3rem",
           overflow: "hidden",
@@ -311,7 +311,7 @@ function ExperienceCard({ exp, idx }: { exp: (typeof experiences)[0]; idx: numbe
             >
               {exp.role}
             </h3>
-            <div style={{ color: exp.accentColor, fontSize: "0.84rem", fontWeight: 600, marginTop: 4 }}>
+            <div style={{ color: "rgba(245, 245, 247, 0.65)", fontSize: "0.84rem", fontWeight: 600, marginTop: 4 }}>
               {exp.company}
             </div>
           </div>

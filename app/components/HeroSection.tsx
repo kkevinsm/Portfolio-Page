@@ -26,9 +26,9 @@ const codeLines = [
 ];
 
 const heroStats = [
-  { stat: "4+", label: "Years", sub: "Academic & Hands-on", accent: "#CBEF6C" },
-  { stat: "7+", label: "Projects", sub: "Systems & Web Built", accent: "#A5A1F5" },
-  { stat: "4", label: "Stints", sub: "Industry Internships", accent: "#F7C46C" },
+  { stat: "4+", label: "Years", sub: "Academic & Hands-on", accent: "#F5F5F7" },
+  { stat: "7+", label: "Projects", sub: "Systems & Web Built", accent: "#F5F5F7" },
+  { stat: "4", label: "Stints", sub: "Industry Internships", accent: "#F5F5F7" },
 ];
 
 export default function HeroSection() {
@@ -57,8 +57,8 @@ export default function HeroSection() {
             height: "34rem",
             borderRadius: "50%",
             background:
-              "radial-gradient(circle, rgba(203,239,108,0.16) 0%, rgba(255,92,64,0.16) 38%, rgba(88,101,242,0.14) 68%, transparent 80%)",
-            filter: "blur(68px)",
+              "radial-gradient(circle, rgba(99,102,241,0.14) 0%, rgba(79,70,229,0.06) 52%, transparent 80%)",
+            filter: "blur(76px)",
           }}
         />
         <div
@@ -71,8 +71,8 @@ export default function HeroSection() {
             height: "32rem",
             borderRadius: "50%",
             background:
-              "radial-gradient(circle, rgba(124,232,255,0.16) 0%, rgba(165,161,245,0.2) 45%, rgba(203,239,108,0.08) 72%, transparent 82%)",
-            filter: "blur(74px)",
+              "radial-gradient(circle, rgba(148,163,184,0.1) 0%, rgba(99,102,241,0.08) 48%, transparent 80%)",
+            filter: "blur(80px)",
           }}
         />
       </div>
@@ -92,10 +92,10 @@ export default function HeroSection() {
           <p
             className="font-condensed"
             style={{
-              color: "#CBEF6C",
-              fontSize: "0.92rem",
+              color: "rgba(245, 245, 247, 0.58)",
+              fontSize: "0.86rem",
               fontWeight: 700,
-              letterSpacing: "0.12em",
+              letterSpacing: "0.14em",
               textTransform: "uppercase",
             }}
           >
@@ -114,11 +114,11 @@ export default function HeroSection() {
             }}
           >
             Bridging{" "}
-            <span style={{ color: "#CBEF6C" }}>industrial</span>{" "}
+            <span style={{ color: "#FFFFFF" }}>industrial</span>{" "}
             automation with{" "}
             <span
               style={{
-                backgroundImage: "linear-gradient(95deg, #A5A1F5 0%, #7CE8FF 52%, #CBEF6C 100%)",
+                backgroundImage: "linear-gradient(95deg, #FFFFFF 0%, #D4D4D8 65%, #A1A1AA 100%)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",
@@ -147,11 +147,11 @@ export default function HeroSection() {
             <motion.a
               href="#freelance"
               id="view-projects-btn"
-              whileHover={{ scale: 1.04, boxShadow: "0 0 28px rgba(203, 239, 108, 0.45)" }}
+              whileHover={{ scale: 1.04, boxShadow: "0 0 26px rgba(255, 255, 255, 0.25)" }}
               whileTap={{ scale: 0.97 }}
               style={{
                 background: "#FFFFFF",
-                color: "#121212",
+                color: "#0F0F12",
                 fontWeight: 700,
                 padding: "13px 30px",
                 borderRadius: 9999,
@@ -168,18 +168,18 @@ export default function HeroSection() {
               onClick={() => setIsCvModalOpen(true)}
               whileHover={{
                 scale: 1.04,
-                backgroundColor: "rgba(203, 239, 108, 0.12)",
-                borderColor: "#CBEF6C",
+                backgroundColor: "rgba(255, 255, 255, 0.1)",
+                borderColor: "rgba(255, 255, 255, 0.55)",
               }}
               whileTap={{ scale: 0.97 }}
               style={{
-                border: "1px solid rgba(203, 239, 108, 0.52)",
-                color: "#CBEF6C",
+                border: "1px solid rgba(255, 255, 255, 0.26)",
+                color: "#F5F5F7",
                 fontWeight: 600,
                 padding: "13px 30px",
                 borderRadius: 9999,
                 fontSize: "0.9rem",
-                background: "rgba(18, 18, 22, 0.85)",
+                background: "rgba(255, 255, 255, 0.04)",
                 cursor: "pointer",
               }}
             >
@@ -246,7 +246,7 @@ export default function HeroSection() {
           transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1], delay: 0.18 }}
           style={{ position: "relative" }}
         >
-          {/* Diffused Chromatic Thermal Halo behind Card */}
+          {/* Subtle Deep Indigo Halo behind Card */}
           <div
             aria-hidden="true"
             style={{
@@ -254,27 +254,27 @@ export default function HeroSection() {
               inset: "-10px",
               borderRadius: "1.85rem",
               background:
-                "linear-gradient(135deg, rgba(203,239,108,0.55) 0%, rgba(124,232,255,0.45) 32%, rgba(165,161,245,0.55) 66%, rgba(244,155,139,0.55) 100%)",
-              filter: "blur(22px)",
-              opacity: 0.55,
+                "linear-gradient(135deg, rgba(99,102,241,0.32) 0%, rgba(148,163,184,0.16) 55%, rgba(79,70,229,0.22) 100%)",
+              filter: "blur(26px)",
+              opacity: 0.5,
               zIndex: 0,
               pointerEvents: "none",
             }}
           />
 
-          {/* 4-Point Y2K Chrome Sparkle Accent */}
+          {/* 4-Point Silver Chrome Sparkle Accent */}
           <svg
             aria-hidden="true"
-            width="28"
-            height="28"
+            width="24"
+            height="24"
             viewBox="0 0 24 24"
             fill="none"
             style={{
               position: "absolute",
-              top: "-12px",
-              right: "8px",
+              top: "-10px",
+              right: "10px",
               zIndex: 3,
-              filter: "drop-shadow(0 0 10px rgba(124,232,255,0.65))",
+              filter: "drop-shadow(0 0 8px rgba(255,255,255,0.4))",
               pointerEvents: "none",
             }}
           >
@@ -284,22 +284,22 @@ export default function HeroSection() {
             />
             <defs>
               <linearGradient id="heroSparkleGrad" x1="1" y1="1" x2="23" y2="23" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#CBEF6C" />
-                <stop offset="0.5" stopColor="#7CE8FF" />
-                <stop offset="1" stopColor="#A5A1F5" />
+                <stop stopColor="#FFFFFF" />
+                <stop offset="0.55" stopColor="#D4D4D8" />
+                <stop offset="1" stopColor="#94A3B8" />
               </linearGradient>
             </defs>
           </svg>
 
-          {/* Outer 1.5px Chromatic Rim */}
+          {/* Outer 1.5px Silver Rim */}
           <div
             style={{
               position: "relative",
               zIndex: 1,
-              padding: "1.5px",
+              padding: "1px",
               borderRadius: "1.45rem",
               background:
-                "linear-gradient(135deg, rgba(203,239,108,0.65), rgba(124,232,255,0.45), rgba(165,161,245,0.6), rgba(244,155,139,0.55))",
+                "linear-gradient(135deg, rgba(255,255,255,0.24), rgba(255,255,255,0.08), rgba(165,180,252,0.22))",
             }}
           >
             <div
@@ -321,9 +321,9 @@ export default function HeroSection() {
                   borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
                 }}
               >
-                <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#F49B8B", display: "inline-block" }} />
-                <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#F7C46C", display: "inline-block" }} />
-                <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#CBEF6C", display: "inline-block" }} />
+                <span style={{ width: 10, height: 10, borderRadius: "50%", background: "rgba(255,255,255,0.22)", display: "inline-block" }} />
+                <span style={{ width: 10, height: 10, borderRadius: "50%", background: "rgba(255,255,255,0.22)", display: "inline-block" }} />
+                <span style={{ width: 10, height: 10, borderRadius: "50%", background: "rgba(255,255,255,0.22)", display: "inline-block" }} />
                 <span
                   style={{
                     marginLeft: 10,
@@ -348,9 +348,9 @@ export default function HeroSection() {
                 >
                   <span
                     style={{
-                      color: "#CBEF6C",
-                      background: "rgba(203, 239, 108, 0.1)",
-                      border: "1px solid rgba(203, 239, 108, 0.28)",
+                      color: "rgba(245, 245, 247, 0.85)",
+                      background: "rgba(255, 255, 255, 0.06)",
+                      border: "1px solid rgba(255, 255, 255, 0.16)",
                       padding: "2px 8px",
                       borderRadius: 9999,
                     }}
@@ -359,9 +359,9 @@ export default function HeroSection() {
                   </span>
                   <span
                     style={{
-                      color: "#A5A1F5",
-                      background: "rgba(165, 161, 245, 0.1)",
-                      border: "1px solid rgba(165, 161, 245, 0.28)",
+                      color: "rgba(245, 245, 247, 0.72)",
+                      background: "rgba(255, 255, 255, 0.04)",
+                      border: "1px solid rgba(255, 255, 255, 0.14)",
                       padding: "2px 8px",
                       borderRadius: 9999,
                     }}
@@ -403,25 +403,25 @@ export default function HeroSection() {
                     </span>
                     {line.type === "blank" && <span>&nbsp;</span>}
                     {line.type === "comment" && (
-                      <span style={{ color: "rgba(203, 239, 108, 0.55)" }}>{line.content}</span>
+                      <span style={{ color: "rgba(245, 245, 247, 0.38)" }}>{line.content}</span>
                     )}
                     {line.type === "keyword" && (
                       <span>
-                        <span style={{ color: "#A5A1F5" }}>{line.content}</span>
+                        <span style={{ color: "#C7D2FE" }}>{line.content}</span>
                         <span style={{ color: "rgba(245, 245, 247, 0.84)" }}>{line.rest}</span>
                       </span>
                     )}
                     {line.type === "class" && (
                       <span>
-                        <span style={{ color: "#A5A1F5" }}>{line.content}</span>
-                        <span style={{ color: "#F7C46C" }}>{line.name}</span>
+                        <span style={{ color: "#C7D2FE" }}>{line.content}</span>
+                        <span style={{ color: "#FFFFFF" }}>{line.name}</span>
                         <span style={{ color: "rgba(245, 245, 247, 0.84)" }}>{line.rest}</span>
                       </span>
                     )}
                     {line.type === "indent" && (
                       <span>
                         <span style={{ color: "rgba(245, 245, 247, 0.8)" }}>{line.content}</span>
-                        <span style={{ color: "#7CE8FF" }}>{line.func}</span>
+                        <span style={{ color: "#E4E4E7" }}>{line.func}</span>
                         <span style={{ color: "rgba(245, 245, 247, 0.55)" }}>{line.rest}</span>
                       </span>
                     )}
@@ -430,7 +430,7 @@ export default function HeroSection() {
                         {line.comment ? (
                           <>
                             <span style={{ color: "rgba(245, 245, 247, 0.74)" }}>{line.content}</span>
-                            <span style={{ color: "rgba(244, 155, 139, 0.75)" }}>{line.comment}</span>
+                            <span style={{ color: "rgba(245, 245, 247, 0.38)" }}>{line.comment}</span>
                           </>
                         ) : (
                           <span style={{ color: "rgba(245, 245, 247, 0.74)" }}>{line.content}</span>
@@ -448,7 +448,7 @@ export default function HeroSection() {
                     style={{
                       width: 8,
                       height: 16,
-                      background: "#CBEF6C",
+                      background: "rgba(245, 245, 247, 0.8)",
                       borderRadius: 2,
                       display: "inline-block",
                     }}

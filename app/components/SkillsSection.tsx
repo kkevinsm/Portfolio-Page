@@ -8,9 +8,9 @@ const skillCategories = [
     id: "web-software",
     index: "01",
     title: "Web, Cloud & AI Engineering",
-    accent: "#CBEF6C",
-    accentBg: "rgba(203, 239, 108, 0.12)",
-    accentBorder: "rgba(203, 239, 108, 0.34)",
+    accent: "#F5F5F7",
+    accentBg: "rgba(255, 255, 255, 0.06)",
+    accentBorder: "rgba(255, 255, 255, 0.14)",
     skills: [
       "HTML5 / CSS3 / JS / TypeScript / PHP",
       "Laravel, Next.js, ReactJS, Tailwind CSS",
@@ -25,9 +25,9 @@ const skillCategories = [
     id: "industrial-automation",
     index: "02",
     title: "Industrial Automation & Hardware",
-    accent: "#F7C46C",
-    accentBg: "rgba(247, 196, 108, 0.12)",
-    accentBorder: "rgba(247, 196, 108, 0.34)",
+    accent: "#F5F5F7",
+    accentBg: "rgba(255, 255, 255, 0.06)",
+    accentBorder: "rgba(255, 255, 255, 0.14)",
     skills: [
       "PLC Programming (Mitsubishi)",
       "SCADA & DCS Systems",
@@ -41,9 +41,9 @@ const skillCategories = [
     id: "it-governance-tools",
     index: "03",
     title: "IT Governance & Project Tools",
-    accent: "#A5A1F5",
-    accentBg: "rgba(165, 161, 245, 0.12)",
-    accentBorder: "rgba(165, 161, 245, 0.34)",
+    accent: "#F5F5F7",
+    accentBg: "rgba(255, 255, 255, 0.06)",
+    accentBorder: "rgba(255, 255, 255, 0.14)",
     skills: [
       "IT Project Management & SDLC Governance",
       "Critical Path Scheduling & Risk Mitigation",
@@ -70,7 +70,7 @@ export default function SkillsSection() {
           left: 0,
           right: 0,
           height: 1,
-          background: "linear-gradient(to right, transparent, rgba(247, 196, 108, 0.38), transparent)",
+          background: "linear-gradient(to right, transparent, rgba(255, 255, 255, 0.14), transparent)",
         }}
       />
 
@@ -87,8 +87,8 @@ export default function SkillsSection() {
             className="font-condensed"
             style={{
               display: "inline-block",
-              color: "#F7C46C",
-              fontSize: "0.85rem",
+              color: "rgba(245, 245, 247, 0.55)",
+              fontSize: "0.82rem",
               fontWeight: 700,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
@@ -106,7 +106,7 @@ export default function SkillsSection() {
               lineHeight: 1.12,
             }}
           >
-            Skills &amp; <span style={{ color: "#F7C46C" }}>Technologies</span>
+            Skills &amp; <span style={{ color: "rgba(245, 245, 247, 0.55)" }}>Technologies</span>
           </h2>
           <p
             style={{
@@ -135,9 +135,9 @@ export default function SkillsSection() {
             >
               <TiltCard
                 maxTilt={4}
-                glowColor={`${cat.accent}32`}
+                glowColor="rgba(255, 255, 255, 0.12)"
                 style={{
-                  background: "#151513",
+                  background: "#141418",
                   border: `1px solid ${cat.accentBorder}`,
                   borderRadius: "1.35rem",
                   padding: "1.65rem",

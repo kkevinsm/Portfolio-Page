@@ -79,16 +79,16 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
               <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", flexWrap: "wrap" }}>
                 <span
                   className="font-display"
-                  style={{ color: "#CBEF6C", fontWeight: 700, fontSize: "0.95rem", letterSpacing: "-0.01em" }}
+                  style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.95rem", letterSpacing: "-0.01em" }}
                 >
                   Curriculum Vitae: ATS Preview
                 </span>
                 <span
                   className="font-condensed"
                   style={{
-                    background: "rgba(203, 239, 108, 0.1)",
-                    border: "1px solid rgba(203, 239, 108, 0.38)",
-                    color: "#CBEF6C",
+                    background: "rgba(255, 255, 255, 0.06)",
+                    border: "1px solid rgba(255, 255, 255, 0.2)",
+                    color: "rgba(245, 245, 247, 0.8)",
                     fontSize: "0.7rem",
                     fontWeight: 700,
                     padding: "2px 10px",
@@ -104,9 +104,9 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                 onClick={onClose}
                 aria-label="Close CV Modal"
                 style={{
-                  background: "rgba(18, 18, 22, 0.7)",
-                  border: "1px solid rgba(203, 239, 108, 0.45)",
-                  color: "#CBEF6C",
+                  background: "rgba(255, 255, 255, 0.05)",
+                  border: "1px solid rgba(255, 255, 255, 0.22)",
+                  color: "#F5F5F7",
                   width: "44px",
                   height: "44px",
                   borderRadius: "50%",
@@ -119,12 +119,12 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                   flexShrink: 0,
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "rgba(203, 239, 108, 0.16)";
-                  e.currentTarget.style.borderColor = "#CBEF6C";
+                  e.currentTarget.style.background = "rgba(255, 255, 255, 0.12)";
+                  e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.45)";
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "rgba(18, 18, 22, 0.7)";
-                  e.currentTarget.style.borderColor = "rgba(203, 239, 108, 0.45)";
+                  e.currentTarget.style.background = "rgba(255, 255, 255, 0.05)";
+                  e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.22)";
                 }}
               >
                 ✕
@@ -156,7 +156,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                 }}
               >
                 {/* ── HEADER SECTION ── */}
-                <div style={{ textAlign: "center", borderBottom: "1px solid rgba(203, 239, 108, 0.28)", paddingBottom: "1.25rem" }}>
+                <div style={{ textAlign: "center", borderBottom: "1px solid rgba(255, 255, 255, 0.16)", paddingBottom: "1.25rem" }}>
                   <h1
                     className="font-display"
                     style={{ fontSize: "clamp(1.25rem, 4.2vw, 1.95rem)", fontWeight: 800, color: "#F5F5F7", letterSpacing: "0.02em", marginBottom: "0.6rem" }}
@@ -177,15 +177,15 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                   >
                     <span>+62 821 3260 9848</span>
                     <span style={{ color: "rgba(255,255,255,0.25)" }}>|</span>
-                    <a href="mailto:kevinsafrisal@gmail.com" style={{ color: "#CBEF6C", textDecoration: "none" }}>
+                    <a href="mailto:kevinsafrisal@gmail.com" style={{ color: "#F5F5F7", textDecoration: "none" }}>
                       kevinsafrisal@gmail.com
                     </a>
                     <span style={{ color: "rgba(255,255,255,0.25)" }}>|</span>
-                    <a href="https://www.linkedin.com/in/kevinsafrisal/" target="_blank" rel="noreferrer" style={{ color: "#A5A1F5", textDecoration: "none" }}>
+                    <a href="https://www.linkedin.com/in/kevinsafrisal/" target="_blank" rel="noreferrer" style={{ color: "#F5F5F7", textDecoration: "none" }}>
                       linkedin.com/in/kevinsafrisal
                     </a>
                     <span style={{ color: "rgba(255,255,255,0.25)" }}>|</span>
-                    <a href="https://github.com/kkevinsm" target="_blank" rel="noreferrer" style={{ color: "#7CE8FF", textDecoration: "none" }}>
+                    <a href="https://github.com/kkevinsm" target="_blank" rel="noreferrer" style={{ color: "#F5F5F7", textDecoration: "none" }}>
                       github.com/kkevinsm
                     </a>
                   </div>
@@ -197,14 +197,14 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                 {/* ── SUMMARY ── */}
                 <div>
                   <p style={{ color: "rgba(245, 245, 247, 0.85)", fontSize: "0.85rem", lineHeight: 1.7, textAlign: "justify" }}>
-                    A highly motivated 2026 Automation Electrical Engineering graduate from Institut Teknologi Sepuluh Nopember (ITS) with a <strong style={{ color: "#CBEF6C" }}>GPA of 3.51</strong>, passionate about industrial automation, IoT Integration, and Technology Innovation. Complemented by strong capabilities in Full-Stack Web Development, and SDLC Workflows. Successfully developing various projects involving smart system, PLCs, SCADA, microcontrollers, and web applications. Experienced as a committee member and active participant in organizational activities. Adept at complex problem-solving, critical thinking, and collaborating in multidisciplinary teams to drive impactful technological innovations.
+                    A highly motivated 2026 Automation Electrical Engineering graduate from Institut Teknologi Sepuluh Nopember (ITS) with a <strong style={{ color: "#FFFFFF" }}>GPA of 3.51</strong>, passionate about industrial automation, IoT Integration, and Technology Innovation. Complemented by strong capabilities in Full-Stack Web Development, and SDLC Workflows. Successfully developing various projects involving smart system, PLCs, SCADA, microcontrollers, and web applications. Experienced as a committee member and active participant in organizational activities. Adept at complex problem-solving, critical thinking, and collaborating in multidisciplinary teams to drive impactful technological innovations.
                   </p>
                 </div>
 
                 {/* ── WORK EXPERIENCE ── */}
                 <div>
                   <div style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.12)", paddingBottom: "0.35rem", marginBottom: "1rem" }}>
-                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#CBEF6C", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#FFFFFF", letterSpacing: "0.06em", textTransform: "uppercase" }}>
                       WORK EXPERIENCE
                     </h2>
                   </div>
@@ -216,9 +216,9 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                         <span style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.9rem" }}>
                           PT Bank Negara Indonesia <span style={{ fontWeight: 400, color: "rgba(245,245,247,0.58)" }}>(Central Jakarta)</span>
                         </span>
-                        <span style={{ color: "#A5A1F5", fontSize: "0.8rem", fontWeight: 600 }}>Sep 2026 – Present</span>
+                        <span style={{ color: "rgba(245, 245, 247, 0.58)", fontSize: "0.8rem", fontWeight: 600 }}>Sep 2026 – Present</span>
                       </div>
-                      <div style={{ color: "#F49B8B", fontStyle: "italic", fontSize: "0.82rem", marginBottom: "0.5rem" }}>
+                      <div style={{ color: "rgba(245, 245, 247, 0.72)", fontStyle: "italic", fontSize: "0.82rem", marginBottom: "0.5rem" }}>
                         IT Strategy &amp; Architecture (IT Project Manager Intern) - Maganghub by KEMNAKER RI
                       </div>
                       <ul style={{ color: "rgba(245, 245, 247, 0.78)", fontSize: "0.82rem", lineHeight: 1.65, paddingLeft: "1.25rem", margin: 0, display: "flex", flexDirection: "column", gap: "0.35rem" }}>
@@ -235,9 +235,9 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                         <span style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.9rem" }}>
                           PT SHARP Electronics Indonesia <span style={{ fontWeight: 400, color: "rgba(245,245,247,0.58)" }}>(Karawang, West Java)</span>
                         </span>
-                        <span style={{ color: "#A5A1F5", fontSize: "0.8rem", fontWeight: 600 }}>Nov 2025 – Feb 2026</span>
+                        <span style={{ color: "rgba(245, 245, 247, 0.58)", fontSize: "0.8rem", fontWeight: 600 }}>Nov 2025 – Feb 2026</span>
                       </div>
-                      <div style={{ color: "#F49B8B", fontStyle: "italic", fontSize: "0.82rem", marginBottom: "0.5rem" }}>
+                      <div style={{ color: "rgba(245, 245, 247, 0.72)", fontStyle: "italic", fontSize: "0.82rem", marginBottom: "0.5rem" }}>
                         Production Engineering Intern
                       </div>
                       <ul style={{ color: "rgba(245, 245, 247, 0.78)", fontSize: "0.82rem", lineHeight: 1.65, paddingLeft: "1.25rem", margin: 0, display: "flex", flexDirection: "column", gap: "0.35rem" }}>
@@ -254,9 +254,9 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                         <span style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.9rem" }}>
                           PT Petrokimia Gresik <span style={{ fontWeight: 400, color: "rgba(245,245,247,0.58)" }}>(Gresik, East Java)</span>
                         </span>
-                        <span style={{ color: "#A5A1F5", fontSize: "0.8rem", fontWeight: 600 }}>May 2025 – Aug 2025</span>
+                        <span style={{ color: "rgba(245, 245, 247, 0.58)", fontSize: "0.8rem", fontWeight: 600 }}>May 2025 – Aug 2025</span>
                       </div>
-                      <div style={{ color: "#F49B8B", fontStyle: "italic", fontSize: "0.82rem", marginBottom: "0.5rem" }}>
+                      <div style={{ color: "rgba(245, 245, 247, 0.72)", fontStyle: "italic", fontSize: "0.82rem", marginBottom: "0.5rem" }}>
                         Instrumentation Maintenance Engineering Intern
                       </div>
                       <ul style={{ color: "rgba(245, 245, 247, 0.78)", fontSize: "0.82rem", lineHeight: 1.65, paddingLeft: "1.25rem", margin: 0, display: "flex", flexDirection: "column", gap: "0.35rem" }}>
@@ -273,9 +273,9 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                         <span style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.9rem" }}>
                           PT Pertamina Trans Kontinental <span style={{ fontWeight: 400, color: "rgba(245,245,247,0.58)" }}>(Semarang, Central Java)</span>
                         </span>
-                        <span style={{ color: "#A5A1F5", fontSize: "0.8rem", fontWeight: 600 }}>Aug 2023 – Nov 2023</span>
+                        <span style={{ color: "rgba(245, 245, 247, 0.58)", fontSize: "0.8rem", fontWeight: 600 }}>Aug 2023 – Nov 2023</span>
                       </div>
-                      <div style={{ color: "#F49B8B", fontStyle: "italic", fontSize: "0.82rem", marginBottom: "0.5rem" }}>
+                      <div style={{ color: "rgba(245, 245, 247, 0.72)", fontStyle: "italic", fontSize: "0.82rem", marginBottom: "0.5rem" }}>
                         Research Engineering Intern - ARSY B Mark II (Remote-Controlled Buoy)
                       </div>
                       <ul style={{ color: "rgba(245, 245, 247, 0.78)", fontSize: "0.82rem", lineHeight: 1.65, paddingLeft: "1.25rem", margin: 0, display: "flex", flexDirection: "column", gap: "0.35rem" }}>
@@ -301,7 +301,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                 {/* ── EDUCATION LEVEL ── */}
                 <div>
                   <div style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.12)", paddingBottom: "0.35rem", marginBottom: "0.75rem" }}>
-                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#CBEF6C", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#FFFFFF", letterSpacing: "0.06em", textTransform: "uppercase" }}>
                       EDUCATION LEVEL
                     </h2>
                   </div>
@@ -309,17 +309,17 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                     <div>
                       <div style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.9rem" }}>Institut Teknologi Sepuluh Nopember</div>
                       <div style={{ color: "rgba(245, 245, 247, 0.75)", fontSize: "0.82rem", marginTop: 2 }}>
-                        Diploma 4 of Automation Electrical Engineering, <em style={{ color: "#F7C46C" }}>GPA 3.51/4.00</em>
+                        Diploma 4 of Automation Electrical Engineering, <em style={{ color: "#FFFFFF" }}>GPA 3.51/4.00</em>
                       </div>
                     </div>
-                    <span style={{ color: "#A5A1F5", fontSize: "0.8rem", fontWeight: 600 }}>July 2022 – Sep 2026</span>
+                    <span style={{ color: "rgba(245, 245, 247, 0.58)", fontSize: "0.8rem", fontWeight: 600 }}>July 2022 – Sep 2026</span>
                   </div>
                 </div>
 
                 {/* ── RESEARCH PROJECT ── */}
                 <div>
                   <div style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.12)", paddingBottom: "0.35rem", marginBottom: "1rem" }}>
-                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#CBEF6C", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#FFFFFF", letterSpacing: "0.06em", textTransform: "uppercase" }}>
                       RESEARCH PROJECT
                     </h2>
                   </div>
@@ -353,7 +353,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                 {/* ── ORGANISATION EXPERIENCES ── */}
                 <div>
                   <div style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.12)", paddingBottom: "0.35rem", marginBottom: "0.85rem" }}>
-                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#CBEF6C", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#FFFFFF", letterSpacing: "0.06em", textTransform: "uppercase" }}>
                       ORGANISATION EXPERIENCES
                     </h2>
                   </div>
@@ -362,9 +362,9 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                     <div>
                       <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap" }}>
                         <span style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.875rem" }}>Badan Eksekutif Mahasiswa Institut Teknologi Sepuluh Nopember (BEM ITS)</span>
-                        <span style={{ color: "#A5A1F5", fontSize: "0.78rem", fontWeight: 600 }}>Nov 2023 – Nov 2024</span>
+                        <span style={{ color: "rgba(245, 245, 247, 0.58)", fontSize: "0.78rem", fontWeight: 600 }}>Nov 2023 – Nov 2024</span>
                       </div>
-                      <div style={{ color: "#F49B8B", fontStyle: "italic", fontSize: "0.8rem", marginBottom: 3 }}>Staff of Strategic Communication Ministry</div>
+                      <div style={{ color: "rgba(245, 245, 247, 0.72)", fontStyle: "italic", fontSize: "0.8rem", marginBottom: 3 }}>Staff of Strategic Communication Ministry</div>
                       <p style={{ color: "rgba(245, 245, 247, 0.75)", fontSize: "0.82rem", margin: 0, lineHeight: 1.5 }}>
                         Produced 15 pieces of engaging content per month for BEM ITS campaigns across platforms such as Instagram and YouTube, significantly increasing audience engagement by 50%.
                       </p>
@@ -373,9 +373,9 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                     <div>
                       <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap" }}>
                         <span style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.875rem" }}>Himpunan Mahasiswa Departemen Teknik Elektro Otomasi (HMDTEO)</span>
-                        <span style={{ color: "#A5A1F5", fontSize: "0.78rem", fontWeight: 600 }}>Oct 2023 – Oct 2024</span>
+                        <span style={{ color: "rgba(245, 245, 247, 0.58)", fontSize: "0.78rem", fontWeight: 600 }}>Oct 2023 – Oct 2024</span>
                       </div>
-                      <div style={{ color: "#F49B8B", fontStyle: "italic", fontSize: "0.8rem", marginBottom: 3 }}>Staff of Public Relation (Media department)</div>
+                      <div style={{ color: "rgba(245, 245, 247, 0.72)", fontStyle: "italic", fontSize: "0.8rem", marginBottom: 3 }}>Staff of Public Relation (Media department)</div>
                       <p style={{ color: "rgba(245, 245, 247, 0.75)", fontSize: "0.82rem", margin: 0, lineHeight: 1.5 }}>
                         Responsible for content publication and handling media-related needs for HMDTEO, ensuring effective communication and maintaining a positive public image.
                       </p>
@@ -386,7 +386,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                 {/* ── COMMITTEE/VOLUNTEER EXPERIENCE ── */}
                 <div>
                   <div style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.12)", paddingBottom: "0.35rem", marginBottom: "0.85rem" }}>
-                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#CBEF6C", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#FFFFFF", letterSpacing: "0.06em", textTransform: "uppercase" }}>
                       COMMITTEE/VOLUNTEER EXPERIENCE
                     </h2>
                   </div>
@@ -394,7 +394,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                   <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
                     <div>
                       <div style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.875rem" }}>Future Energy Summit 2024 (FUTUREST) by SRE ITS</div>
-                      <div style={{ color: "#F49B8B", fontStyle: "italic", fontSize: "0.8rem", marginBottom: 3 }}>Manager of Media Production Division</div>
+                      <div style={{ color: "rgba(245, 245, 247, 0.72)", fontStyle: "italic", fontSize: "0.8rem", marginBottom: 3 }}>Manager of Media Production Division</div>
                       <p style={{ color: "rgba(245, 245, 247, 0.75)", fontSize: "0.82rem", margin: 0, lineHeight: 1.5 }}>
                         Led a team of 8 people in the planning, coordination, and execution of visual content and media production for an event successfully attended by 1500+ participants.
                       </p>
@@ -402,7 +402,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
 
                     <div>
                       <div style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.875rem" }}>INI LHO ITS! 2024</div>
-                      <div style={{ color: "#F49B8B", fontStyle: "italic", fontSize: "0.8rem", marginBottom: 3 }}>Staff of Media Production Division</div>
+                      <div style={{ color: "rgba(245, 245, 247, 0.72)", fontStyle: "italic", fontSize: "0.8rem", marginBottom: 3 }}>Staff of Media Production Division</div>
                       <p style={{ color: "rgba(245, 245, 247, 0.75)", fontSize: "0.82rem", margin: 0, lineHeight: 1.5 }}>
                         Executed all aspects of content marketing for the event, including handling camera operations and editing to produce high-quality, engaging promotional materials.
                       </p>
@@ -410,7 +410,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
 
                     <div>
                       <div style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.875rem" }}>GERIGI ITS 2024</div>
-                      <div style={{ color: "#F49B8B", fontStyle: "italic", fontSize: "0.8rem", marginBottom: 3 }}>Staff of Media Production Division</div>
+                      <div style={{ color: "rgba(245, 245, 247, 0.72)", fontStyle: "italic", fontSize: "0.8rem", marginBottom: 3 }}>Staff of Media Production Division</div>
                       <ul style={{ color: "rgba(245, 245, 247, 0.75)", fontSize: "0.82rem", margin: 0, paddingLeft: "1.2rem", lineHeight: 1.5 }}>
                         <li>Editor for the event after-movie on YouTube, garnering over 26,000 views through engaging storytelling.</li>
                         <li>Served as editor, content director, and camera operator overseeing visual creative direction.</li>
@@ -419,7 +419,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
 
                     <div>
                       <div style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.875rem" }}>UKM EXPO ITS 2024</div>
-                      <div style={{ color: "#F49B8B", fontStyle: "italic", fontSize: "0.8rem", marginBottom: 3 }}>Staff of Creative Documentation Division</div>
+                      <div style={{ color: "rgba(245, 245, 247, 0.72)", fontStyle: "italic", fontSize: "0.8rem", marginBottom: 3 }}>Staff of Creative Documentation Division</div>
                       <ul style={{ color: "rgba(245, 245, 247, 0.75)", fontSize: "0.82rem", margin: 0, paddingLeft: "1.2rem", lineHeight: 1.5 }}>
                         <li>Director for a short movie series campaign (script development, directing on-set production, managing cast &amp; crew).</li>
                         <li>Camera operator and video editor, managing drone operations during events.</li>
@@ -431,7 +431,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                 {/* ── SKILLS, ACHIEVEMENTS & OTHER EXPERIENCE ── */}
                 <div>
                   <div style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.12)", paddingBottom: "0.35rem", marginBottom: "0.85rem" }}>
-                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#CBEF6C", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#FFFFFF", letterSpacing: "0.06em", textTransform: "uppercase" }}>
                       SKILLS, ACHIEVEMENTS &amp; OTHER EXPERIENCE
                     </h2>
                   </div>
@@ -489,13 +489,13 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                   }}
                   whileHover={{
                     scale: 1.04,
-                    boxShadow: "0 0 22px rgba(203, 239, 108, 0.48)",
+                    boxShadow: "0 0 20px rgba(255, 255, 255, 0.25)",
                   }}
                   whileTap={{ scale: 0.96 }}
                   style={{
-                    background: "#CBEF6C",
-                    color: "#121212",
-                    border: "1px solid rgba(203, 239, 108, 0.7)",
+                    background: "#FFFFFF",
+                    color: "#0F0F12",
+                    border: "1px solid rgba(255, 255, 255, 0.85)",
                     borderRadius: "9999px",
                     padding: "10px 20px",
                     minHeight: 44,

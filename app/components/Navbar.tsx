@@ -5,11 +5,11 @@ import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence, animate, useScroll, useSpring } from "framer-motion";
 
 const navLinks = [
-  { label: "Education", href: "#education", accent: "#A5A1F5", isRoute: false },
-  { label: "Experience", href: "#experience", accent: "#F49B8B", isRoute: false },
-  { label: "Freelance", href: "#freelance", accent: "#7CE8FF", isRoute: false },
-  { label: "Skills", href: "#skills", accent: "#F7C46C", isRoute: false },
-  { label: "GitHub", href: "#github", accent: "#CBEF6C", isRoute: false },
+  { label: "Education", href: "#education", accent: "#F5F5F7", isRoute: false },
+  { label: "Experience", href: "#experience", accent: "#F5F5F7", isRoute: false },
+  { label: "Freelance", href: "#freelance", accent: "#F5F5F7", isRoute: false },
+  { label: "Skills", href: "#skills", accent: "#F5F5F7", isRoute: false },
+  { label: "GitHub", href: "#github", accent: "#F5F5F7", isRoute: false },
 ];
 
 export default function Navbar() {
@@ -160,7 +160,7 @@ export default function Navbar() {
           transformOrigin: "0% 50%",
           scaleX: smoothProgress,
           background:
-            "linear-gradient(90deg, #A5A1F5 0%, #7CE8FF 45%, #CBEF6C 100%)",
+            "linear-gradient(90deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.9) 100%)",
           pointerEvents: "none",
         }}
       />
@@ -199,8 +199,8 @@ export default function Navbar() {
               ? "1px solid rgba(255, 255, 255, 0.16)"
               : "1px solid rgba(255, 255, 255, 0.11)",
             boxShadow: scrolled
-              ? "0 20px 44px -12px rgba(0,0,0,0.75), 0 0 26px -6px rgba(165,161,245,0.28), 0 0 18px -8px rgba(203,239,108,0.22), inset 0 1px 0 rgba(255,255,255,0.14)"
-              : "0 14px 32px -8px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.12)",
+              ? "0 20px 44px -12px rgba(0,0,0,0.78), 0 0 28px -8px rgba(99,102,241,0.22), inset 0 1px 0 rgba(255,255,255,0.12)"
+              : "0 14px 32px -8px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.1)",
             transition:
               "background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease",
             padding: "0.55rem 1.15rem",
@@ -235,14 +235,14 @@ export default function Navbar() {
                   width: 34,
                   height: 34,
                   borderRadius: "50%",
-                  padding: 2,
+                  padding: 1.5,
                   background:
-                    "conic-gradient(from 140deg, #CBEF6C, #7CE8FF, #A5A1F5, #F49B8B, #CBEF6C)",
+                    "linear-gradient(135deg, rgba(255,255,255,0.55), rgba(165,180,252,0.35), rgba(255,255,255,0.15))",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   flexShrink: 0,
-                  boxShadow: "0 0 16px rgba(165, 161, 245, 0.32)",
+                  boxShadow: "0 0 14px rgba(99, 102, 241, 0.22)",
                 }}
               >
                 <div
@@ -251,11 +251,11 @@ export default function Navbar() {
                     width: "100%",
                     height: "100%",
                     borderRadius: "50%",
-                    background: "#121215",
+                    background: "#111114",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    color: "#CBEF6C",
+                    color: "#F5F5F7",
                     fontWeight: 800,
                     fontSize: "0.85rem",
                   }}
@@ -275,7 +275,7 @@ export default function Navbar() {
                   textOverflow: "ellipsis",
                 }}
               >
-                Kevin Safrisal <span style={{ color: "#CBEF6C" }}>Maulana</span>
+                Kevin Safrisal <span style={{ color: "rgba(245, 245, 247, 0.58)", fontWeight: 600 }}>Maulana</span>
               </span>
             </motion.a>
 
@@ -349,9 +349,9 @@ export default function Navbar() {
                             position: "absolute",
                             inset: 0,
                             borderRadius: 9999,
-                            background: `${link.accent}1A`,
-                            border: `1px solid ${link.accent}66`,
-                            boxShadow: `0 0 18px -4px ${link.accent}44`,
+                            background: "rgba(255, 255, 255, 0.12)",
+                            border: "1px solid rgba(255, 255, 255, 0.26)",
+                            boxShadow: "0 0 14px -4px rgba(255, 255, 255, 0.18)",
                             zIndex: -1,
                           }}
                         />
@@ -373,13 +373,13 @@ export default function Navbar() {
                   onClick={(e) => handleNavClick(e, "#contact", false)}
                   whileHover={{
                     scale: 1.05,
-                    boxShadow: "0 0 24px rgba(203, 239, 108, 0.55)",
+                    boxShadow: "0 0 22px rgba(255, 255, 255, 0.3)",
                   }}
                   whileTap={{ scale: 0.95 }}
                   transition={{ type: "spring", stiffness: 420, damping: 24 }}
                   style={{
-                    background: "#CBEF6C",
-                    color: "#121212",
+                    background: "#FFFFFF",
+                    color: "#0F0F12",
                     fontSize: "0.8rem",
                     fontWeight: 700,
                     padding: "8px 20px",
@@ -387,7 +387,7 @@ export default function Navbar() {
                     textDecoration: "none",
                     whiteSpace: "nowrap",
                     display: "inline-block",
-                    border: "1px solid rgba(203, 239, 108, 0.6)",
+                    border: "1px solid rgba(255, 255, 255, 0.85)",
                     boxShadow: "0 4px 16px rgba(0, 0, 0, 0.35)",
                   }}
                 >
@@ -404,8 +404,8 @@ export default function Navbar() {
                   aria-expanded={mobileOpen}
                   whileTap={{ scale: 0.92 }}
                   style={{
-                    background: "rgba(255, 255, 255, 0.04)",
-                    border: "1px solid rgba(203, 239, 108, 0.45)",
+                    background: "rgba(255, 255, 255, 0.05)",
+                    border: "1px solid rgba(255, 255, 255, 0.24)",
                     borderRadius: 9999,
                     cursor: "pointer",
                     width: 44,
@@ -428,7 +428,7 @@ export default function Navbar() {
                         style={{
                           display: "block",
                           height: 2,
-                          background: "#CBEF6C",
+                          background: "#F5F5F7",
                           borderRadius: 2,
                         }}
                       />
@@ -458,7 +458,7 @@ export default function Navbar() {
                 borderRadius: "1.35rem",
                 padding: "0.85rem",
                 boxShadow:
-                  "0 24px 48px -12px rgba(0, 0, 0, 0.82), 0 0 28px -8px rgba(165, 161, 245, 0.25)",
+                  "0 24px 48px -12px rgba(0, 0, 0, 0.85), 0 0 28px -10px rgba(99, 102, 241, 0.2)",
                 willChange: "transform, opacity",
               }}
             >
@@ -497,10 +497,10 @@ export default function Navbar() {
                         alignItems: "center",
                         borderRadius: "0.85rem",
                         background: isActive
-                          ? `${link.accent}18`
-                          : "rgba(255, 255, 255, 0.03)",
+                          ? "rgba(255, 255, 255, 0.1)"
+                          : "rgba(255, 255, 255, 0.025)",
                         border: isActive
-                          ? `1px solid ${link.accent}55`
+                          ? "1px solid rgba(255, 255, 255, 0.28)"
                           : "1px solid rgba(255, 255, 255, 0.06)",
                         transition: "background 0.2s",
                       }}
@@ -515,8 +515,8 @@ export default function Navbar() {
                     handleNavClick(e as React.MouseEvent<HTMLAnchorElement>, "#contact", false)
                   }
                   style={{
-                    background: "#CBEF6C",
-                    color: "#121212",
+                    background: "#FFFFFF",
+                    color: "#0F0F12",
                     textDecoration: "none",
                     fontSize: "0.875rem",
                     fontWeight: 700,
@@ -528,7 +528,7 @@ export default function Navbar() {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    boxShadow: "0 4px 16px rgba(203, 239, 108, 0.25)",
+                    boxShadow: "0 4px 16px rgba(0, 0, 0, 0.3)",
                   }}
                 >
                   Contact Me

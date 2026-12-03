@@ -38,9 +38,9 @@ const researchProjects = [
     index: "01",
     title: "Building Structural Health Monitoring System",
     subtitle: "Real-time structural anomaly detection & early warning platform",
-    accentColor: "#7CE8FF",
-    accentBg: "rgba(124, 232, 255, 0.1)",
-    accentBorder: "rgba(124, 232, 255, 0.32)",
+    accentColor: "#E4E4E7",
+    accentBg: "rgba(255, 255, 255, 0.06)",
+    accentBorder: "rgba(255, 255, 255, 0.16)",
     tags: ["Laravel", "ReactJS", "Socket.IO", "MySQL", "3D Printing", "IoT Sensors"],
     highlights: [
       {
@@ -60,9 +60,9 @@ const researchProjects = [
     index: "02",
     title: "Thermal Imaging for Automation HVAC & Web Control Platform",
     subtitle: "Heating, Ventilation, and Air Conditioning intelligent thermal control",
-    accentColor: "#F7C46C",
-    accentBg: "rgba(247, 196, 108, 0.1)",
-    accentBorder: "rgba(247, 196, 108, 0.32)",
+    accentColor: "#E4E4E7",
+    accentBg: "rgba(255, 255, 255, 0.06)",
+    accentBorder: "rgba(255, 255, 255, 0.16)",
     tags: ["Thermal Imaging", "SQL", "REST API", "HVAC", "IoT", "Energy Optimization"],
     highlights: [
       {
@@ -91,7 +91,7 @@ export default function EducationSection() {
           left: 0,
           right: 0,
           height: 1,
-          background: "linear-gradient(to right, transparent, rgba(165, 161, 245, 0.38), transparent)",
+          background: "linear-gradient(to right, transparent, rgba(255, 255, 255, 0.14), transparent)",
         }}
       />
 
@@ -108,8 +108,8 @@ export default function EducationSection() {
             className="font-condensed"
             style={{
               display: "inline-block",
-              color: "#A5A1F5",
-              fontSize: "0.85rem",
+              color: "rgba(245, 245, 247, 0.55)",
+              fontSize: "0.82rem",
               fontWeight: 700,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
@@ -127,7 +127,7 @@ export default function EducationSection() {
               lineHeight: 1.12,
             }}
           >
-            Education &amp; <span style={{ color: "#A5A1F5" }}>Research</span>
+            Education &amp; <span style={{ color: "rgba(245, 245, 247, 0.55)" }}>Research</span>
           </h2>
           <p
             style={{
@@ -151,7 +151,7 @@ export default function EducationSection() {
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           style={{ maxWidth: "58rem", margin: "0 auto 4rem", position: "relative" }}
         >
-          {/* Soft Lavender-Cyan Halo */}
+          {/* Soft Indigo Mist Halo */}
           <div
             aria-hidden="true"
             style={{
@@ -159,8 +159,8 @@ export default function EducationSection() {
               inset: "-6px",
               borderRadius: "1.65rem",
               background:
-                "linear-gradient(135deg, rgba(165,161,245,0.42) 0%, rgba(124,232,255,0.28) 55%, rgba(203,239,108,0.24) 100%)",
-              filter: "blur(20px)",
+                "linear-gradient(135deg, rgba(99,102,241,0.22) 0%, rgba(255,255,255,0.08) 100%)",
+              filter: "blur(22px)",
               opacity: 0.45,
               pointerEvents: "none",
             }}
@@ -169,18 +169,18 @@ export default function EducationSection() {
           <div
             style={{
               position: "relative",
-              background: "#14131A",
-              border: "1px solid rgba(165, 161, 245, 0.28)",
+              background: "#141418",
+              border: "1px solid rgba(255, 255, 255, 0.12)",
               borderRadius: "1.4rem",
               overflow: "hidden",
-              boxShadow: "0 24px 56px -16px rgba(0, 0, 0, 0.75)",
+              boxShadow: "0 24px 56px -16px rgba(0, 0, 0, 0.78)",
             }}
           >
             {/* Card Header */}
             <div
               style={{
-                background: "rgba(165, 161, 245, 0.08)",
-                borderBottom: "1px solid rgba(165, 161, 245, 0.16)",
+                background: "rgba(255, 255, 255, 0.03)",
+                borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
                 padding: "1.5rem 1.75rem",
                 display: "flex",
                 alignItems: "center",
@@ -196,15 +196,15 @@ export default function EducationSection() {
                     width: 52,
                     height: 52,
                     borderRadius: "0.9rem",
-                    background: "rgba(18, 18, 24, 0.9)",
-                    border: "1px solid rgba(165, 161, 245, 0.45)",
+                    background: "rgba(255, 255, 255, 0.05)",
+                    border: "1px solid rgba(255, 255, 255, 0.18)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     flexShrink: 0,
                     fontSize: "1.05rem",
                     fontWeight: 800,
-                    color: "#A5A1F5",
+                    color: "#F5F5F7",
                     letterSpacing: "0.06em",
                   }}
                 >
@@ -227,9 +227,9 @@ export default function EducationSection() {
                 <div
                   className="font-condensed"
                   style={{
-                    background: "rgba(165, 161, 245, 0.14)",
-                    border: "1px solid rgba(165, 161, 245, 0.4)",
-                    color: "#A5A1F5",
+                    background: "rgba(255, 255, 255, 0.06)",
+                    border: "1px solid rgba(255, 255, 255, 0.16)",
+                    color: "#F5F5F7",
                     fontSize: "0.82rem",
                     fontWeight: 700,
                     letterSpacing: "0.04em",
@@ -246,11 +246,11 @@ export default function EducationSection() {
                       width: 6,
                       height: 6,
                       borderRadius: "50%",
-                      background: "#CBEF6C",
+                      background: "#4ADE80",
                       display: "inline-block",
                     }}
                   />
-                  <span style={{ color: "#CBEF6C", fontSize: "0.72rem", fontWeight: 600 }}>
+                  <span style={{ color: "rgba(245, 245, 247, 0.72)", fontSize: "0.72rem", fontWeight: 600 }}>
                     {education.status}
                   </span>
                 </div>
@@ -276,7 +276,7 @@ export default function EducationSection() {
                 </span>
                 <span
                   className="font-display"
-                  style={{ color: "rgba(165, 161, 245, 0.5)", fontWeight: 800, fontSize: "0.95rem" }}
+                  style={{ color: "rgba(245, 245, 247, 0.42)", fontWeight: 800, fontSize: "0.95rem" }}
                 >
                   {education.yearSpan}
                 </span>
@@ -293,8 +293,8 @@ export default function EducationSection() {
                 {/* Big Wrapped-style GPA Display Block */}
                 <div
                   style={{
-                    background: "rgba(165, 161, 245, 0.08)",
-                    border: "1px solid rgba(165, 161, 245, 0.26)",
+                    background: "rgba(255, 255, 255, 0.03)",
+                    border: "1px solid rgba(255, 255, 255, 0.1)",
                     borderRadius: "1.1rem",
                     padding: "1.35rem 1.5rem",
                     textAlign: "left",
@@ -303,7 +303,7 @@ export default function EducationSection() {
                   <div
                     className="font-condensed"
                     style={{
-                      color: "rgba(245, 245, 247, 0.6)",
+                      color: "rgba(245, 245, 247, 0.56)",
                       fontSize: "0.75rem",
                       fontWeight: 700,
                       textTransform: "uppercase",
@@ -319,14 +319,13 @@ export default function EducationSection() {
                       style={{
                         fontSize: "2.85rem",
                         fontWeight: 800,
-                        color: "#A5A1F5",
+                        color: "#FFFFFF",
                         lineHeight: 1,
-                        textShadow: "0 0 24px rgba(165, 161, 245, 0.35)",
                       }}
                     >
                       {education.gpa}
                     </span>
-                    <span style={{ color: "rgba(245, 245, 247, 0.65)", fontSize: "0.85rem", fontWeight: 600 }}>
+                    <span style={{ color: "rgba(245, 245, 247, 0.55)", fontSize: "0.85rem", fontWeight: 600 }}>
                       / {education.gpaMax}
                     </span>
                   </div>
@@ -347,7 +346,7 @@ export default function EducationSection() {
                       style={{
                         height: "100%",
                         borderRadius: 9999,
-                        background: "linear-gradient(90deg, #A5A1F5 0%, #7CE8FF 100%)",
+                        background: "linear-gradient(90deg, rgba(255,255,255,0.65) 0%, #FFFFFF 100%)",
                       }}
                     />
                   </div>
@@ -361,7 +360,7 @@ export default function EducationSection() {
                   <div
                     className="font-condensed"
                     style={{
-                      color: "#A5A1F5",
+                      color: "rgba(245, 245, 247, 0.55)",
                       fontSize: "0.78rem",
                       fontWeight: 700,
                       textTransform: "uppercase",
@@ -383,7 +382,7 @@ export default function EducationSection() {
                       <span
                         className="font-condensed"
                         style={{
-                          color: "#A5A1F5",
+                          color: "rgba(245, 245, 247, 0.45)",
                           fontWeight: 700,
                           fontSize: "0.85rem",
                           lineHeight: 1.6,
@@ -427,8 +426,8 @@ export default function EducationSection() {
                       key={course}
                       className="tag-pill"
                       style={{
-                        borderColor: "rgba(165, 161, 245, 0.26)",
-                        color: "rgba(245, 245, 247, 0.85)",
+                        borderColor: "rgba(255, 255, 255, 0.12)",
+                        color: "rgba(245, 245, 247, 0.8)",
                       }}
                     >
                       {course}
@@ -454,12 +453,12 @@ export default function EducationSection() {
             margin: "0 auto 2rem",
           }}
         >
-          <div style={{ flex: 1, height: 1, background: "linear-gradient(to right, transparent, rgba(165,161,245,0.28))" }} />
+          <div style={{ flex: 1, height: 1, background: "linear-gradient(to right, transparent, rgba(255,255,255,0.16))" }} />
           <span
             className="font-condensed"
             style={{
-              color: "#A5A1F5",
-              fontSize: "0.84rem",
+              color: "rgba(245, 245, 247, 0.6)",
+              fontSize: "0.82rem",
               fontWeight: 700,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
@@ -467,7 +466,7 @@ export default function EducationSection() {
           >
             Campus Research Projects
           </span>
-          <div style={{ flex: 1, height: 1, background: "linear-gradient(to left, transparent, rgba(165,161,245,0.28))" }} />
+          <div style={{ flex: 1, height: 1, background: "linear-gradient(to left, transparent, rgba(255,255,255,0.16))" }} />
         </motion.div>
 
         {/* Research Cards Grid */}

@@ -1133,7 +1133,7 @@ export default function FreelanceSection() {
           left: 0,
           right: 0,
           height: 1,
-          background: "linear-gradient(to right, transparent, rgba(124, 232, 255, 0.38), transparent)",
+          background: "linear-gradient(to right, transparent, rgba(255, 255, 255, 0.14), transparent)",
         }}
       />
 
@@ -1150,8 +1150,8 @@ export default function FreelanceSection() {
             className="font-condensed"
             style={{
               display: "inline-block",
-              color: "#7CE8FF",
-              fontSize: "0.85rem",
+              color: "rgba(245, 245, 247, 0.55)",
+              fontSize: "0.82rem",
               fontWeight: 700,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
@@ -1180,7 +1180,7 @@ export default function FreelanceSection() {
                   lineHeight: 1.12,
                 }}
               >
-                Web <span style={{ color: "#7CE8FF" }}>Development</span> Portfolio
+                Web <span style={{ color: "rgba(245, 245, 247, 0.55)" }}>Development</span> Portfolio
               </h2>
               <p style={{ color: "rgba(245, 245, 247, 0.65)", fontSize: "0.92rem", marginTop: "0.6rem" }}>
                 Client websites and custom web applications delivered under Bangun Program Jaya.
@@ -1192,7 +1192,7 @@ export default function FreelanceSection() {
               <div style={{ display: "flex", alignItems: "center", gap: "0.55rem" }}>
                 <motion.button
                   type="button"
-                  whileHover={{ scale: 1.06, borderColor: "#7CE8FF", backgroundColor: "rgba(124,232,255,0.14)" }}
+                  whileHover={{ scale: 1.06, borderColor: "rgba(255,255,255,0.55)", backgroundColor: "rgba(255,255,255,0.1)" }}
                   whileTap={{ scale: 0.94 }}
                   onClick={() => scroll("left")}
                   aria-label="Scroll projects left"
@@ -1200,9 +1200,9 @@ export default function FreelanceSection() {
                     width: 44,
                     height: 44,
                     borderRadius: "50%",
-                    background: "rgba(18, 18, 22, 0.78)",
-                    border: "1px solid rgba(124, 232, 255, 0.42)",
-                    color: "#7CE8FF",
+                    background: "rgba(255, 255, 255, 0.04)",
+                    border: "1px solid rgba(255, 255, 255, 0.2)",
+                    color: "#F5F5F7",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -1214,7 +1214,7 @@ export default function FreelanceSection() {
                 </motion.button>
                 <motion.button
                   type="button"
-                  whileHover={{ scale: 1.06, borderColor: "#7CE8FF", backgroundColor: "rgba(124,232,255,0.14)" }}
+                  whileHover={{ scale: 1.06, borderColor: "rgba(255,255,255,0.55)", backgroundColor: "rgba(255,255,255,0.1)" }}
                   whileTap={{ scale: 0.94 }}
                   onClick={() => scroll("right")}
                   aria-label="Scroll projects right"
@@ -1222,9 +1222,9 @@ export default function FreelanceSection() {
                     width: 44,
                     height: 44,
                     borderRadius: "50%",
-                    background: "rgba(18, 18, 22, 0.78)",
-                    border: "1px solid rgba(124, 232, 255, 0.42)",
-                    color: "#7CE8FF",
+                    background: "rgba(255, 255, 255, 0.04)",
+                    border: "1px solid rgba(255, 255, 255, 0.2)",
+                    color: "#F5F5F7",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -1242,8 +1242,8 @@ export default function FreelanceSection() {
                   display: "flex",
                   alignItems: "center",
                   gap: "0.85rem",
-                  background: "#15151B",
-                  border: "1px solid rgba(124, 232, 255, 0.3)",
+                  background: "#151519",
+                  border: "1px solid rgba(255, 255, 255, 0.14)",
                   borderRadius: "1rem",
                   padding: "0.6rem 1.1rem",
                   flexShrink: 0,
@@ -1274,7 +1274,7 @@ export default function FreelanceSection() {
                   <div
                     className="font-condensed"
                     style={{
-                      color: "#7CE8FF",
+                      color: "rgba(245, 245, 247, 0.56)",
                       fontSize: "0.7rem",
                       fontWeight: 700,
                       marginTop: 2,
@@ -1344,10 +1344,10 @@ export default function FreelanceSection() {
             <a
               href="#contact"
               style={{
-                color: "#7CE8FF",
+                color: "#F5F5F7",
                 fontWeight: 600,
                 textDecoration: "none",
-                borderBottom: "1px solid rgba(124, 232, 255, 0.5)",
+                borderBottom: "1px solid rgba(255, 255, 255, 0.42)",
                 paddingBottom: 1,
               }}
             >
