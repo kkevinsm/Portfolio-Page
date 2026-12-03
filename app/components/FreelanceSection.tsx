@@ -248,7 +248,6 @@ function ChromeSparkle({
       fill="none"
       style={{
         pointerEvents: "none",
-        filter: "drop-shadow(0 3px 6px rgba(6, 10, 28, 0.68))",
         transform: rotate ? `rotate(${rotate}deg)` : undefined,
         ...style,
       }}
@@ -306,21 +305,24 @@ function ChromeSparkle({
           <stop offset="74%" stopColor="#74F2FF" />
           <stop offset="100%" stopColor="#FFFFFF" />
         </linearGradient>
-        {/* Vivid cobalt blue left-core reflection */}
-        <radialGradient id={`${uid}-blue`} cx="27.5" cy="50" r="11" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#003BFF" stopOpacity="0.96" />
-          <stop offset="55%" stopColor="#007BFF" stopOpacity="0.56" />
+        {/* Vivid cobalt blue left-core reflection (pure gradient, zero blur filter) */}
+        <radialGradient id={`${uid}-blue`} cx="27.5" cy="50" r="12" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#003BFF" stopOpacity="0.95" />
+          <stop offset="52%" stopColor="#007BFF" stopOpacity="0.52" />
           <stop offset="100%" stopColor="#00C8FF" stopOpacity="0" />
         </radialGradient>
         {/* Warm copper-orange right-core reflection */}
-        <radialGradient id={`${uid}-orange`} cx="36.5" cy="52.5" r="10.5" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FF7315" stopOpacity="0.95" />
-          <stop offset="55%" stopColor="#FFB04C" stopOpacity="0.46" />
+        <radialGradient id={`${uid}-orange`} cx="36.5" cy="52.5" r="11.5" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FF7315" stopOpacity="0.94" />
+          <stop offset="52%" stopColor="#FFB04C" stopOpacity="0.44" />
           <stop offset="100%" stopColor="#FF7315" stopOpacity="0" />
         </radialGradient>
-        <filter id={`${uid}-blur`} x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="0.95" />
-        </filter>
+        {/* Soft white center specular bloom */}
+        <radialGradient id={`${uid}-core`} cx="32.4" cy="49.7" r="4.6" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.98" />
+          <stop offset="55%" stopColor="#FFFFFF" stopOpacity="0.65" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+        </radialGradient>
       </defs>
 
       <g clipPath={`url(#${uid}-clip)`}>
@@ -330,27 +332,25 @@ function ChromeSparkle({
         <path d="M2 50 L32 50 L32 98 C30.6 62 28.8 53.4 2 50 Z" fill={`url(#${uid}-bl)`} />
         <path d="M62 50 C35.2 53.4 33.4 62 32 98 L32 50 Z" fill={`url(#${uid}-br)`} />
 
-        {/* Liquid Chrome Horizon Reflections */}
-        <ellipse cx="27.5" cy="50" rx="6.5" ry="11" fill={`url(#${uid}-blue)`} filter={`url(#${uid}-blur)`} />
-        <ellipse cx="36.5" cy="52.5" rx="6" ry="9.5" fill={`url(#${uid}-orange)`} filter={`url(#${uid}-blur)`} />
+        {/* Liquid Chrome Horizon Reflections (filter-free for iOS GPU safety) */}
+        <ellipse cx="27.5" cy="50" rx="7.5" ry="12" fill={`url(#${uid}-blue)`} />
+        <ellipse cx="36.5" cy="52.5" rx="7" ry="10.5" fill={`url(#${uid}-orange)`} />
 
         {/* Upper-right warm copper ridge & lower-left electric cobalt ridge */}
         <path
           d="M32.3 8 C33.4 35 34.8 44 41 48.2 C35 46.5 33.2 39 32.1 12 Z"
           fill="#FF8422"
-          opacity="0.9"
-          filter={`url(#${uid}-blur)`}
+          opacity="0.72"
         />
         <path
           d="M31.7 92 C30.6 65 29.2 56 23 51.8 C29 53.5 30.8 61 31.9 88 Z"
           fill="#0A3DFF"
-          opacity="0.92"
-          filter={`url(#${uid}-blur)`}
+          opacity="0.75"
         />
 
         {/* Horizontal arm cyan metallic sheen */}
-        <path d="M34 49.4 L59 50 L35.5 52 Z" fill="#3BEAFF" opacity="0.88" filter={`url(#${uid}-blur)`} />
-        <path d="M4 50 L29.5 48.2 L28.5 51.2 Z" fill="#2AD9FF" opacity="0.86" filter={`url(#${uid}-blur)`} />
+        <path d="M34 49.4 L59 50 L35.5 52 Z" fill="#3BEAFF" opacity="0.72" />
+        <path d="M4 50 L29.5 48.2 L28.5 51.2 Z" fill="#2AD9FF" opacity="0.7" />
 
         {/* Sharp White-Cyan Specular Ridges */}
         <path
@@ -363,7 +363,7 @@ function ChromeSparkle({
           fill={`url(#${uid}-hspine)`}
           opacity="0.94"
         />
-        <ellipse cx="32.4" cy="49.7" rx="2.4" ry="3.6" fill="#FFFFFF" opacity="0.95" filter={`url(#${uid}-blur)`} />
+        <circle cx="32.4" cy="49.7" r="4.6" fill={`url(#${uid}-core)`} />
       </g>
     </svg>
   );
@@ -1427,8 +1427,8 @@ export default function FreelanceSection() {
             <motion.div
               key={item.uniqueKey}
               id={item.id}
-              initial={{ opacity: 0, y: 26, filter: "blur(10px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.65, delay: (idx % portfolioItems.length) * 0.05, ease: [0.22, 1, 0.36, 1] }}
               style={{
