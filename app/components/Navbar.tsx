@@ -1,16 +1,22 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence, animate } from "framer-motion";
 
 const navLinks = [
-  { label: "Education", href: "#education", accent: "#A5A1F5" },
-  { label: "Experience", href: "#experience", accent: "#F49B8B" },
-  { label: "Freelance", href: "#freelance", accent: "#7CE8FF" },
-  { label: "Skills", href: "#skills", accent: "#F7C46C" },
+  { label: "Education", href: "#education", accent: "#A5A1F5", isRoute: false },
+  { label: "Experience", href: "#experience", accent: "#F49B8B", isRoute: false },
+  { label: "Freelance", href: "#freelance", accent: "#7CE8FF", isRoute: false },
+  { label: "Skills", href: "#skills", accent: "#F7C46C", isRoute: false },
+  { label: "GitHub", href: "/github", accent: "#CBEF6C", isRoute: true },
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const isHome = pathname === "/";
+
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -20,9 +26,15 @@ export default function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
 
+      if (!isHome) {
+        setActiveSection(pathname);
+        return;
+      }
+
       const scrollOffset = window.scrollY + 180;
       let current = "";
       for (const link of navLinks) {
+        if (link.isRoute) continue;
         const id = link.href.replace("#", "");
         const el = document.getElementById(id);
         if (el && el.offsetTop <= scrollOffset) {
@@ -43,7 +55,7 @@ export default function Navbar() {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleResize);
     };
-  }, []);
+  }, [isHome, pathname]);
 
   const smoothScrollTo = (targetY: number) => {
     const start = window.scrollY;
@@ -58,10 +70,25 @@ export default function Navbar() {
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
+    href: string,
+    isRoute?: boolean
   ) => {
     e.preventDefault();
     setMobileOpen(false);
+
+    if (isRoute) {
+      if (pathname === href) {
+        smoothScrollTo(0);
+      } else {
+        router.push(href);
+      }
+      return;
+    }
+
+    if (!isHome) {
+      router.push(href === "#overview" || href === "#" ? "/" : `/${href}`);
+      return;
+    }
 
     if (href === "#" || href === "#overview") {
       smoothScrollTo(0);
@@ -98,7 +125,7 @@ export default function Navbar() {
         style={{
           pointerEvents: "auto",
           width: "100%",
-          maxWidth: "860px",
+          maxWidth: "900px",
           borderRadius: mobileOpen && isMobile ? "1.5rem" : "9999px",
           background: scrolled
             ? "rgba(16, 16, 20, 0.88)"
@@ -123,10 +150,10 @@ export default function Navbar() {
             width: "100%",
           }}
         >
-          {/* ── Logo ── */}
+          {/* Logo */}
           <motion.a
-            href="#overview"
-            onClick={(e) => handleNavClick(e, "#overview")}
+            href={isHome ? "#overview" : "/"}
+            onClick={(e) => handleNavClick(e, "#overview", false)}
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             style={{
@@ -183,13 +210,13 @@ export default function Navbar() {
             </span>
           </motion.a>
 
-          {/* ── Center Nav Links (Desktop) ── */}
+          {/* Center Nav Links (Desktop) */}
           {!isMobile && (
             <div
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: "0.4rem",
+                gap: "0.3rem",
                 background: "rgba(255, 255, 255, 0.04)",
                 padding: "4px 6px",
                 borderRadius: 9999,
@@ -198,18 +225,19 @@ export default function Navbar() {
             >
               {navLinks.map((link) => {
                 const isActive = activeSection === link.href;
+                const resolvedHref = !link.isRoute && !isHome ? `/${link.href}` : link.href;
                 return (
                   <motion.a
                     key={link.href}
-                    href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
+                    href={resolvedHref}
+                    onClick={(e) => handleNavClick(e, link.href, link.isRoute)}
                     whileHover={{ color: link.accent }}
                     style={{
                       color: isActive ? link.accent : "rgba(245, 245, 247, 0.72)",
                       textDecoration: "none",
                       fontSize: "0.82rem",
                       fontWeight: isActive ? 600 : 500,
-                      padding: "5px 14px",
+                      padding: "5px 13px",
                       borderRadius: 9999,
                       background: isActive
                         ? "rgba(255, 255, 255, 0.08)"
@@ -227,13 +255,13 @@ export default function Navbar() {
             </div>
           )}
 
-          {/* ── Right Side: Contact Button or Mobile Toggle ── */}
+          {/* Right Side: Contact Button or Mobile Toggle */}
           <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexShrink: 0 }}>
             {!isMobile && (
               <motion.a
-                href="#contact"
+                href={isHome ? "#contact" : "/#contact"}
                 id="hire-me-btn"
-                onClick={(e) => handleNavClick(e, "#contact")}
+                onClick={(e) => handleNavClick(e, "#contact", false)}
                 whileHover={{
                   scale: 1.04,
                   boxShadow: "0 0 24px rgba(203, 239, 108, 0.55)",
@@ -298,7 +326,7 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* ── Mobile Dropdown ── */}
+        {/* Mobile Dropdown */}
         <AnimatePresence>
           {mobileOpen && isMobile && (
             <motion.div
@@ -323,12 +351,17 @@ export default function Navbar() {
               >
                 {navLinks.map((link) => {
                   const isActive = activeSection === link.href;
+                  const resolvedHref = !link.isRoute && !isHome ? `/${link.href}` : link.href;
                   return (
                     <a
                       key={link.href}
-                      href={link.href}
+                      href={resolvedHref}
                       onClick={(e) =>
-                        handleNavClick(e as React.MouseEvent<HTMLAnchorElement>, link.href)
+                        handleNavClick(
+                          e as React.MouseEvent<HTMLAnchorElement>,
+                          link.href,
+                          link.isRoute
+                        )
                       }
                       style={{
                         color: isActive ? link.accent : "rgba(245, 245, 247, 0.85)",
@@ -351,9 +384,9 @@ export default function Navbar() {
                   );
                 })}
                 <a
-                  href="#contact"
+                  href={isHome ? "#contact" : "/#contact"}
                   onClick={(e) =>
-                    handleNavClick(e as React.MouseEvent<HTMLAnchorElement>, "#contact")
+                    handleNavClick(e as React.MouseEvent<HTMLAnchorElement>, "#contact", false)
                   }
                   style={{
                     background: "#CBEF6C",
