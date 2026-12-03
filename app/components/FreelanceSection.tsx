@@ -86,10 +86,10 @@ const portfolioItems: PortfolioItem[] = [
     serial: "03",
     editionLabel: "3RD INDUSTRIAL APP",
     title: "Production Monitoring",
-    url: "PT Sharp Electronics ID",
-    href: null,
+    url: "realtime-mes-production-dashboard",
+    href: "https://realtime-mes-production-dashboard-production.up.railway.app",
     type: "Industrial Dashboard",
-    category: "Internal System",
+    category: "MES Dashboard",
     primaryStack: "Node-RED / .NET",
     delivery: "22 PLCs + HMIs",
     year: "2026",
@@ -105,19 +105,19 @@ const portfolioItems: PortfolioItem[] = [
       "linear-gradient(180deg, rgba(255,235,186,0.7) 0%, rgba(212,148,186,0.5) 55%, rgba(176,232,150,0.62) 100%)",
     screenshot: "/images/freelance/sharp.png",
     screenshotAlt: "Sharp Electronics production monitoring dashboard screenshot",
-    status: "Internal",
+    status: "Live",
   },
   {
     id: "fl-eraport",
     serial: "04",
-    editionLabel: "4TH OPEN SOURCE",
+    editionLabel: "4TH ACADEMIC APP",
     title: "E-Raport 2026",
-    url: "github.com/kkevinsm",
-    href: "https://github.com/kkevinsm/E-Raport-2026",
+    url: "e-raport-2026.vercel.app",
+    href: "https://e-raport-2026.vercel.app",
     type: "Academic System",
     category: "Web Application",
     primaryStack: "Laravel / MySQL",
-    delivery: "Open Source",
+    delivery: "Live Demo",
     year: "2026",
     description:
       "Automated web-based report card management system designed to streamline student grading and academic performance tracking.",
@@ -129,9 +129,9 @@ const portfolioItems: PortfolioItem[] = [
       "linear-gradient(215deg, #649be0 0%, #414fb8 48%, #4c42b0 78%, #70a6d4 100%)",
     spineGradient:
       "linear-gradient(180deg, rgba(206,248,238,0.7) 0%, rgba(140,185,245,0.5) 55%, rgba(205,238,142,0.64) 100%)",
-    screenshot: null,
-    screenshotAlt: "E-Raport 2026 system preview",
-    status: "Open Source",
+    screenshot: "/images/freelance/eraport.png",
+    screenshotAlt: "E-Raport 2026 academic dashboard screenshot",
+    status: "Live",
   },
   {
     id: "fl-evote",
@@ -158,6 +158,58 @@ const portfolioItems: PortfolioItem[] = [
     screenshot: null,
     screenshotAlt: "Organization E-Vote platform preview",
     status: "Live",
+  },
+  {
+    id: "fl-genmagang",
+    serial: "06",
+    editionLabel: "6TH AI PLATFORM",
+    title: "GenMagang",
+    url: "genmagang.web.id",
+    href: "https://genmagang.web.id",
+    type: "AI Agent Suite",
+    category: "AI Web Platform",
+    primaryStack: "TypeScript / AI",
+    delivery: "GenMonev + Notulis",
+    year: "2026",
+    description:
+      "All-in-one AI agent platform for MagangHub Kemnaker participants, automating daily Monev reports and corporate meeting minutes.",
+    tags: ["TypeScript", "AI Agents", "GenMonev", "GenNotulis"],
+    accentColor: "#A5A1F5",
+    frontGradient:
+      "linear-gradient(145deg, #e5c6ff 0%, #f5e299 30%, #5b52cf 70%, #4465c7 88%, #9ae8d8 100%)",
+    backGradient:
+      "linear-gradient(215deg, #7d6be0 0%, #4e44b8 48%, #3e52ab 78%, #6d9bd6 100%)",
+    spineGradient:
+      "linear-gradient(180deg, rgba(235,214,255,0.72) 0%, rgba(242,226,162,0.54) 55%, rgba(164,234,222,0.65) 100%)",
+    screenshot: "/images/freelance/genmagang.png",
+    screenshotAlt: "GenMagang AI agents suite landing page screenshot",
+    status: "Live",
+  },
+  {
+    id: "fl-ragmon",
+    serial: "07",
+    editionLabel: "7TH AI RAG AGENT",
+    title: "RAGMon Agent",
+    url: "github.com/kkevinsm/ragmon-agent",
+    href: "https://github.com/kkevinsm/ragmon-agent",
+    type: "Multi-Format RAG",
+    category: "AI Backend Agent",
+    primaryStack: "Python / Qdrant",
+    delivery: "Inngest + OCR",
+    year: "2026",
+    description:
+      "Production-ready multi-format RAG agent with Inngest orchestration, Qdrant hybrid search, OCR, and BYOK multi-provider LLM.",
+    tags: ["Python", "RAG", "Qdrant", "Inngest"],
+    accentColor: "#F49B8B",
+    frontGradient:
+      "linear-gradient(145deg, #f5b3a2 0%, #a5a1f5 34%, #3d48b5 72%, #5944b5 88%, #cbe889 100%)",
+    backGradient:
+      "linear-gradient(215deg, #9174d6 0%, #4544ab 48%, #4d3da6 78%, #7794c4 100%)",
+    spineGradient:
+      "linear-gradient(180deg, rgba(252,206,194,0.72) 0%, rgba(176,170,248,0.52) 55%, rgba(206,236,144,0.64) 100%)",
+    screenshot: null,
+    screenshotAlt: "RAGMon Agent preview coming soon",
+    status: "Open Source",
   },
 ];
 
@@ -1230,7 +1282,7 @@ export default function FreelanceSection() {
               initial={{ opacity: 0, y: 26, filter: "blur(10px)" }}
               whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.65, delay: (idx % 5) * 0.06, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.65, delay: (idx % portfolioItems.length) * 0.05, ease: [0.22, 1, 0.36, 1] }}
               style={{
                 scrollSnapAlign: "start",
                 flex: "0 0 100%",
