@@ -16,6 +16,7 @@ interface TiltCardProps {
   maxTilt?: number;
   scale?: number;
   glowColor?: string;
+  holographic?: boolean;
   perspective?: number;
   stiffness?: number;
   damping?: number;
@@ -28,7 +29,8 @@ export default function TiltCard({
   style = {},
   maxTilt = 5,
   scale = 1,
-  glowColor = "rgba(73, 135, 164, 0.35)",
+  glowColor = "rgba(165, 161, 245, 0.35)",
+  holographic = false,
   perspective = 1000,
   stiffness = 180,
   damping = 12,
@@ -37,24 +39,22 @@ export default function TiltCard({
   const cardRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
 
-  // Motion values for normalized mouse position [0, 1], centered at 0.5
   const x = useMotionValue(0.5);
   const y = useMotionValue(0.5);
 
-  // Silky smooth spring physics with gentle elastic recoil on release
   const springOptions = { stiffness, damping, mass };
   const mouseXSpring = useSpring(x, springOptions);
   const mouseYSpring = useSpring(y, springOptions);
 
-  // Map mouse range [0, 1] to rotation angles [-maxTilt, maxTilt]
   const rotateX = useTransform(mouseYSpring, [0, 1], [maxTilt, -maxTilt]);
   const rotateY = useTransform(mouseXSpring, [0, 1], [-maxTilt, maxTilt]);
 
-  // Glare spotlight position percentage
   const glareX = useTransform(mouseXSpring, [0, 1], [0, 100]);
   const glareY = useTransform(mouseYSpring, [0, 1], [0, 100]);
+  const foilAngle = useTransform(mouseXSpring, [0, 1], [105, 155]);
 
-  const glareBackground = useMotionTemplate`radial-gradient(circle 350px at ${glareX}% ${glareY}%, ${glowColor} 0%, transparent 80%)`;
+  const glareBackground = useMotionTemplate`radial-gradient(circle 340px at ${glareX}% ${glareY}%, ${glowColor} 0%, transparent 78%)`;
+  const holoSheenBackground = useMotionTemplate`linear-gradient(${foilAngle}deg, transparent 15%, rgba(203, 239, 108, 0.14) 36%, rgba(124, 232, 255, 0.18) 50%, rgba(165, 161, 245, 0.18) 64%, rgba(244, 155, 139, 0.12) 78%, transparent 92%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
@@ -80,7 +80,6 @@ export default function TiltCard({
 
   const handleMouseLeave = () => {
     setIsHovered(false);
-    // Spring returns to 0.5 with a subtle elastic bounce back to center
     x.set(0.5);
     y.set(0.5);
   };
@@ -119,7 +118,7 @@ export default function TiltCard({
         }}
         className={className}
       >
-        {/* Dynamic glare lighting overlay */}
+        {/* Dynamic glare spotlight */}
         <motion.div
           style={{
             position: "absolute",
@@ -132,6 +131,24 @@ export default function TiltCard({
             background: glareBackground,
           }}
         />
+
+        {/* Optional Holographic Foil Sheen layer */}
+        {holographic && (
+          <motion.div
+            style={{
+              position: "absolute",
+              inset: 0,
+              borderRadius: "inherit",
+              pointerEvents: "none",
+              zIndex: 11,
+              opacity: isHovered ? 0.95 : 0.28,
+              transition: "opacity 0.35s ease-out",
+              background: holoSheenBackground,
+              mixBlendMode: "screen",
+            }}
+          />
+        )}
+
         {children}
       </motion.div>
     </div>

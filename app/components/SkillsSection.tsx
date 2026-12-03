@@ -6,8 +6,11 @@ import TiltCard from "./TiltCard";
 const skillCategories = [
   {
     id: "industrial-automation",
+    index: "01",
     title: "Industrial Automation & Hardware",
-    icon: "⚙️",
+    accent: "#F7C46C",
+    accentBg: "rgba(247, 196, 108, 0.12)",
+    accentBorder: "rgba(247, 196, 108, 0.34)",
     skills: [
       "PLC Programming",
       "SCADA Systems",
@@ -21,8 +24,11 @@ const skillCategories = [
   },
   {
     id: "web-software",
+    index: "02",
     title: "Web & Software Engineering",
-    icon: "💻",
+    accent: "#CBEF6C",
+    accentBg: "rgba(203, 239, 108, 0.12)",
+    accentBorder: "rgba(203, 239, 108, 0.34)",
     skills: [
       "Frontend & Backend",
       "HTML / CSS / JS",
@@ -36,8 +42,11 @@ const skillCategories = [
   },
   {
     id: "creative-tools",
-    title: "Creative Tools",
-    icon: "🎨",
+    index: "03",
+    title: "Creative & Production Tools",
+    accent: "#A5A1F5",
+    accentBg: "rgba(165, 161, 245, 0.12)",
+    accentBorder: "rgba(165, 161, 245, 0.34)",
     skills: [
       "Adobe Creative Software",
       "Capcut",
@@ -49,86 +58,201 @@ const skillCategories = [
   },
 ];
 
-const glassCard: React.CSSProperties = {
-  background: "rgba(255,255,255,0.04)",
-  backdropFilter: "blur(12px)",
-  WebkitBackdropFilter: "blur(12px)",
-  border: "1px solid rgba(255,255,255,0.1)",
-  borderRadius: "1.1rem",
-  padding: "1.75rem",
-  height: "100%",
-  display: "flex",
-  flexDirection: "column",
-};
-
 export default function SkillsSection() {
   return (
-    <section id="skills" className="bg-skills" style={{ paddingTop: "6rem", paddingBottom: "6rem", position: "relative" }}>
+    <section
+      id="skills"
+      className="bg-skills"
+      style={{ paddingTop: "6.5rem", paddingBottom: "6.5rem", position: "relative" }}
+    >
       <div
         style={{
-          position: "absolute", top: 0, left: 0, right: 0, height: 1,
-          background: "linear-gradient(to right, transparent, rgba(73,135,164,0.4), transparent)",
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 1,
+          background: "linear-gradient(to right, transparent, rgba(247, 196, 108, 0.38), transparent)",
         }}
       />
 
       <div className="section-container">
-
-        {/* ── Header ── */}
+        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30, filter: "blur(16px)" }}
+          initial={{ opacity: 0, y: 24, filter: "blur(12px)" }}
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           style={{ textAlign: "center", marginBottom: "4rem" }}
         >
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
-            <span style={{ width: 32, height: 1, background: "#4987A4", display: "inline-block" }} />
-            <span style={{ color: "#4987A4", fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase" }}>
-              Tech Stack & Capabilities
-            </span>
-            <span style={{ width: 32, height: 1, background: "#4987A4", display: "inline-block" }} />
-          </div>
-          <h2 style={{ fontSize: "2rem", fontWeight: 700, color: "white", lineHeight: 1.3 }}>
-            Skills &{" "}
-            <span style={{ backgroundImage: "linear-gradient(to right, #4987A4, #D3EBF9)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
-              Technologies
-            </span>
+          <span
+            className="font-condensed"
+            style={{
+              display: "inline-block",
+              color: "#F7C46C",
+              fontSize: "0.85rem",
+              fontWeight: 700,
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+              marginBottom: "0.65rem",
+            }}
+          >
+            Tech Stack &amp; Capabilities
+          </span>
+          <h2
+            className="font-display"
+            style={{
+              fontSize: "clamp(2rem, 4vw, 2.75rem)",
+              fontWeight: 800,
+              color: "#F5F5F7",
+              lineHeight: 1.12,
+            }}
+          >
+            Skills &amp; <span style={{ color: "#F7C46C" }}>Technologies</span>
           </h2>
+          <p
+            style={{
+              color: "rgba(245, 245, 247, 0.62)",
+              fontSize: "0.92rem",
+              marginTop: "0.75rem",
+              maxWidth: "34rem",
+              marginLeft: "auto",
+              marginRight: "auto",
+            }}
+          >
+            Core engineering tools across factory floor automation, full-stack web apps, and visual production.
+          </p>
         </motion.div>
 
-        {/* ── 3-col horizontal cards grid ── */}
+        {/* 3-Column Editorial Aura Skill Cards */}
         <div className="three-col-cards">
           {skillCategories.map((cat, catIdx) => (
             <motion.div
               key={cat.id}
               id={cat.id}
-              initial={{ opacity: 0, y: 30, filter: "blur(14px)" }}
+              initial={{ opacity: 0, y: 26, filter: "blur(10px)" }}
               whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.8, delay: catIdx * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.7, delay: catIdx * 0.1, ease: [0.22, 1, 0.36, 1] }}
             >
-              <TiltCard glowColor="rgba(73,135,164,0.35)" style={glassCard}>
-                <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: "1.25rem" }}>
-                  <span style={{ fontSize: "1.3rem" }}>{cat.icon}</span>
-                  <h3 style={{ color: "white", fontWeight: 700, fontSize: "0.95rem" }}>{cat.title}</h3>
+              <TiltCard
+                maxTilt={4}
+                glowColor={`${cat.accent}32`}
+                style={{
+                  background: "#151513",
+                  border: `1px solid ${cat.accentBorder}`,
+                  borderRadius: "1.35rem",
+                  padding: "1.65rem",
+                  height: "100%",
+                  display: "flex",
+                  flexDirection: "column",
+                  boxShadow: "0 20px 44px -18px rgba(0, 0, 0, 0.72)",
+                }}
+              >
+                {/* Category Header */}
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    marginBottom: "1.1rem",
+                  }}
+                >
+                  <span
+                    className="font-condensed"
+                    style={{
+                      background: cat.accentBg,
+                      border: `1px solid ${cat.accentBorder}`,
+                      color: cat.accent,
+                      fontSize: "0.85rem",
+                      fontWeight: 800,
+                      padding: "3px 11px",
+                      borderRadius: "0.6rem",
+                      letterSpacing: "0.06em",
+                    }}
+                  >
+                    {cat.index}
+                  </span>
+                  <span
+                    className="font-condensed"
+                    style={{
+                      color: "rgba(245, 245, 247, 0.48)",
+                      fontSize: "0.78rem",
+                      fontWeight: 700,
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    {cat.skills.length} Skills
+                  </span>
                 </div>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.55rem" }}>
-                  {cat.skills.map((skill) => (
-                    <motion.span
+
+                <h3
+                  className="font-display"
+                  style={{
+                    color: "#F5F5F7",
+                    fontWeight: 700,
+                    fontSize: "1.12rem",
+                    lineHeight: 1.25,
+                    marginBottom: "1.25rem",
+                  }}
+                >
+                  {cat.title}
+                </h3>
+
+                {/* Editorial Divider List */}
+                <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+                  {cat.skills.map((skill, sIdx) => (
+                    <div
                       key={skill}
-                      whileHover={{ scale: 1.08 }}
-                      className="tag-pill"
-                      style={{ cursor: "default" }}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        padding: "0.6rem 0",
+                        borderTop: "1px solid rgba(255, 255, 255, 0.08)",
+                      }}
                     >
-                      {skill}
-                    </motion.span>
+                      <div style={{ display: "flex", alignItems: "center", gap: "0.7rem" }}>
+                        <span
+                          className="font-condensed"
+                          style={{
+                            color: cat.accent,
+                            fontSize: "0.78rem",
+                            fontWeight: 700,
+                            width: "1.1rem",
+                            opacity: 0.85,
+                          }}
+                        >
+                          {sIdx + 1}
+                        </span>
+                        <span
+                          style={{
+                            color: "rgba(245, 245, 247, 0.86)",
+                            fontSize: "0.84rem",
+                            fontWeight: 500,
+                          }}
+                        >
+                          {skill}
+                        </span>
+                      </div>
+                      <span
+                        style={{
+                          width: 6,
+                          height: 6,
+                          borderRadius: "50%",
+                          background: cat.accent,
+                          opacity: 0.45,
+                          flexShrink: 0,
+                        }}
+                      />
+                    </div>
                   ))}
                 </div>
               </TiltCard>
             </motion.div>
           ))}
         </div>
-
       </div>
     </section>
   );
