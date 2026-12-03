@@ -6,15 +6,19 @@ import TiltCard from "./TiltCard";
 const experiences = [
   {
     id: "exp-sharp",
+    index: "01",
     company: "PT Sharp Electronics Indonesia",
     location: "Karawang, West Java",
     role: "Production Engineering Intern",
     period: "Nov 2025 – Feb 2026",
+    yearBadge: "2025–2026",
     duration: "4 Months",
     type: "Internship & Thesis",
-    accentColor: "#4987A4",
-    accentBg: "rgba(73,135,164,0.15)",
-    accentBorder: "rgba(73,135,164,0.3)",
+    metric: "22 PLCs",
+    metricLabel: "Integrated over TCP/IP SLMP",
+    accentColor: "#F49B8B",
+    accentBg: "rgba(244, 155, 139, 0.12)",
+    accentBorder: "rgba(244, 155, 139, 0.36)",
     tags: ["Deep Learning", "LSTM", "Node-RED", ".NET", "Mitsubishi PLC", "IIoT"],
     description:
       "Engineered industrial AI prediction systems and real-time production monitoring platforms across 22 factory PLCs and HMIs for PT Sharp Electronics Indonesia.",
@@ -27,15 +31,19 @@ const experiences = [
   },
   {
     id: "exp-petrokimia",
+    index: "02",
     company: "PT Petrokimia Gresik",
     location: "Gresik, East Java",
     role: "Instrumentation Maintenance Engineering Intern",
     period: "May 2025 – Aug 2025",
+    yearBadge: "2025",
     duration: "4 Months",
     type: "Internship",
-    accentColor: "#20a896",
-    accentBg: "rgba(32,168,150,0.12)",
-    accentBorder: "rgba(32,168,150,0.28)",
+    metric: "-15%",
+    metricLabel: "Estimated instrument downtime",
+    accentColor: "#7CE8FF",
+    accentBg: "rgba(124, 232, 255, 0.1)",
+    accentBorder: "rgba(124, 232, 255, 0.34)",
     tags: ["DCS", "HMI", "Instrumentation", "PFD", "Control System", "Maintenance"],
     description:
       "Hands-on field instrumentation troubleshooting, DCS monitoring, and control system PFD design for strategic turbine retrofits at PT Petrokimia Gresik.",
@@ -50,50 +58,72 @@ const experiences = [
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" className="bg-experience" style={{ paddingTop: "6rem", paddingBottom: "6rem", position: "relative" }}>
+    <section
+      id="experience"
+      className="bg-experience"
+      style={{ paddingTop: "6.5rem", paddingBottom: "6.5rem", position: "relative" }}
+    >
       {/* Top divider */}
       <div
         style={{
-          position: "absolute", top: 0, left: 0, right: 0, height: 1,
-          background: "linear-gradient(to right, transparent, rgba(73,135,164,0.4), transparent)",
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 1,
+          background: "linear-gradient(to right, transparent, rgba(244, 155, 139, 0.38), transparent)",
         }}
       />
 
       <div className="section-container">
-        {/* ── Section Header ── */}
+        {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30, filter: "blur(16px)" }}
+          initial={{ opacity: 0, y: 24, filter: "blur(12px)" }}
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           style={{ textAlign: "center", marginBottom: "4.5rem" }}
         >
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
-            <span style={{ width: 32, height: 1, background: "#4987A4", display: "inline-block" }} />
-            <span style={{ color: "#4987A4", fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase" }}>
-              Career Journey
-            </span>
-            <span style={{ width: 32, height: 1, background: "#4987A4", display: "inline-block" }} />
-          </div>
-          <h2 style={{ fontSize: "2rem", fontWeight: 700, color: "white", lineHeight: 1.3 }}>
-            Professional{" "}
-            <span
-              style={{
-                backgroundImage: "linear-gradient(to right, #4987A4, #D3EBF9)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
-            >
-              Experience
-            </span>
+          <span
+            className="font-condensed"
+            style={{
+              display: "inline-block",
+              color: "#F49B8B",
+              fontSize: "0.85rem",
+              fontWeight: 700,
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+              marginBottom: "0.65rem",
+            }}
+          >
+            Career Journey
+          </span>
+          <h2
+            className="font-display"
+            style={{
+              fontSize: "clamp(2rem, 4vw, 2.75rem)",
+              fontWeight: 800,
+              color: "#F5F5F7",
+              lineHeight: 1.12,
+            }}
+          >
+            Professional <span style={{ color: "#F49B8B" }}>Experience</span>
           </h2>
-          <p style={{ color: "rgba(255,255,255,0.45)", marginTop: "0.5rem", fontSize: "0.875rem" }}>
+          <p
+            style={{
+              color: "rgba(245, 245, 247, 0.62)",
+              marginTop: "0.75rem",
+              fontSize: "0.92rem",
+              maxWidth: "36rem",
+              marginLeft: "auto",
+              marginRight: "auto",
+            }}
+          >
             Industrial internship roles building automation, AI monitoring, and control system pipelines.
           </p>
         </motion.div>
 
-        {/* ── Timeline Container ── */}
+        {/* Timeline Container */}
         <div style={{ position: "relative", maxWidth: "68rem", margin: "0 auto" }}>
           {/* Central Vertical Timeline Line (Desktop) */}
           <div
@@ -105,7 +135,8 @@ export default function ExperienceSection() {
               bottom: 0,
               width: 2,
               transform: "translateX(-50%)",
-              background: "linear-gradient(to bottom, rgba(73,135,164,0.6), rgba(73,135,164,0.1))",
+              background:
+                "linear-gradient(to bottom, rgba(244,155,139,0.55), rgba(124,232,255,0.35), rgba(255,255,255,0.06))",
               borderRadius: 2,
               zIndex: 1,
             }}
@@ -118,8 +149,10 @@ export default function ExperienceSection() {
               return (
                 <div key={exp.id} id={exp.id} style={{ position: "relative" }}>
                   {/* Desktop Alternating 3-Column Grid */}
-                  <div className="hidden md:grid" style={{ gridTemplateColumns: "1fr 40px 1fr", gap: "2.5rem", alignItems: "center" }}>
-                    
+                  <div
+                    className="hidden md:grid"
+                    style={{ gridTemplateColumns: "1fr 40px 1fr", gap: "2.5rem", alignItems: "center" }}
+                  >
                     {/* Left Column */}
                     <div>
                       {isEven ? (
@@ -135,14 +168,14 @@ export default function ExperienceSection() {
                         initial={{ scale: 0 }}
                         whileInView={{ scale: 1 }}
                         viewport={{ once: true }}
-                        transition={{ delay: 0.2, type: "spring", stiffness: 250 }}
+                        transition={{ delay: 0.2, type: "spring", stiffness: 240 }}
                         style={{
-                          width: 12,
-                          height: 12,
-                          borderRadius: 2,
+                          width: 14,
+                          height: 14,
+                          borderRadius: "50%",
                           background: exp.accentColor,
-                          boxShadow: `0 0 12px ${exp.accentColor}`,
-                          border: "2px solid rgba(15, 37, 53, 1)",
+                          boxShadow: `0 0 16px ${exp.accentColor}`,
+                          border: "3px solid #141213",
                         }}
                       />
                     </div>
@@ -155,10 +188,9 @@ export default function ExperienceSection() {
                         <ExperienceCard exp={exp} idx={idx} />
                       )}
                     </div>
-
                   </div>
 
-                  {/* Mobile Layout (Collapsed Single Column) */}
+                  {/* Mobile Layout */}
                   <div className="block md:hidden">
                     <motion.div
                       initial={{ opacity: 0, y: 20 }}
@@ -181,70 +213,122 @@ export default function ExperienceSection() {
   );
 }
 
-// ── Experience Card Sub-Component ──────────────────────────
-function ExperienceCard({ exp, idx }: { exp: typeof experiences[0]; idx: number }) {
+function ExperienceCard({ exp, idx }: { exp: (typeof experiences)[0]; idx: number }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30, filter: "blur(12px)" }}
+      initial={{ opacity: 0, y: 28, filter: "blur(12px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.7, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
+      style={{ position: "relative" }}
     >
+      {/* Subtle Aura Rim Glow */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: "-5px",
+          borderRadius: "1.45rem",
+          background: `radial-gradient(circle at 20% 0%, ${exp.accentColor}38, transparent 70%)`,
+          filter: "blur(16px)",
+          opacity: 0.65,
+          pointerEvents: "none",
+        }}
+      />
+
       <TiltCard
         maxTilt={4}
         glowColor={`${exp.accentColor}35`}
         style={{
-          background: "rgba(255, 255, 255, 0.035)",
-          backdropFilter: "blur(14px)",
-          WebkitBackdropFilter: "blur(14px)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
-          borderRadius: "1.1rem",
+          position: "relative",
+          background: "#151316",
+          border: `1px solid ${exp.accentBorder}`,
+          borderRadius: "1.3rem",
           overflow: "hidden",
-          padding: "1.5rem",
+          padding: "1.6rem",
           display: "flex",
           flexDirection: "column",
-          gap: "1rem",
+          gap: "1.05rem",
+          boxShadow: "0 20px 44px -16px rgba(0, 0, 0, 0.7)",
         }}
       >
-        {/* Top Accent Strip */}
-        <div style={{ height: 3, margin: "-1.5rem -1.5rem 0 -1.5rem", background: `linear-gradient(to right, ${exp.accentColor}60, transparent)` }} />
-
-        {/* Role & Company Header */}
-        <div>
-          <h3 style={{ color: "#ffffff", fontWeight: 700, fontSize: "1.1rem", lineHeight: 1.3 }}>
-            {exp.role}
-          </h3>
-          <div style={{ color: exp.accentColor, fontSize: "0.78rem", fontWeight: 600, marginTop: 4 }}>
-            {exp.company}
+        {/* Top Row: Index + Role & Company */}
+        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "1rem" }}>
+          <div>
+            <h3
+              className="font-display"
+              style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "1.15rem", lineHeight: 1.25 }}
+            >
+              {exp.role}
+            </h3>
+            <div style={{ color: exp.accentColor, fontSize: "0.84rem", fontWeight: 600, marginTop: 4 }}>
+              {exp.company}
+            </div>
           </div>
+          <span
+            className="font-condensed"
+            style={{
+              color: exp.accentColor,
+              background: exp.accentBg,
+              border: `1px solid ${exp.accentBorder}`,
+              fontSize: "0.85rem",
+              fontWeight: 800,
+              padding: "3px 10px",
+              borderRadius: "0.6rem",
+              flexShrink: 0,
+            }}
+          >
+            {exp.index}
+          </span>
         </div>
 
         {/* Main Description */}
-        <p style={{ color: "rgba(255, 255, 255, 0.65)", fontSize: "0.825rem", lineHeight: 1.65 }}>
+        <p style={{ color: "rgba(245, 245, 247, 0.72)", fontSize: "0.84rem", lineHeight: 1.68 }}>
           {exp.description}
         </p>
 
-        {/* Highlights List with Slash bullets */}
+        {/* Highlights List */}
         <div style={{ display: "flex", flexDirection: "column", gap: "0.55rem" }}>
           {exp.highlights.map((item, hIdx) => (
-            <div key={hIdx} style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-              <span style={{ color: exp.accentColor, fontWeight: 700, fontSize: "0.85rem", lineHeight: 1.5, flexShrink: 0 }}>
+            <div key={hIdx} style={{ display: "flex", gap: "0.65rem", alignItems: "flex-start" }}>
+              <span
+                style={{
+                  color: exp.accentColor,
+                  fontWeight: 700,
+                  fontSize: "0.85rem",
+                  lineHeight: 1.55,
+                  flexShrink: 0,
+                }}
+              >
                 /
               </span>
-              <span style={{ color: "rgba(255, 255, 255, 0.58)", fontSize: "0.78rem", lineHeight: 1.6 }}>
+              <span style={{ color: "rgba(245, 245, 247, 0.66)", fontSize: "0.8rem", lineHeight: 1.6 }}>
                 {item}
               </span>
             </div>
           ))}
         </div>
 
-        {/* Stack Deployed Section */}
-        <div style={{ borderTop: "1px solid rgba(255, 255, 255, 0.08)", paddingTop: "0.85rem", marginTop: "0.2rem" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 8 }}>
-            <span style={{ color: exp.accentColor, fontWeight: 700, fontSize: "0.75rem" }}>&lt;/&gt;</span>
-            <span style={{ color: "rgba(255, 255, 255, 0.45)", fontSize: "0.7rem", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" }}>
-              Stack Deployed
-            </span>
+        {/* Stack Deployed */}
+        <div
+          style={{
+            borderTop: "1px solid rgba(255, 255, 255, 0.08)",
+            paddingTop: "0.9rem",
+            marginTop: "0.2rem",
+          }}
+        >
+          <div
+            className="font-condensed"
+            style={{
+              color: "rgba(245, 245, 247, 0.5)",
+              fontSize: "0.74rem",
+              fontWeight: 700,
+              letterSpacing: "0.1em",
+              textTransform: "uppercase",
+              marginBottom: 8,
+            }}
+          >
+            Stack Deployed
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
             {exp.tags.map((tag) => (
@@ -253,10 +337,10 @@ function ExperienceCard({ exp, idx }: { exp: typeof experiences[0]; idx: number 
                 style={{
                   background: "rgba(255, 255, 255, 0.04)",
                   border: "1px solid rgba(255, 255, 255, 0.12)",
-                  color: "rgba(255, 255, 255, 0.8)",
-                  fontSize: "0.68rem",
-                  padding: "3px 9px",
-                  borderRadius: "0.35rem",
+                  color: "rgba(245, 245, 247, 0.85)",
+                  fontSize: "0.7rem",
+                  padding: "3px 10px",
+                  borderRadius: "9999px",
                   fontWeight: 500,
                 }}
               >
@@ -270,24 +354,63 @@ function ExperienceCard({ exp, idx }: { exp: typeof experiences[0]; idx: number 
   );
 }
 
-// ── Experience Meta Sub-Component (Date & Location) ────────
-function ExperienceMeta({ exp, align }: { exp: typeof experiences[0]; align: "left" | "right" }) {
+function ExperienceMeta({ exp, align }: { exp: (typeof experiences)[0]; align: "left" | "right" }) {
+  const isRight = align === "right";
   return (
-    <div style={{ textAlign: align === "right" ? "right" : "left", display: "flex", flexDirection: "column", gap: 4 }}>
-      <div style={{ display: "inline-flex", alignItems: "center", gap: 6, justifyContent: align === "right" ? "flex-end" : "flex-start" }}>
-        <span style={{ fontSize: "0.85rem" }}>📅</span>
-        <span style={{ color: "rgba(255, 255, 255, 0.85)", fontSize: "0.85rem", fontWeight: 600 }}>
-          {exp.period}
-        </span>
+    <div
+      style={{
+        textAlign: isRight ? "right" : "left",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: isRight ? "flex-end" : "flex-start",
+        gap: 6,
+      }}
+    >
+      <div
+        className="font-display"
+        style={{
+          fontSize: "clamp(1.75rem, 3vw, 2.35rem)",
+          fontWeight: 800,
+          color: exp.accentColor,
+          lineHeight: 1.05,
+          textShadow: `0 0 24px ${exp.accentColor}30`,
+        }}
+      >
+        {exp.metric}
       </div>
-      <div style={{ color: "rgba(255, 255, 255, 0.45)", fontSize: "0.72rem" }}>
-        {exp.location}
+      <div style={{ color: "rgba(245, 245, 247, 0.72)", fontSize: "0.82rem", fontWeight: 500 }}>
+        {exp.metricLabel}
       </div>
-      <div>
-        <span style={{ background: exp.accentBg, border: `1px solid ${exp.accentBorder}`, color: exp.accentColor, fontSize: "0.65rem", fontWeight: 600, padding: "2px 8px", borderRadius: 9999, textTransform: "uppercase", letterSpacing: "0.05em", display: "inline-block", marginTop: 4 }}>
-          {exp.type}
-        </span>
+      <div
+        style={{
+          marginTop: 8,
+          color: "#F5F5F7",
+          fontSize: "0.88rem",
+          fontWeight: 600,
+        }}
+      >
+        {exp.period}
       </div>
+      <div style={{ color: "rgba(245, 245, 247, 0.52)", fontSize: "0.76rem" }}>
+        {exp.location} · {exp.duration}
+      </div>
+      <span
+        className="font-condensed"
+        style={{
+          background: exp.accentBg,
+          border: `1px solid ${exp.accentBorder}`,
+          color: exp.accentColor,
+          fontSize: "0.72rem",
+          fontWeight: 700,
+          padding: "3px 12px",
+          borderRadius: 9999,
+          textTransform: "uppercase",
+          letterSpacing: "0.08em",
+          marginTop: 4,
+        }}
+      >
+        {exp.type}
+      </span>
     </div>
   );
 }
