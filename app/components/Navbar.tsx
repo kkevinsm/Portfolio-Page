@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence, animate, useScroll, useSpring } from "framer-motion";
 
@@ -22,6 +22,7 @@ export default function Navbar() {
   const [isMobile, setIsMobile] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
+  const scrollAnimRef = useRef<ReturnType<typeof animate> | null>(null);
 
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
@@ -62,16 +63,48 @@ export default function Navbar() {
     return () => {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleResize);
+      scrollAnimRef.current?.stop();
     };
   }, [isHome, pathname]);
 
-  const smoothScrollTo = (targetY: number) => {
+  const getTargetScrollY = (target: HTMLElement) => {
+    const scrollMarginTop =
+      parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0;
+    const maxScroll = Math.max(
+      0,
+      document.documentElement.scrollHeight - window.innerHeight
+    );
+    const rawY = target.getBoundingClientRect().top + window.scrollY - scrollMarginTop;
+    return Math.min(maxScroll, Math.max(0, rawY));
+  };
+
+  const smoothScrollTo = (targetY: number, targetEl?: HTMLElement) => {
+    scrollAnimRef.current?.stop();
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReducedMotion) {
+      window.scrollTo({ top: targetY, behavior: "instant" as ScrollBehavior });
+      return;
+    }
+
     const start = window.scrollY;
-    animate(start, targetY, {
+    scrollAnimRef.current = animate(start, targetY, {
       duration: 0.85,
       ease: [0.22, 1, 0.36, 1],
       onUpdate: (latest) => {
-        window.scrollTo(0, latest);
+        window.scrollTo({ top: latest, behavior: "instant" as ScrollBehavior });
+      },
+      onComplete: () => {
+        if (targetEl) {
+          const finalY = getTargetScrollY(targetEl);
+          if (Math.abs(window.scrollY - finalY) > 2) {
+            window.scrollTo({ top: finalY, behavior: "instant" as ScrollBehavior });
+          }
+        }
+        scrollAnimRef.current = null;
       },
     });
   };
@@ -108,8 +141,7 @@ export default function Navbar() {
     const id = href.replace("#", "");
     const target = document.getElementById(id);
     if (target) {
-      const top = target.getBoundingClientRect().top + window.scrollY;
-      smoothScrollTo(top);
+      smoothScrollTo(getTargetScrollY(target), target);
     }
   };
 

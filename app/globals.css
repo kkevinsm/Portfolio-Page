@@ -643,13 +643,24 @@ textarea:focus {
    SCROLL PERFORMANCE OPTIMIZATIONS
 ═══════════════════════════════════════════════ */
 
-/* 1. Content Visibility Isolation — Skip rendering offscreen sections */
-section:not(#overview) {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 700px;
+/* Ensure native hash & JS anchor scrolling clears the floating navbar cleanly */
+section[id] {
+  scroll-margin-top: 1.5rem;
 }
 
-/* 2. Hardware Acceleration & GPU Compositing Layers */
+@media (min-width: 640px) {
+  section[id] {
+    scroll-margin-top: 0.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  section[id] {
+    scroll-margin-top: 0;
+  }
+}
+
+/* 1. Hardware Acceleration & GPU Compositing Layers */
 .bg-hero,
 .bg-education,
 .bg-experience,
