@@ -279,7 +279,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
       holographic={false}
       style={{
         height: "100%",
-        minHeight: "430px",
+        minHeight: "370px",
         borderRadius: flipped
           ? "1.1rem 2.35rem 1.1rem 1.1rem"
           : "2.35rem 1.1rem 1.1rem 1.1rem",
@@ -296,7 +296,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
           position: "relative",
           width: "100%",
           height: "100%",
-          minHeight: "430px",
+          minHeight: "370px",
           perspective: "1200px",
           cursor: "pointer",
           WebkitTapHighlightColor: "transparent",
@@ -309,17 +309,24 @@ function TradingCard({ item }: { item: PortfolioItem }) {
             position: "relative",
             width: "100%",
             height: "100%",
-            minHeight: "430px",
+            minHeight: "370px",
             transformStyle: "preserve-3d",
+            WebkitTransformStyle: "preserve-3d",
           }}
         >
           {/* ═══════════════ FRONT FACE ═══════════════ */}
           <div
+            aria-hidden={flipped}
             style={{
               position: "absolute",
               inset: 0,
               backfaceVisibility: "hidden",
               WebkitBackfaceVisibility: "hidden",
+              transform: "rotateY(0deg) translateZ(1px)",
+              opacity: flipped ? 0 : 1,
+              zIndex: flipped ? 0 : 2,
+              pointerEvents: flipped ? "none" : "auto",
+              transition: "opacity 0.18s ease",
               borderRadius: "2.35rem 1.1rem 1.1rem 1.1rem",
               background: item.frontGradient,
               boxShadow:
@@ -666,12 +673,17 @@ function TradingCard({ item }: { item: PortfolioItem }) {
 
           {/* ═══════════════ BACK FACE (FLIPPED 180°) ═══════════════ */}
           <div
+            aria-hidden={!flipped}
             style={{
               position: "absolute",
               inset: 0,
               backfaceVisibility: "hidden",
               WebkitBackfaceVisibility: "hidden",
-              transform: "rotateY(180deg)",
+              transform: "rotateY(180deg) translateZ(1px)",
+              opacity: flipped ? 1 : 0,
+              zIndex: flipped ? 2 : 0,
+              pointerEvents: flipped ? "auto" : "none",
+              transition: "opacity 0.18s ease",
               borderRadius: "1.1rem 2.35rem 1.1rem 1.1rem",
               background: item.backGradient,
               boxShadow:
@@ -777,7 +789,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               style={{
                 position: "relative",
                 zIndex: 1,
-                padding: "1rem 0.9rem 0.9rem 0.85rem",
+                padding: "0.85rem 0.85rem 0.8rem 0.8rem",
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
@@ -790,9 +802,9 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                   style={{
                     color: "#FFFFFF",
                     fontWeight: 800,
-                    fontSize: "1.3rem",
+                    fontSize: "1.2rem",
                     lineHeight: 1.08,
-                    paddingRight: "0.75rem",
+                    paddingRight: "0.65rem",
                   }}
                 >
                   {item.title}
@@ -803,8 +815,8 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                   style={{
                     height: 1,
                     background: "rgba(255, 255, 255, 0.45)",
-                    marginTop: "0.55rem",
-                    marginBottom: "0.6rem",
+                    marginTop: "0.45rem",
+                    marginBottom: "0.5rem",
                   }}
                 />
 
@@ -813,51 +825,51 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                   style={{
                     display: "grid",
                     gridTemplateColumns: "1fr 1fr",
-                    gap: "0.5rem 0.45rem",
-                    marginBottom: "0.6rem",
+                    gap: "0.4rem 0.4rem",
+                    marginBottom: "0.5rem",
                   }}
                 >
                   <div>
                     <div
                       className="font-display"
-                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.48rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
+                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.46rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
                     >
                       TYPE
                     </div>
-                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.86rem", fontWeight: 700, lineHeight: 1.2, marginTop: 1 }}>
+                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.82rem", fontWeight: 700, lineHeight: 1.18, marginTop: 1 }}>
                       {item.type}
                     </div>
                   </div>
                   <div>
                     <div
                       className="font-display"
-                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.48rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
+                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.46rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
                     >
                       STACK
                     </div>
-                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.86rem", fontWeight: 700, lineHeight: 1.2, marginTop: 1 }}>
+                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.82rem", fontWeight: 700, lineHeight: 1.18, marginTop: 1 }}>
                       {item.primaryStack}
                     </div>
                   </div>
                   <div>
                     <div
                       className="font-display"
-                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.48rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
+                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.46rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
                     >
                       DELIVERY
                     </div>
-                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.86rem", fontWeight: 700, lineHeight: 1.2, marginTop: 1 }}>
+                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.82rem", fontWeight: 700, lineHeight: 1.18, marginTop: 1 }}>
                       {item.delivery}
                     </div>
                   </div>
                   <div>
                     <div
                       className="font-display"
-                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.48rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
+                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.46rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
                     >
                       YEAR
                     </div>
-                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.86rem", fontWeight: 700, lineHeight: 1.2, marginTop: 1 }}>
+                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.82rem", fontWeight: 700, lineHeight: 1.18, marginTop: 1 }}>
                       {item.year}
                     </div>
                   </div>
@@ -867,11 +879,11 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                 <p
                   style={{
                     color: "rgba(255, 255, 255, 0.9)",
-                    fontSize: "0.7rem",
-                    lineHeight: 1.45,
-                    marginBottom: "0.55rem",
+                    fontSize: "0.68rem",
+                    lineHeight: 1.4,
+                    marginBottom: "0.45rem",
                     display: "-webkit-box",
-                    WebkitLineClamp: 3,
+                    WebkitLineClamp: 2,
                     WebkitBoxOrient: "vertical",
                     overflow: "hidden",
                   }}
