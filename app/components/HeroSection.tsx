@@ -26,7 +26,7 @@ const codeLines = [
 ];
 
 const heroStats = [
-  { stat: "4+", label: "Years", sub: "Academic & Hands-on", accent: "#F5F5F7" },
+  { stat: "1+", label: "Year", sub: "Industry Experience", accent: "#F5F5F7" },
   { stat: "7+", label: "Projects", sub: "Systems & Web Built", accent: "#F5F5F7" },
   { stat: "4", label: "Stints", sub: "Industry Internships", accent: "#F5F5F7" },
 ];
