@@ -419,24 +419,26 @@ function ExperienceMeta({ exp, align }: { exp: (typeof experiences)[0]; align: "
         gap: 6,
       }}
     >
-      <div
-        className="font-display"
-        style={{
-          fontSize: "clamp(1.75rem, 3vw, 2.35rem)",
-          fontWeight: 800,
-          color: "#FFFFFF",
-          lineHeight: 1.05,
-          textShadow: "0 0 20px rgba(255, 255, 255, 0.12)",
-        }}
-      >
-        {exp.metric}
+      <div className="hidden md:block">
+        <div
+          className="font-display"
+          style={{
+            fontSize: "clamp(1.75rem, 3vw, 2.35rem)",
+            fontWeight: 800,
+            color: "#FFFFFF",
+            lineHeight: 1.05,
+            textShadow: "0 0 20px rgba(255, 255, 255, 0.12)",
+          }}
+        >
+          {exp.metric}
+        </div>
+        <div style={{ color: "rgba(245, 245, 247, 0.72)", fontSize: "0.82rem", fontWeight: 500, marginTop: 6 }}>
+          {exp.metricLabel}
+        </div>
       </div>
-      <div style={{ color: "rgba(245, 245, 247, 0.72)", fontSize: "0.82rem", fontWeight: 500 }}>
-        {exp.metricLabel}
-      </div>
       <div
+        className="mt-0 md:mt-2"
         style={{
-          marginTop: 8,
           color: "#F5F5F7",
           fontSize: "0.88rem",
           fontWeight: 600,
