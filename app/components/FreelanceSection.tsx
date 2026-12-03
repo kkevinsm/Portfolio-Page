@@ -283,8 +283,8 @@ function TradingCard({ item }: { item: PortfolioItem }) {
         height: "100%",
         minHeight: "396px",
         borderRadius: flipped
-          ? "1.1rem 2.35rem 1.1rem 1.1rem"
-          : "2.35rem 1.1rem 1.1rem 1.1rem",
+          ? "1.1rem 2.85rem 1.1rem 1.1rem"
+          : "2.85rem 1.1rem 1.1rem 1.1rem",
       }}
     >
       <div
@@ -329,7 +329,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               zIndex: flipped ? 0 : 2,
               pointerEvents: flipped ? "none" : "auto",
               transition: "opacity 0.18s ease",
-              borderRadius: "2.35rem 1.1rem 1.1rem 1.1rem",
+              borderRadius: "2.85rem 1.1rem 1.1rem 1.1rem",
               background: item.frontGradient,
               boxShadow:
                 "0 22px 44px -16px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.45)",
@@ -376,7 +376,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                   style={{
                     width: "100%",
                     height: "100%",
-                    borderRadius: "1.6rem 0.7rem 0.7rem 0.7rem",
+                    borderRadius: "2rem 0.7rem 0.7rem 0.7rem",
                     overflow: "hidden",
                     border: "2px solid rgba(255, 255, 255, 0.72)",
                     boxShadow: "0 12px 24px rgba(15, 16, 48, 0.4)",
@@ -701,7 +701,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               zIndex: flipped ? 2 : 0,
               pointerEvents: flipped ? "auto" : "none",
               transition: "opacity 0.18s ease",
-              borderRadius: "1.1rem 2.35rem 1.1rem 1.1rem",
+              borderRadius: "1.1rem 2.85rem 1.1rem 1.1rem",
               background: item.backGradient,
               boxShadow:
                 "0 22px 44px -16px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.38)",
