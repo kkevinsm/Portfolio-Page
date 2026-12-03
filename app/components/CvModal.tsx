@@ -133,25 +133,25 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
 
             {/* Scrollable Document Container */}
             <div
+              className="cv-modal-scroll"
               style={{
-                padding: "2rem 2rem",
                 overflowY: "auto",
                 display: "flex",
                 flexDirection: "column",
-                gap: "2rem",
+                gap: "1.5rem",
                 background: "linear-gradient(to bottom, #131317, #101014)",
               }}
             >
               {/* Document Paper Container */}
               <div
+                className="cv-modal-paper"
                 style={{
                   background: "rgba(255, 255, 255, 0.025)",
                   border: "1px solid rgba(255, 255, 255, 0.08)",
                   borderRadius: "1.1rem",
-                  padding: "2rem 2.25rem",
                   display: "flex",
                   flexDirection: "column",
-                  gap: "1.75rem",
+                  gap: "1.5rem",
                   boxShadow: "inset 0 0 30px rgba(0,0,0,0.35)",
                 }}
               >
@@ -159,7 +159,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                 <div style={{ textAlign: "center", borderBottom: "1px solid rgba(203, 239, 108, 0.28)", paddingBottom: "1.25rem" }}>
                   <h1
                     className="font-display"
-                    style={{ fontSize: "1.95rem", fontWeight: 800, color: "#F5F5F7", letterSpacing: "0.02em", marginBottom: "0.6rem" }}
+                    style={{ fontSize: "clamp(1.25rem, 4.2vw, 1.95rem)", fontWeight: 800, color: "#F5F5F7", letterSpacing: "0.02em", marginBottom: "0.6rem" }}
                   >
                     KEVIN SAFRISAL MAULANA
                   </h1>

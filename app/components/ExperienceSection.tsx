@@ -60,8 +60,8 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="bg-experience"
-      style={{ paddingTop: "6.5rem", paddingBottom: "6.5rem", position: "relative" }}
+      className="bg-experience section-pad"
+      style={{ position: "relative" }}
     >
       {/* Top divider */}
       <div

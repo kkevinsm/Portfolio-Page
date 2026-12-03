@@ -126,15 +126,70 @@
   max-width: 80rem;        /* 1280px = 7xl */
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.5rem;   /* px-6 */
-  padding-right: 1.5rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
   width: 100%;
+}
+
+@media (min-width: 480px) {
+  .section-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+.section-pad {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+@media (min-width: 640px) {
+  .section-pad {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-pad {
+    padding-top: 6.5rem;
+    padding-bottom: 6.5rem;
+  }
+}
+
+.hero-section {
+  min-height: auto;
+  padding-top: 6.25rem;
+  padding-bottom: 3.5rem;
+}
+
+@media (min-width: 1024px) {
+  .hero-section {
+    min-height: 100dvh;
+    padding-top: 6.5rem;
+    padding-bottom: 4.5rem;
+  }
+}
+
+.hero-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .hero-stats-grid {
+    gap: 0.9rem;
+    max-width: 28rem;
+  }
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 3rem;
+  gap: 2.25rem;
   align-items: center;
   width: 100%;
 }
@@ -142,6 +197,42 @@
 @media (min-width: 1024px) {
   .hero-grid {
     grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+}
+
+/* Prevent any grid child from forcing horizontal overflow on mobile */
+.hero-grid > *,
+.two-col-grid > *,
+.three-col-cards > *,
+.contact-grid > *,
+.github-header-grid > *,
+.github-bottom-grid > *,
+.github-repos-grid > *,
+.footer-3col > * {
+  min-width: 0;
+}
+
+/* Responsive CV modal & contact form padding */
+.cv-modal-scroll {
+  padding: 1rem;
+}
+.cv-modal-paper {
+  padding: 1.15rem;
+}
+.contact-form-card {
+  padding: 1.35rem;
+}
+
+@media (min-width: 640px) {
+  .cv-modal-scroll {
+    padding: 1.75rem 2rem;
+  }
+  .cv-modal-paper {
+    padding: 2rem 2.25rem;
+  }
+  .contact-form-card {
+    padding: 2.25rem;
   }
 }
 
@@ -218,13 +309,16 @@
 html {
   scroll-behavior: smooth !important;
   background-color: #121212;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
   font-family: var(--font-body);
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   line-height: 1.6;
 }
 
@@ -496,16 +590,22 @@ textarea:focus {
   }
 }
 .portfolio-carousel-item {
-  flex: 0 0 82% !important;
-  max-width: 82% !important;
+  flex: 0 0 84% !important;
+  max-width: 84% !important;
 }
-@media (min-width: 640px) {
+@media (min-width: 600px) {
   .portfolio-carousel-item {
     flex: 0 0 calc(50% - 0.5rem) !important;
     max-width: calc(50% - 0.5rem) !important;
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 900px) {
+  .portfolio-carousel-item {
+    flex: 0 0 calc(33.333% - 0.67rem) !important;
+    max-width: calc(33.333% - 0.67rem) !important;
+  }
+}
+@media (min-width: 1200px) {
   .portfolio-carousel-item {
     flex: 0 0 calc(25% - 0.75rem) !important;
     max-width: calc(25% - 0.75rem) !important;

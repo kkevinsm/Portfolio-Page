@@ -100,8 +100,8 @@ export default function EducationSection() {
   return (
     <section
       id="education"
-      className="bg-education"
-      style={{ paddingTop: "6.5rem", paddingBottom: "6.5rem", position: "relative" }}
+      className="bg-education section-pad"
+      style={{ position: "relative" }}
     >
       {/* Top divider */}
       <div

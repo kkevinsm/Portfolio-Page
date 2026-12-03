@@ -145,8 +145,8 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="bg-contact"
-      style={{ paddingTop: "6.5rem", paddingBottom: "6.5rem", position: "relative" }}
+      className="bg-contact section-pad"
+      style={{ position: "relative" }}
     >
       <div
         style={{
@@ -348,10 +348,10 @@ export default function ContactSection() {
               }}
             >
               <div
+                className="contact-form-card"
                 style={{
                   background: "#131317",
                   borderRadius: "calc(1.5rem - 1.5px)",
-                  padding: "2.25rem",
                   boxShadow: "0 28px 60px -18px rgba(0, 0, 0, 0.78)",
                 }}
               >

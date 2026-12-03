@@ -184,10 +184,8 @@ export default function GitHubActivityView() {
   return (
     <section
       id="github"
-      className="bg-hero"
+      className="bg-hero section-pad"
       style={{
-        paddingTop: "6.5rem",
-        paddingBottom: "6.5rem",
         position: "relative",
         zIndex: 1,
       }}
@@ -435,7 +433,7 @@ export default function GitHubActivityView() {
             >
               {hoveredDay
                 ? `${hoveredDay.count} contribution${hoveredDay.count === 1 ? "" : "s"} on ${hoveredDay.date}`
-                : "Hover a square to inspect daily activity"}
+                : "Tap or hover a square to inspect daily activity"}
             </span>
           </div>
 
@@ -488,6 +486,7 @@ export default function GitHubActivityView() {
                       <button
                         key={day.date}
                         type="button"
+                        onClick={() => setHoveredDay(day)}
                         onMouseEnter={() => setHoveredDay(day)}
                         onFocus={() => setHoveredDay(day)}
                         onMouseLeave={() => setHoveredDay(null)}

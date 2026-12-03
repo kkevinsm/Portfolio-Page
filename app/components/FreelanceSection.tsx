@@ -551,8 +551,8 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                         display: "inline-flex",
                         alignItems: "center",
                         gap: 5,
-                        padding: "5px 10px",
-                        minHeight: 32,
+                        padding: "6px 12px",
+                        minHeight: 38,
                         borderRadius: 9999,
                         background: "rgba(17, 17, 24, 0.72)",
                         border: "1px solid rgba(255, 255, 255, 0.45)",
@@ -971,8 +971,8 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                     aria-label={`Open ${item.title} (${item.url})`}
                     title={`Open ${item.url}`}
                     style={{
-                      width: 34,
-                      height: 34,
+                      width: 40,
+                      height: 40,
                       borderRadius: "50%",
                       background: "rgba(17, 17, 24, 0.72)",
                       border: "1px solid rgba(255, 255, 255, 0.45)",
@@ -1080,8 +1080,8 @@ export default function FreelanceSection() {
   return (
     <section
       id="freelance"
-      className="bg-freelance"
-      style={{ paddingTop: "6.5rem", paddingBottom: "6.5rem", position: "relative" }}
+      className="bg-freelance section-pad"
+      style={{ position: "relative" }}
     >
       <div
         style={{

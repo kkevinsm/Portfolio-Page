@@ -44,7 +44,7 @@ export default function Navbar() {
       setActiveSection(current);
     };
 
-    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    const handleResize = () => setIsMobile(window.innerWidth < 920);
 
     handleScroll();
     handleResize();
@@ -159,9 +159,9 @@ export default function Navbar() {
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "0.65rem",
+              gap: "0.55rem",
               textDecoration: "none",
-              flexShrink: 0,
+              minWidth: 0,
             }}
           >
             <div
@@ -201,9 +201,11 @@ export default function Navbar() {
               style={{
                 color: "#F5F5F7",
                 fontWeight: 700,
-                fontSize: "0.95rem",
+                fontSize: "clamp(0.84rem, 3.2vw, 0.95rem)",
                 letterSpacing: "-0.02em",
                 whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
               }}
             >
               Kevin Safrisal <span style={{ color: "#CBEF6C" }}>Maulana</span>
@@ -366,9 +368,12 @@ export default function Navbar() {
                       style={{
                         color: isActive ? link.accent : "rgba(245, 245, 247, 0.85)",
                         textDecoration: "none",
-                        fontSize: "0.9rem",
+                        fontSize: "0.92rem",
                         fontWeight: isActive ? 600 : 500,
-                        padding: "0.6rem 0.85rem",
+                        padding: "0.75rem 0.9rem",
+                        minHeight: 44,
+                        display: "flex",
+                        alignItems: "center",
                         borderRadius: "0.85rem",
                         background: isActive
                           ? "rgba(255, 255, 255, 0.08)"

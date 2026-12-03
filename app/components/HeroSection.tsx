@@ -37,13 +37,10 @@ export default function HeroSection() {
   return (
     <section
       id="overview"
-      className="bg-hero"
+      className="bg-hero hero-section"
       style={{
-        minHeight: "100vh",
         display: "flex",
         alignItems: "center",
-        paddingTop: "6.5rem",
-        paddingBottom: "4.5rem",
         position: "relative",
         overflow: "hidden",
       }}
@@ -189,7 +186,7 @@ export default function HeroSection() {
           </div>
 
           {/* Stats Row */}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.9rem", marginTop: "0.35rem" }}>
+          <div className="hero-stats-grid">
             {heroStats.map((item, i) => (
               <motion.div
                 key={item.label}
@@ -200,12 +197,12 @@ export default function HeroSection() {
                 style={{
                   background: "#15151A",
                   border: "1px solid rgba(255, 255, 255, 0.1)",
-                  borderRadius: "1.15rem",
-                  padding: "16px 20px",
+                  borderRadius: "1rem",
+                  padding: "14px 12px",
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "flex-start",
-                  minWidth: "126px",
+                  minWidth: 0,
                   boxShadow: "0 14px 32px -12px rgba(0,0,0,0.65)",
                   transition: "border-color 0.25s ease",
                 }}
@@ -214,7 +211,7 @@ export default function HeroSection() {
                   className="font-display"
                   style={{
                     fontWeight: 800,
-                    fontSize: "2rem",
+                    fontSize: "clamp(1.45rem, 4.5vw, 2rem)",
                     color: item.accent,
                     lineHeight: 1,
                     textShadow: `0 0 22px ${item.accent}33`,
@@ -272,8 +269,8 @@ export default function HeroSection() {
             fill="none"
             style={{
               position: "absolute",
-              top: "-14px",
-              right: "-10px",
+              top: "-12px",
+              right: "8px",
               zIndex: 3,
               filter: "drop-shadow(0 0 10px rgba(124,232,255,0.65))",
               pointerEvents: "none",

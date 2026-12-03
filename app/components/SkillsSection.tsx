@@ -62,8 +62,8 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="bg-skills"
-      style={{ paddingTop: "6.5rem", paddingBottom: "6.5rem", position: "relative" }}
+      className="bg-skills section-pad"
+      style={{ position: "relative" }}
     >
       <div
         style={{
