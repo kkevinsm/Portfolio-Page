@@ -39,7 +39,7 @@ export default function TiltCard({
   mass = 0.5,
 }: TiltCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [isHovered, setIsHovered] = useState(false);
+  const [isActive, setIsActive] = useState(false);
 
   const x = useMotionValue(0.5);
   const y = useMotionValue(0.5);
@@ -58,7 +58,7 @@ export default function TiltCard({
   const glareBackground = useMotionTemplate`radial-gradient(circle 340px at ${glareX}% ${glareY}%, ${glowColor} 0%, transparent 78%)`;
   const holoSheenBackground = useMotionTemplate`linear-gradient(${foilAngle}deg, transparent 15%, rgba(203, 239, 108, 0.14) 36%, rgba(124, 232, 255, 0.18) 50%, rgba(165, 161, 245, 0.18) 64%, rgba(244, 155, 139, 0.12) 78%, transparent 92%)`;
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const updateTiltFromClient = (clientX: number, clientY: number) => {
     if (!cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const width = rect.width;
@@ -66,22 +66,15 @@ export default function TiltCard({
 
     if (width === 0 || height === 0) return;
 
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-
-    const xPct = Math.max(0, Math.min(1, mouseX / width));
-    const yPct = Math.max(0, Math.min(1, mouseY / height));
+    const xPct = Math.max(0, Math.min(1, (clientX - rect.left) / width));
+    const yPct = Math.max(0, Math.min(1, (clientY - rect.top) / height));
 
     x.set(xPct);
     y.set(yPct);
   };
 
-  const handleMouseEnter = () => {
-    setIsHovered(true);
-  };
-
-  const handleMouseLeave = () => {
-    setIsHovered(false);
+  const resetTilt = () => {
+    setIsActive(false);
     x.set(0.5);
     y.set(0.5);
   };
@@ -96,11 +89,35 @@ export default function TiltCard({
     >
       <motion.div
         ref={cardRef}
-        onMouseMove={handleMouseMove}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
+        onPointerEnter={(e) => {
+          setIsActive(true);
+          updateTiltFromClient(e.clientX, e.clientY);
+        }}
+        onPointerDown={(e) => {
+          setIsActive(true);
+          updateTiltFromClient(e.clientX, e.clientY);
+        }}
+        onPointerMove={(e) => {
+          updateTiltFromClient(e.clientX, e.clientY);
+        }}
+        onPointerUp={resetTilt}
+        onPointerCancel={resetTilt}
+        onPointerLeave={resetTilt}
+        onTouchStart={(e) => {
+          setIsActive(true);
+          if (e.touches[0]) {
+            updateTiltFromClient(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }}
+        onTouchMove={(e) => {
+          if (e.touches[0]) {
+            updateTiltFromClient(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }}
+        onTouchEnd={resetTilt}
+        onTouchCancel={resetTilt}
         animate={{
-          scale: isHovered ? scale : 1,
+          scale: isActive ? scale : 1,
         }}
         transition={{
           type: "spring",
@@ -129,7 +146,7 @@ export default function TiltCard({
               borderRadius: "inherit",
               pointerEvents: "none",
               zIndex: 10,
-              opacity: isHovered ? 1 : 0,
+              opacity: isActive ? 1 : 0,
               transition: "opacity 0.35s ease-out",
               background: glareBackground,
             }}
@@ -145,7 +162,7 @@ export default function TiltCard({
               borderRadius: "inherit",
               pointerEvents: "none",
               zIndex: 11,
-              opacity: isHovered ? 0.95 : 0.28,
+              opacity: isActive ? 0.95 : 0.28,
               transition: "opacity 0.35s ease-out",
               background: holoSheenBackground,
               mixBlendMode: "screen",
