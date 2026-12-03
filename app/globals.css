@@ -92,17 +92,17 @@
 }
 
 .aura-pill-outline {
-  background: rgba(18, 18, 22, 0.7);
-  color: #CBEF6C;
-  border: 1px solid rgba(203, 239, 108, 0.42);
+  background: rgba(255, 255, 255, 0.05);
+  color: #F5F5F7;
+  border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 9999px;
   font-weight: 600;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .aura-pill-outline:hover {
-  background: rgba(203, 239, 108, 0.12);
-  border-color: #CBEF6C;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.48);
 }
 
 .aura-circle-btn {
@@ -117,8 +117,8 @@
 }
 
 .aura-circle-btn:hover {
-  background: rgba(203, 239, 108, 0.1);
-  border-color: #CBEF6C;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
 }
 
 /* ── Layout helpers (guaranteed to work, no Tailwind scanning needed) ── */
@@ -430,62 +430,62 @@ textarea:focus {
 }
 
 /* ═══════════════════════════════════════════════
-   SECTION BACKGROUNDS — Monochrome Charcoal + Subtle Acid Lime Aura
+   SECTION BACKGROUNDS — Hybrid A+B (Gallery Monochrome + Deep Indigo Mist)
 ═══════════════════════════════════════════════ */
 
-/* Hero — matte charcoal with restrained lime & cool slate mist */
+/* Hero — matte charcoal with subtle deep indigo atmospheric mist */
 .bg-hero {
   background-color: #0f0f12;
   background-image:
-    radial-gradient(ellipse 58% 46% at 86% 12%, rgba(203, 239, 108, 0.08) 0%, transparent 70%),
-    radial-gradient(ellipse 55% 48% at 12% 88%, rgba(148, 163, 184, 0.08) 0%, transparent 72%);
+    radial-gradient(ellipse 60% 48% at 85% 12%, rgba(99, 102, 241, 0.14) 0%, rgba(67, 56, 202, 0.05) 45%, transparent 74%),
+    radial-gradient(ellipse 55% 48% at 12% 88%, rgba(79, 70, 229, 0.12) 0%, transparent 72%);
 }
 
-/* Education — deep matte charcoal with faint slate mist */
+/* Education — deep matte charcoal with faint indigo top-left mist */
 .bg-education {
-  background-color: #101013;
+  background-color: #101014;
   background-image:
-    radial-gradient(ellipse 62% 46% at 14% 18%, rgba(148, 163, 184, 0.07) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 42% at 90% 84%, rgba(203, 239, 108, 0.05) 0%, transparent 70%);
+    radial-gradient(ellipse 62% 46% at 14% 18%, rgba(99, 102, 241, 0.11) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 42% at 90% 84%, rgba(79, 70, 229, 0.08) 0%, transparent 70%);
 }
 
-/* Experience — deep matte charcoal with faint lime top-right mist */
+/* Experience — deep matte charcoal with faint indigo right-edge mist */
 .bg-experience {
-  background-color: #0f0f12;
+  background-color: #0f0f13;
   background-image:
-    radial-gradient(ellipse 58% 44% at 86% 18%, rgba(203, 239, 108, 0.06) 0%, transparent 72%),
-    radial-gradient(ellipse 62% 42% at 18% 92%, rgba(148, 163, 184, 0.07) 0%, transparent 72%);
+    radial-gradient(ellipse 58% 44% at 86% 18%, rgba(99, 102, 241, 0.1) 0%, transparent 72%),
+    radial-gradient(ellipse 62% 42% at 18% 92%, rgba(79, 70, 229, 0.09) 0%, transparent 72%);
 }
 
 /* Freelance — quiet dark gallery stage so holographic trading cards pop */
 .bg-freelance {
   background-color: #101014;
   background-image:
-    radial-gradient(ellipse 62% 48% at 92% 22%, rgba(148, 163, 184, 0.08) 0%, transparent 72%),
-    radial-gradient(ellipse 56% 48% at 8% 82%, rgba(203, 239, 108, 0.06) 0%, transparent 74%);
+    radial-gradient(ellipse 62% 48% at 92% 22%, rgba(99, 102, 241, 0.13) 0%, transparent 72%),
+    radial-gradient(ellipse 56% 48% at 8% 82%, rgba(79, 70, 229, 0.1) 0%, transparent 74%);
 }
 
-/* Skills — matte charcoal with restrained lime & slate edge mist */
+/* Skills — matte charcoal with restrained indigo-slate edge mist */
 .bg-skills {
   background-color: #0f0f12;
   background-image:
-    radial-gradient(ellipse 56% 46% at 10% 26%, rgba(203, 239, 108, 0.06) 0%, transparent 72%),
-    radial-gradient(ellipse 52% 44% at 92% 80%, rgba(148, 163, 184, 0.07) 0%, transparent 72%);
+    radial-gradient(ellipse 56% 46% at 10% 26%, rgba(99, 102, 241, 0.1) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 44% at 92% 80%, rgba(79, 70, 229, 0.09) 0%, transparent 72%);
 }
 
-/* Contact — matte charcoal with soft centered lime glow behind form */
+/* Contact — matte charcoal with soft centered indigo glow behind form */
 .bg-contact {
-  background-color: #0f0f12;
+  background-color: #0f0f13;
   background-image:
-    radial-gradient(ellipse 62% 52% at 50% 26%, rgba(203, 239, 108, 0.07) 0%, transparent 70%),
-    radial-gradient(ellipse 48% 42% at 85% 92%, rgba(148, 163, 184, 0.06) 0%, transparent 65%);
+    radial-gradient(ellipse 62% 52% at 50% 26%, rgba(99, 102, 241, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 48% 42% at 85% 92%, rgba(79, 70, 229, 0.08) 0%, transparent 65%);
 }
 
-/* Footer — darkest matte charcoal with subtle bottom lime horizon */
+/* Footer — darkest matte charcoal with subtle bottom indigo horizon */
 .bg-footer {
   background-color: #0a0a0c;
   background-image:
-    radial-gradient(ellipse 65% 38% at 50% 100%, rgba(203, 239, 108, 0.07) 0%, transparent 72%);
+    radial-gradient(ellipse 65% 38% at 50% 100%, rgba(99, 102, 241, 0.1) 0%, transparent 72%);
 }
 
 /* ── Responsive helpers ── */

@@ -237,12 +237,12 @@ export default function Navbar() {
                   borderRadius: "50%",
                   padding: 1.5,
                   background:
-                    "linear-gradient(135deg, rgba(203,239,108,0.75), rgba(255,255,255,0.2))",
+                    "linear-gradient(135deg, rgba(255,255,255,0.55), rgba(165,180,252,0.35), rgba(255,255,255,0.15))",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   flexShrink: 0,
-                  boxShadow: "0 0 14px rgba(203, 239, 108, 0.2)",
+                  boxShadow: "0 0 14px rgba(99, 102, 241, 0.22)",
                 }}
               >
                 <div
@@ -255,7 +255,7 @@ export default function Navbar() {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    color: "#CBEF6C",
+                    color: "#F5F5F7",
                     fontWeight: 800,
                     fontSize: "0.85rem",
                   }}
@@ -275,7 +275,7 @@ export default function Navbar() {
                   textOverflow: "ellipsis",
                 }}
               >
-                Kevin Safrisal <span style={{ color: "#CBEF6C" }}>Maulana</span>
+                Kevin Safrisal <span style={{ color: "rgba(245, 245, 247, 0.58)", fontWeight: 600 }}>Maulana</span>
               </span>
             </motion.a>
 
@@ -405,7 +405,7 @@ export default function Navbar() {
                   whileTap={{ scale: 0.92 }}
                   style={{
                     background: "rgba(255, 255, 255, 0.05)",
-                    border: "1px solid rgba(203, 239, 108, 0.42)",
+                    border: "1px solid rgba(255, 255, 255, 0.24)",
                     borderRadius: 9999,
                     cursor: "pointer",
                     width: 44,
@@ -428,7 +428,7 @@ export default function Navbar() {
                         style={{
                           display: "block",
                           height: 2,
-                          background: "#CBEF6C",
+                          background: "#F5F5F7",
                           borderRadius: 2,
                         }}
                       />

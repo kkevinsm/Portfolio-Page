@@ -215,7 +215,7 @@ export default function GitHubActivityView() {
               className="font-condensed"
               style={{
                 display: "inline-block",
-                color: "#CBEF6C",
+                color: "rgba(245, 245, 247, 0.55)",
                 fontSize: "0.82rem",
                 fontWeight: 700,
                 letterSpacing: "0.14em",
@@ -235,7 +235,7 @@ export default function GitHubActivityView() {
                 letterSpacing: "-0.03em",
               }}
             >
-              GitHub <span style={{ color: "#CBEF6C" }}>Activity</span>
+              GitHub <span style={{ color: "rgba(245, 245, 247, 0.55)" }}>Activity</span>
             </h2>
           </div>
 
@@ -266,7 +266,7 @@ export default function GitHubActivityView() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 6,
-                color: "#CBEF6C",
+                color: "#F5F5F7",
                 fontWeight: 600,
                 fontSize: "0.9rem",
                 textDecoration: "none",
@@ -343,7 +343,7 @@ export default function GitHubActivityView() {
               style={{
                 fontSize: "clamp(1.75rem, 3vw, 2.25rem)",
                 fontWeight: 800,
-                color: "#CBEF6C",
+                color: "#FFFFFF",
                 lineHeight: 1.1,
               }}
             >
@@ -597,7 +597,7 @@ export default function GitHubActivityView() {
                         </span>
                         <span
                           aria-hidden="true"
-                          style={{ color: "#CBEF6C", fontSize: "0.85rem", flexShrink: 0 }}
+                          style={{ color: "rgba(245, 245, 247, 0.55)", fontSize: "0.85rem", flexShrink: 0 }}
                         >
                           ↗
                         </span>
@@ -720,9 +720,9 @@ export default function GitHubActivityView() {
                           width: 30,
                           height: 30,
                           borderRadius: "50%",
-                          background: "rgba(203, 239, 108, 0.08)",
-                          border: "1px solid rgba(203, 239, 108, 0.25)",
-                          color: "#CBEF6C",
+                          background: "rgba(255, 255, 255, 0.05)",
+                          border: "1px solid rgba(255, 255, 255, 0.14)",
+                          color: "#F5F5F7",
                           display: "inline-flex",
                           alignItems: "center",
                           justifyContent: "center",

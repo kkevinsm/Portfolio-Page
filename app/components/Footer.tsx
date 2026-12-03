@@ -51,7 +51,7 @@ export default function Footer() {
                 className="font-display"
                 style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "1.1rem", letterSpacing: "-0.02em" }}
               >
-                Kevin Safrisal <span style={{ color: "#CBEF6C" }}>Maulana</span>
+                Kevin Safrisal <span style={{ color: "rgba(245, 245, 247, 0.55)", fontWeight: 600 }}>Maulana</span>
               </span>
             </div>
 
@@ -90,8 +90,8 @@ export default function Footer() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 8,
-                background: "rgba(203, 239, 108, 0.08)",
-                border: "1px solid rgba(203, 239, 108, 0.28)",
+                background: "rgba(255, 255, 255, 0.05)",
+                border: "1px solid rgba(255, 255, 255, 0.14)",
                 padding: "6px 14px",
                 borderRadius: 9999,
                 width: "fit-content",
@@ -107,7 +107,7 @@ export default function Footer() {
                   flexShrink: 0,
                 }}
               />
-              <span style={{ color: "#CBEF6C", fontSize: "0.75rem", fontWeight: 600 }}>
+              <span style={{ color: "rgba(245, 245, 247, 0.85)", fontSize: "0.75rem", fontWeight: 600 }}>
                 Open to opportunities
               </span>
             </div>
@@ -137,8 +137,8 @@ export default function Footer() {
             onMouseLeave={() => setIsTopHovered(false)}
             whileHover={{
               scale: 1.05,
-              borderColor: "#CBEF6C",
-              backgroundColor: "rgba(203, 239, 108, 0.12)",
+              borderColor: "rgba(255, 255, 255, 0.55)",
+              backgroundColor: "rgba(255, 255, 255, 0.1)",
             }}
             whileTap={{ scale: 0.95 }}
             aria-label="Scroll back to top"
@@ -153,9 +153,9 @@ export default function Footer() {
               paddingLeft: isTopHovered ? 16 : 12,
               paddingRight: isTopHovered ? 16 : 12,
               borderRadius: 9999,
-              background: "rgba(18, 18, 22, 0.78)",
-              border: "1px solid rgba(203, 239, 108, 0.36)",
-              color: "#CBEF6C",
+              background: "rgba(255, 255, 255, 0.05)",
+              border: "1px solid rgba(255, 255, 255, 0.22)",
+              color: "#F5F5F7",
               textDecoration: "none",
               fontSize: "0.9rem",
               fontWeight: 700,
@@ -176,7 +176,7 @@ export default function Footer() {
                     whiteSpace: "nowrap",
                     fontSize: "0.78rem",
                     fontWeight: 600,
-                    color: "#CBEF6C",
+                    color: "#F5F5F7",
                   }}
                 >
                   Top

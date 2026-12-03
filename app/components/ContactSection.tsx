@@ -172,7 +172,7 @@ export default function ContactSection() {
             className="font-condensed"
             style={{
               display: "inline-block",
-              color: "#CBEF6C",
+              color: "rgba(245, 245, 247, 0.55)",
               fontSize: "0.82rem",
               fontWeight: 700,
               letterSpacing: "0.14em",
@@ -191,7 +191,7 @@ export default function ContactSection() {
               lineHeight: 1.12,
             }}
           >
-            Let&apos;s <span style={{ color: "#CBEF6C" }}>Work Together</span>
+            Let&apos;s <span style={{ color: "rgba(245, 245, 247, 0.55)" }}>Work Together</span>
           </h2>
           <p
             style={{
@@ -223,8 +223,8 @@ export default function ContactSection() {
                 target={ch.external ? "_blank" : undefined}
                 rel={ch.external ? "noopener noreferrer" : undefined}
                 whileHover={{
-                  borderColor: "rgba(203, 239, 108, 0.55)",
-                  backgroundColor: "rgba(203, 239, 108, 0.05)",
+                  borderColor: "rgba(255, 255, 255, 0.42)",
+                  backgroundColor: "rgba(255, 255, 255, 0.04)",
                   x: 5,
                 }}
                 whileTap={{ scale: 0.99 }}
@@ -243,7 +243,7 @@ export default function ContactSection() {
               >
                 <span
                   style={{
-                    color: "#CBEF6C",
+                    color: "#F5F5F7",
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -329,7 +329,7 @@ export default function ContactSection() {
                 inset: "-8px",
                 borderRadius: "1.85rem",
                 background:
-                  "linear-gradient(135deg, rgba(203,239,108,0.18) 0%, rgba(255,255,255,0.05) 100%)",
+                  "linear-gradient(135deg, rgba(99,102,241,0.22) 0%, rgba(255,255,255,0.06) 100%)",
                 filter: "blur(26px)",
                 opacity: 0.45,
                 pointerEvents: "none",
@@ -346,7 +346,7 @@ export default function ContactSection() {
                 padding: "1px",
                 borderRadius: "1.5rem",
                 background:
-                  "linear-gradient(135deg, rgba(203,239,108,0.36), rgba(255,255,255,0.1), rgba(255,255,255,0.14))",
+                  "linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.08), rgba(165,180,252,0.18))",
               }}
             >
               <div

@@ -26,9 +26,9 @@ const codeLines = [
 ];
 
 const heroStats = [
-  { stat: "4+", label: "Years", sub: "Academic & Hands-on", accent: "#CBEF6C" },
-  { stat: "7+", label: "Projects", sub: "Systems & Web Built", accent: "#CBEF6C" },
-  { stat: "4", label: "Stints", sub: "Industry Internships", accent: "#CBEF6C" },
+  { stat: "4+", label: "Years", sub: "Academic & Hands-on", accent: "#F5F5F7" },
+  { stat: "7+", label: "Projects", sub: "Systems & Web Built", accent: "#F5F5F7" },
+  { stat: "4", label: "Stints", sub: "Industry Internships", accent: "#F5F5F7" },
 ];
 
 export default function HeroSection() {
@@ -57,7 +57,7 @@ export default function HeroSection() {
             height: "34rem",
             borderRadius: "50%",
             background:
-              "radial-gradient(circle, rgba(203,239,108,0.12) 0%, rgba(148,163,184,0.04) 52%, transparent 80%)",
+              "radial-gradient(circle, rgba(99,102,241,0.14) 0%, rgba(79,70,229,0.06) 52%, transparent 80%)",
             filter: "blur(76px)",
           }}
         />
@@ -92,7 +92,7 @@ export default function HeroSection() {
           <p
             className="font-condensed"
             style={{
-              color: "#CBEF6C",
+              color: "rgba(245, 245, 247, 0.58)",
               fontSize: "0.86rem",
               fontWeight: 700,
               letterSpacing: "0.14em",
@@ -114,9 +114,18 @@ export default function HeroSection() {
             }}
           >
             Bridging{" "}
-            <span style={{ color: "#CBEF6C" }}>industrial</span>{" "}
+            <span style={{ color: "#FFFFFF" }}>industrial</span>{" "}
             automation with{" "}
-            <span style={{ color: "#FFFFFF" }}>modern web</span>{" "}
+            <span
+              style={{
+                backgroundImage: "linear-gradient(95deg, #FFFFFF 0%, #D4D4D8 65%, #A1A1AA 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+              }}
+            >
+              modern web
+            </span>{" "}
             engineering.
           </h1>
 
@@ -138,7 +147,7 @@ export default function HeroSection() {
             <motion.a
               href="#freelance"
               id="view-projects-btn"
-              whileHover={{ scale: 1.04, boxShadow: "0 0 26px rgba(203, 239, 108, 0.35)" }}
+              whileHover={{ scale: 1.04, boxShadow: "0 0 26px rgba(255, 255, 255, 0.25)" }}
               whileTap={{ scale: 0.97 }}
               style={{
                 background: "#FFFFFF",
@@ -159,18 +168,18 @@ export default function HeroSection() {
               onClick={() => setIsCvModalOpen(true)}
               whileHover={{
                 scale: 1.04,
-                backgroundColor: "rgba(203, 239, 108, 0.12)",
-                borderColor: "#CBEF6C",
+                backgroundColor: "rgba(255, 255, 255, 0.1)",
+                borderColor: "rgba(255, 255, 255, 0.55)",
               }}
               whileTap={{ scale: 0.97 }}
               style={{
-                border: "1px solid rgba(203, 239, 108, 0.45)",
-                color: "#CBEF6C",
+                border: "1px solid rgba(255, 255, 255, 0.26)",
+                color: "#F5F5F7",
                 fontWeight: 600,
                 padding: "13px 30px",
                 borderRadius: 9999,
                 fontSize: "0.9rem",
-                background: "rgba(18, 18, 22, 0.85)",
+                background: "rgba(255, 255, 255, 0.04)",
                 cursor: "pointer",
               }}
             >
@@ -245,7 +254,7 @@ export default function HeroSection() {
               inset: "-10px",
               borderRadius: "1.85rem",
               background:
-                "linear-gradient(135deg, rgba(203,239,108,0.22) 0%, rgba(148,163,184,0.12) 100%)",
+                "linear-gradient(135deg, rgba(99,102,241,0.32) 0%, rgba(148,163,184,0.16) 55%, rgba(79,70,229,0.22) 100%)",
               filter: "blur(26px)",
               opacity: 0.5,
               zIndex: 0,
@@ -290,7 +299,7 @@ export default function HeroSection() {
               padding: "1px",
               borderRadius: "1.45rem",
               background:
-                "linear-gradient(135deg, rgba(203,239,108,0.38), rgba(255,255,255,0.1), rgba(255,255,255,0.16))",
+                "linear-gradient(135deg, rgba(255,255,255,0.24), rgba(255,255,255,0.08), rgba(165,180,252,0.22))",
             }}
           >
             <div
@@ -339,9 +348,9 @@ export default function HeroSection() {
                 >
                   <span
                     style={{
-                      color: "#CBEF6C",
-                      background: "rgba(203, 239, 108, 0.08)",
-                      border: "1px solid rgba(203, 239, 108, 0.26)",
+                      color: "rgba(245, 245, 247, 0.85)",
+                      background: "rgba(255, 255, 255, 0.06)",
+                      border: "1px solid rgba(255, 255, 255, 0.16)",
                       padding: "2px 8px",
                       borderRadius: 9999,
                     }}

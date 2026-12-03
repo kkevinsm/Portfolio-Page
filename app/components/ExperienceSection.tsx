@@ -138,7 +138,7 @@ export default function ExperienceSection() {
             className="font-condensed"
             style={{
               display: "inline-block",
-              color: "#CBEF6C",
+              color: "rgba(245, 245, 247, 0.55)",
               fontSize: "0.82rem",
               fontWeight: 700,
               letterSpacing: "0.14em",
@@ -157,7 +157,7 @@ export default function ExperienceSection() {
               lineHeight: 1.12,
             }}
           >
-            Professional <span style={{ color: "#CBEF6C" }}>Experience</span>
+            Professional <span style={{ color: "rgba(245, 245, 247, 0.55)" }}>Experience</span>
           </h2>
           <p
             style={{
@@ -186,7 +186,7 @@ export default function ExperienceSection() {
               width: 2,
               transform: "translateX(-50%)",
               background:
-                "linear-gradient(to bottom, rgba(203,239,108,0.45), rgba(255,255,255,0.14), rgba(255,255,255,0.03))",
+                "linear-gradient(to bottom, rgba(255,255,255,0.26), rgba(255,255,255,0.12), rgba(255,255,255,0.03))",
               borderRadius: 2,
               zIndex: 1,
             }}
@@ -223,8 +223,11 @@ export default function ExperienceSection() {
                           width: 12,
                           height: 12,
                           borderRadius: "50%",
-                          background: "#CBEF6C",
-                          boxShadow: "0 0 14px rgba(203,239,108,0.55)",
+                          background: idx === 0 ? "#CBEF6C" : "#F5F5F7",
+                          boxShadow:
+                            idx === 0
+                              ? "0 0 14px rgba(203,239,108,0.55)"
+                              : "0 0 10px rgba(255,255,255,0.28)",
                           border: "3px solid #101014",
                         }}
                       />
@@ -279,7 +282,7 @@ function ExperienceCard({ exp, idx }: { exp: (typeof experiences)[0]; idx: numbe
           position: "absolute",
           inset: "-5px",
           borderRadius: "1.45rem",
-          background: "radial-gradient(circle at 20% 0%, rgba(203, 239, 108, 0.12), transparent 70%)",
+          background: "radial-gradient(circle at 20% 0%, rgba(99, 102, 241, 0.16), transparent 70%)",
           filter: "blur(18px)",
           opacity: 0.55,
           pointerEvents: "none",
@@ -318,9 +321,9 @@ function ExperienceCard({ exp, idx }: { exp: (typeof experiences)[0]; idx: numbe
           <span
             className="font-condensed"
             style={{
-              color: "#CBEF6C",
-              background: "rgba(203, 239, 108, 0.08)",
-              border: "1px solid rgba(203, 239, 108, 0.24)",
+              color: exp.accentColor,
+              background: exp.accentBg,
+              border: `1px solid ${exp.accentBorder}`,
               fontSize: "0.85rem",
               fontWeight: 800,
               padding: "3px 10px",
@@ -421,9 +424,9 @@ function ExperienceMeta({ exp, align }: { exp: (typeof experiences)[0]; align: "
         style={{
           fontSize: "clamp(1.75rem, 3vw, 2.35rem)",
           fontWeight: 800,
-          color: "#CBEF6C",
+          color: "#FFFFFF",
           lineHeight: 1.05,
-          textShadow: "0 0 22px rgba(203, 239, 108, 0.2)",
+          textShadow: "0 0 20px rgba(255, 255, 255, 0.12)",
         }}
       >
         {exp.metric}

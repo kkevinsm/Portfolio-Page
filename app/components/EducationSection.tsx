@@ -108,7 +108,7 @@ export default function EducationSection() {
             className="font-condensed"
             style={{
               display: "inline-block",
-              color: "#CBEF6C",
+              color: "rgba(245, 245, 247, 0.55)",
               fontSize: "0.82rem",
               fontWeight: 700,
               letterSpacing: "0.14em",
@@ -127,7 +127,7 @@ export default function EducationSection() {
               lineHeight: 1.12,
             }}
           >
-            Education &amp; <span style={{ color: "#CBEF6C" }}>Research</span>
+            Education &amp; <span style={{ color: "rgba(245, 245, 247, 0.55)" }}>Research</span>
           </h2>
           <p
             style={{
@@ -250,7 +250,7 @@ export default function EducationSection() {
                       display: "inline-block",
                     }}
                   />
-                  <span style={{ color: "#CBEF6C", fontSize: "0.72rem", fontWeight: 600 }}>
+                  <span style={{ color: "rgba(245, 245, 247, 0.78)", fontSize: "0.72rem", fontWeight: 600 }}>
                     {education.status}
                   </span>
                 </div>
@@ -319,7 +319,7 @@ export default function EducationSection() {
                       style={{
                         fontSize: "2.85rem",
                         fontWeight: 800,
-                        color: "#CBEF6C",
+                        color: "#FFFFFF",
                         lineHeight: 1,
                       }}
                     >
@@ -346,7 +346,7 @@ export default function EducationSection() {
                       style={{
                         height: "100%",
                         borderRadius: 9999,
-                        background: "linear-gradient(90deg, rgba(203,239,108,0.55) 0%, #CBEF6C 100%)",
+                        background: "linear-gradient(90deg, rgba(255,255,255,0.65) 0%, #FFFFFF 100%)",
                       }}
                     />
                   </div>
@@ -382,7 +382,7 @@ export default function EducationSection() {
                       <span
                         className="font-condensed"
                         style={{
-                          color: "#CBEF6C",
+                          color: "rgba(245, 245, 247, 0.45)",
                           fontWeight: 700,
                           fontSize: "0.85rem",
                           lineHeight: 1.6,

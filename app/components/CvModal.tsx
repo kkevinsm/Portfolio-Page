@@ -79,16 +79,16 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
               <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", flexWrap: "wrap" }}>
                 <span
                   className="font-display"
-                  style={{ color: "#CBEF6C", fontWeight: 700, fontSize: "0.95rem", letterSpacing: "-0.01em" }}
+                  style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.95rem", letterSpacing: "-0.01em" }}
                 >
                   Curriculum Vitae: ATS Preview
                 </span>
                 <span
                   className="font-condensed"
                   style={{
-                    background: "rgba(203, 239, 108, 0.08)",
-                    border: "1px solid rgba(203, 239, 108, 0.32)",
-                    color: "#CBEF6C",
+                    background: "rgba(255, 255, 255, 0.06)",
+                    border: "1px solid rgba(255, 255, 255, 0.2)",
+                    color: "rgba(245, 245, 247, 0.8)",
                     fontSize: "0.7rem",
                     fontWeight: 700,
                     padding: "2px 10px",
@@ -105,8 +105,8 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                 aria-label="Close CV Modal"
                 style={{
                   background: "rgba(255, 255, 255, 0.05)",
-                  border: "1px solid rgba(203, 239, 108, 0.38)",
-                  color: "#CBEF6C",
+                  border: "1px solid rgba(255, 255, 255, 0.22)",
+                  color: "#F5F5F7",
                   width: "44px",
                   height: "44px",
                   borderRadius: "50%",
@@ -119,12 +119,12 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                   flexShrink: 0,
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "rgba(203, 239, 108, 0.14)";
-                  e.currentTarget.style.borderColor = "#CBEF6C";
+                  e.currentTarget.style.background = "rgba(255, 255, 255, 0.12)";
+                  e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.45)";
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.background = "rgba(255, 255, 255, 0.05)";
-                  e.currentTarget.style.borderColor = "rgba(203, 239, 108, 0.38)";
+                  e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.22)";
                 }}
               >
                 ✕
@@ -197,14 +197,14 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                 {/* ── SUMMARY ── */}
                 <div>
                   <p style={{ color: "rgba(245, 245, 247, 0.85)", fontSize: "0.85rem", lineHeight: 1.7, textAlign: "justify" }}>
-                    A highly motivated 2026 Automation Electrical Engineering graduate from Institut Teknologi Sepuluh Nopember (ITS) with a <strong style={{ color: "#CBEF6C" }}>GPA of 3.51</strong>, passionate about industrial automation, IoT Integration, and Technology Innovation. Complemented by strong capabilities in Full-Stack Web Development, and SDLC Workflows. Successfully developing various projects involving smart system, PLCs, SCADA, microcontrollers, and web applications. Experienced as a committee member and active participant in organizational activities. Adept at complex problem-solving, critical thinking, and collaborating in multidisciplinary teams to drive impactful technological innovations.
+                    A highly motivated 2026 Automation Electrical Engineering graduate from Institut Teknologi Sepuluh Nopember (ITS) with a <strong style={{ color: "#FFFFFF" }}>GPA of 3.51</strong>, passionate about industrial automation, IoT Integration, and Technology Innovation. Complemented by strong capabilities in Full-Stack Web Development, and SDLC Workflows. Successfully developing various projects involving smart system, PLCs, SCADA, microcontrollers, and web applications. Experienced as a committee member and active participant in organizational activities. Adept at complex problem-solving, critical thinking, and collaborating in multidisciplinary teams to drive impactful technological innovations.
                   </p>
                 </div>
 
                 {/* ── WORK EXPERIENCE ── */}
                 <div>
                   <div style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.12)", paddingBottom: "0.35rem", marginBottom: "1rem" }}>
-                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#CBEF6C", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#FFFFFF", letterSpacing: "0.06em", textTransform: "uppercase" }}>
                       WORK EXPERIENCE
                     </h2>
                   </div>
@@ -301,7 +301,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                 {/* ── EDUCATION LEVEL ── */}
                 <div>
                   <div style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.12)", paddingBottom: "0.35rem", marginBottom: "0.75rem" }}>
-                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#CBEF6C", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#FFFFFF", letterSpacing: "0.06em", textTransform: "uppercase" }}>
                       EDUCATION LEVEL
                     </h2>
                   </div>
@@ -309,7 +309,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                     <div>
                       <div style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.9rem" }}>Institut Teknologi Sepuluh Nopember</div>
                       <div style={{ color: "rgba(245, 245, 247, 0.75)", fontSize: "0.82rem", marginTop: 2 }}>
-                        Diploma 4 of Automation Electrical Engineering, <em style={{ color: "#CBEF6C" }}>GPA 3.51/4.00</em>
+                        Diploma 4 of Automation Electrical Engineering, <em style={{ color: "#FFFFFF" }}>GPA 3.51/4.00</em>
                       </div>
                     </div>
                     <span style={{ color: "rgba(245, 245, 247, 0.58)", fontSize: "0.8rem", fontWeight: 600 }}>July 2022 – Sep 2026</span>
@@ -319,7 +319,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                 {/* ── RESEARCH PROJECT ── */}
                 <div>
                   <div style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.12)", paddingBottom: "0.35rem", marginBottom: "1rem" }}>
-                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#CBEF6C", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#FFFFFF", letterSpacing: "0.06em", textTransform: "uppercase" }}>
                       RESEARCH PROJECT
                     </h2>
                   </div>
@@ -353,7 +353,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                 {/* ── ORGANISATION EXPERIENCES ── */}
                 <div>
                   <div style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.12)", paddingBottom: "0.35rem", marginBottom: "0.85rem" }}>
-                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#CBEF6C", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#FFFFFF", letterSpacing: "0.06em", textTransform: "uppercase" }}>
                       ORGANISATION EXPERIENCES
                     </h2>
                   </div>
@@ -386,7 +386,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                 {/* ── COMMITTEE/VOLUNTEER EXPERIENCE ── */}
                 <div>
                   <div style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.12)", paddingBottom: "0.35rem", marginBottom: "0.85rem" }}>
-                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#CBEF6C", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#FFFFFF", letterSpacing: "0.06em", textTransform: "uppercase" }}>
                       COMMITTEE/VOLUNTEER EXPERIENCE
                     </h2>
                   </div>
@@ -431,7 +431,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                 {/* ── SKILLS, ACHIEVEMENTS & OTHER EXPERIENCE ── */}
                 <div>
                   <div style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.12)", paddingBottom: "0.35rem", marginBottom: "0.85rem" }}>
-                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#CBEF6C", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                    <h2 className="font-display" style={{ fontSize: "0.95rem", fontWeight: 800, color: "#FFFFFF", letterSpacing: "0.06em", textTransform: "uppercase" }}>
                       SKILLS, ACHIEVEMENTS &amp; OTHER EXPERIENCE
                     </h2>
                   </div>
