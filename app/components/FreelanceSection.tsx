@@ -223,8 +223,8 @@ function TradingCard({ item }: { item: PortfolioItem }) {
   return (
     <TiltCard
       maxTilt={6}
-      holographic
-      glowColor={`${item.accentColor}40`}
+      showGlare={false}
+      holographic={false}
       style={{
         height: "100%",
         minHeight: "390px",
@@ -247,6 +247,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
           minHeight: "390px",
           perspective: "1200px",
           cursor: "pointer",
+          WebkitTapHighlightColor: "transparent",
         }}
       >
         <motion.div

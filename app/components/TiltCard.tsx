@@ -16,6 +16,7 @@ interface TiltCardProps {
   maxTilt?: number;
   scale?: number;
   glowColor?: string;
+  showGlare?: boolean;
   holographic?: boolean;
   perspective?: number;
   stiffness?: number;
@@ -30,6 +31,7 @@ export default function TiltCard({
   maxTilt = 5,
   scale = 1,
   glowColor = "rgba(165, 161, 245, 0.35)",
+  showGlare = true,
   holographic = false,
   perspective = 1000,
   stiffness = 180,
@@ -119,18 +121,20 @@ export default function TiltCard({
         className={className}
       >
         {/* Dynamic glare spotlight */}
-        <motion.div
-          style={{
-            position: "absolute",
-            inset: 0,
-            borderRadius: "inherit",
-            pointerEvents: "none",
-            zIndex: 10,
-            opacity: isHovered ? 1 : 0,
-            transition: "opacity 0.35s ease-out",
-            background: glareBackground,
-          }}
-        />
+        {showGlare && (
+          <motion.div
+            style={{
+              position: "absolute",
+              inset: 0,
+              borderRadius: "inherit",
+              pointerEvents: "none",
+              zIndex: 10,
+              opacity: isHovered ? 1 : 0,
+              transition: "opacity 0.35s ease-out",
+              background: glareBackground,
+            }}
+          />
+        )}
 
         {/* Optional Holographic Foil Sheen layer */}
         {holographic && (
