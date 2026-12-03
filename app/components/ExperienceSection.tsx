@@ -2,61 +2,49 @@
 
 import { motion } from "framer-motion";
 import TiltCard from "./TiltCard";
+import { useLanguage } from "../context/LanguageContext";
 
-const experiences = [
+const experienceStyles = [
   {
-    id: "exp-sharp",
-    index: "01",
-    company: "PT Sharp Electronics Indonesia",
-    location: "Karawang, West Java",
-    role: "Production Engineering Intern",
-    period: "Nov 2025 – Feb 2026",
-    yearBadge: "2025–2026",
-    duration: "4 Months",
-    type: "Internship & Thesis",
-    metric: "22 PLCs",
-    metricLabel: "Integrated over TCP/IP SLMP",
     accentColor: "#F49B8B",
     accentBg: "rgba(244, 155, 139, 0.12)",
     accentBorder: "rgba(244, 155, 139, 0.36)",
     tags: ["Deep Learning", "LSTM", "Node-RED", ".NET", "Mitsubishi PLC", "IIoT"],
-    description:
-      "Engineered industrial AI prediction systems and real-time production monitoring platforms across 22 factory PLCs and HMIs for PT Sharp Electronics Indonesia.",
-    highlights: [
-      "Developed a Quality Prediction System based on Auto Bellow Machine torque profiles using LSTM Autoencoders.",
-      "Built a Centralized Production Monitoring dashboard with Node-RED and .NET Framework for real-time visualization.",
-      "Integrated 22 PLCs & HMIs over TCP/IP SLMP protocol for continuous factory floor data acquisition.",
-      "Established IIoT data pipelines interfacing Mitsubishi FX-Series PLCs directly to modern web interfaces.",
-    ],
   },
   {
-    id: "exp-petrokimia",
-    index: "02",
-    company: "PT Petrokimia Gresik",
-    location: "Gresik, East Java",
-    role: "Instrumentation Maintenance Engineering Intern",
-    period: "May 2025 – Aug 2025",
-    yearBadge: "2025",
-    duration: "4 Months",
-    type: "Internship",
-    metric: "-15%",
-    metricLabel: "Estimated instrument downtime",
     accentColor: "#7CE8FF",
     accentBg: "rgba(124, 232, 255, 0.1)",
     accentBorder: "rgba(124, 232, 255, 0.34)",
     tags: ["DCS", "HMI", "Instrumentation", "PFD", "Control System", "Maintenance"],
-    description:
-      "Hands-on field instrumentation troubleshooting, DCS monitoring, and control system PFD design for strategic turbine retrofits at PT Petrokimia Gresik.",
-    highlights: [
-      "Monitored DCS and HMI process telemetry to analyze control loops and detect operational anomalies.",
-      "Supported field technicians with transmitter calibration, control valve troubleshooting, and preventive maintenance.",
-      "Designed control system architecture & Process Flow Diagrams (PFD) for a strategic steam turbine DCS retrofit.",
-      "Defined component integration specifications, reducing critical instrument downtime by an estimated 15%.",
-    ],
   },
 ];
 
+type ExperienceItem = {
+  id: string;
+  index: string;
+  company: string;
+  location: string;
+  role: string;
+  period: string;
+  yearBadge: string;
+  duration: string;
+  type: string;
+  metric: string;
+  metricLabel: string;
+  description: string;
+  highlights: readonly string[];
+  accentColor: string;
+  accentBg: string;
+  accentBorder: string;
+  tags: string[];
+};
+
 export default function ExperienceSection() {
+  const { t } = useLanguage();
+  const experiences: ExperienceItem[] = t.experience.items.map((item, idx) => ({
+    ...item,
+    ...experienceStyles[idx],
+  }));
   return (
     <section
       id="experience"
@@ -96,7 +84,7 @@ export default function ExperienceSection() {
               marginBottom: "0.65rem",
             }}
           >
-            Career Journey
+            {t.experience.eyebrow}
           </span>
           <h2
             className="font-display"
@@ -107,7 +95,7 @@ export default function ExperienceSection() {
               lineHeight: 1.12,
             }}
           >
-            Professional <span style={{ color: "#F49B8B" }}>Experience</span>
+            {t.experience.titleStart} <span style={{ color: "#F49B8B" }}>{t.experience.titleAccent}</span>
           </h2>
           <p
             style={{
@@ -119,7 +107,7 @@ export default function ExperienceSection() {
               marginRight: "auto",
             }}
           >
-            Industrial internship roles building automation, AI monitoring, and control system pipelines.
+            {t.experience.subtitle}
           </p>
         </motion.div>
 
@@ -156,7 +144,7 @@ export default function ExperienceSection() {
                     {/* Left Column */}
                     <div>
                       {isEven ? (
-                        <ExperienceCard exp={exp} idx={idx} />
+                        <ExperienceCard exp={exp} idx={idx} stackLabel={t.experience.stackDeployed} />
                       ) : (
                         <ExperienceMeta exp={exp} align="right" />
                       )}
@@ -185,7 +173,7 @@ export default function ExperienceSection() {
                       {isEven ? (
                         <ExperienceMeta exp={exp} align="left" />
                       ) : (
-                        <ExperienceCard exp={exp} idx={idx} />
+                        <ExperienceCard exp={exp} idx={idx} stackLabel={t.experience.stackDeployed} />
                       )}
                     </div>
                   </div>
@@ -200,7 +188,7 @@ export default function ExperienceSection() {
                       style={{ display: "flex", flexDirection: "column", gap: "1rem" }}
                     >
                       <ExperienceMeta exp={exp} align="left" />
-                      <ExperienceCard exp={exp} idx={idx} />
+                      <ExperienceCard exp={exp} idx={idx} stackLabel={t.experience.stackDeployed} />
                     </motion.div>
                   </div>
                 </div>
@@ -213,7 +201,15 @@ export default function ExperienceSection() {
   );
 }
 
-function ExperienceCard({ exp, idx }: { exp: (typeof experiences)[0]; idx: number }) {
+function ExperienceCard({
+  exp,
+  idx,
+  stackLabel,
+}: {
+  exp: ExperienceItem;
+  idx: number;
+  stackLabel: string;
+}) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 28, filter: "blur(12px)" }}
@@ -328,7 +324,7 @@ function ExperienceCard({ exp, idx }: { exp: (typeof experiences)[0]; idx: numbe
               marginBottom: 8,
             }}
           >
-            Stack Deployed
+            {stackLabel}
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
             {exp.tags.map((tag) => (
@@ -354,7 +350,7 @@ function ExperienceCard({ exp, idx }: { exp: (typeof experiences)[0]; idx: numbe
   );
 }
 
-function ExperienceMeta({ exp, align }: { exp: (typeof experiences)[0]; align: "left" | "right" }) {
+function ExperienceMeta({ exp, align }: { exp: ExperienceItem; align: "left" | "right" }) {
   const isRight = align === "right";
   return (
     <div

@@ -2,63 +2,38 @@
 
 import { motion } from "framer-motion";
 import TiltCard from "./TiltCard";
+import { useLanguage } from "../context/LanguageContext";
 
-const skillCategories = [
+const skillCategoryMeta = [
   {
     id: "industrial-automation",
     index: "01",
-    title: "Industrial Automation & Hardware",
     accent: "#F7C46C",
     accentBg: "rgba(247, 196, 108, 0.12)",
     accentBorder: "rgba(247, 196, 108, 0.34)",
-    skills: [
-      "PLC Programming",
-      "SCADA Systems",
-      "Automation & IoT (C/C++/C#)",
-      "Embedded Systems",
-      "3D Design (Autodesk Fusion)",
-      "Mitsubishi FX-Series",
-      "Node-RED",
-      "Sensors & Microcontrollers",
-    ],
   },
   {
     id: "web-software",
     index: "02",
-    title: "Web & Software Engineering",
     accent: "#CBEF6C",
     accentBg: "rgba(203, 239, 108, 0.12)",
     accentBorder: "rgba(203, 239, 108, 0.34)",
-    skills: [
-      "Frontend & Backend",
-      "HTML / CSS / JS",
-      "PHP & Laravel",
-      "ReactJS & Next.js",
-      "Python Programming",
-      "MySQL",
-      "TypeScript",
-      "Socket.IO",
-    ],
   },
   {
     id: "creative-tools",
     index: "03",
-    title: "Creative & Production Tools",
     accent: "#A5A1F5",
     accentBg: "rgba(165, 161, 245, 0.12)",
     accentBorder: "rgba(165, 161, 245, 0.34)",
-    skills: [
-      "Adobe Creative Software",
-      "Capcut",
-      "Canva Design",
-      "Videography & Video Editing",
-      "Microsoft Office",
-      "Google Workspace",
-    ],
   },
 ];
 
 export default function SkillsSection() {
+  const { t } = useLanguage();
+  const skillCategories = skillCategoryMeta.map((meta) => ({
+    ...meta,
+    ...t.skills.categories[meta.id],
+  }));
   return (
     <section
       id="skills"
@@ -97,7 +72,7 @@ export default function SkillsSection() {
               marginBottom: "0.65rem",
             }}
           >
-            Tech Stack &amp; Capabilities
+            {t.skills.eyebrow}
           </span>
           <h2
             className="font-display"
@@ -108,7 +83,7 @@ export default function SkillsSection() {
               lineHeight: 1.12,
             }}
           >
-            Skills &amp; <span style={{ color: "#F7C46C" }}>Technologies</span>
+            {t.skills.titleStart} <span style={{ color: "#F7C46C" }}>{t.skills.titleAccent}</span>
           </h2>
           <p
             style={{
@@ -120,7 +95,7 @@ export default function SkillsSection() {
               marginRight: "auto",
             }}
           >
-            Core engineering tools across factory floor automation, full-stack web apps, and visual production.
+            {t.skills.subtitle}
           </p>
         </motion.div>
 
@@ -183,7 +158,7 @@ export default function SkillsSection() {
                       textTransform: "uppercase",
                     }}
                   >
-                    {cat.skills.length} Skills
+                    {cat.skills.length} {t.skills.skillsCountSuffix}
                   </span>
                 </div>
 

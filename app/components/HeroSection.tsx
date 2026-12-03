@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import CvModal from "./CvModal";
+import { useLanguage } from "../context/LanguageContext";
 
 const codeLines = [
   { type: "comment", content: "# LSTM Autoencoder: Anomaly Detection" },
@@ -25,14 +26,10 @@ const codeLines = [
   { type: "indent2", content: "    optimizer.zero_grad(); loss.backward()" },
 ];
 
-const heroStats = [
-  { stat: "3+", label: "Years", sub: "Academic & Hands-on", accent: "#CBEF6C" },
-  { stat: "5+", label: "Projects", sub: "Systems & Web Built", accent: "#A5A1F5" },
-  { stat: "2", label: "Stints", sub: "Industry Internships", accent: "#F7C46C" },
-];
-
 export default function HeroSection() {
   const [isCvModalOpen, setIsCvModalOpen] = useState(false);
+  const { t } = useLanguage();
+  const heroStats = t.hero.stats;
 
   return (
     <section
@@ -99,7 +96,7 @@ export default function HeroSection() {
               textTransform: "uppercase",
             }}
           >
-            Hi, I am Kevin Safrisal Maulana
+            {t.hero.greeting}
           </p>
 
           {/* Headline — Bold Extended Display */}
@@ -113,9 +110,9 @@ export default function HeroSection() {
               letterSpacing: "-0.02em",
             }}
           >
-            Bridging{" "}
-            <span style={{ color: "#CBEF6C" }}>industrial</span>{" "}
-            automation with{" "}
+            {t.hero.headlineStart}{" "}
+            <span style={{ color: "#CBEF6C" }}>{t.hero.headlineIndustrial}</span>{" "}
+            {t.hero.headlineMid}{" "}
             <span
               style={{
                 backgroundImage: "linear-gradient(95deg, #A5A1F5 0%, #7CE8FF 52%, #CBEF6C 100%)",
@@ -124,9 +121,9 @@ export default function HeroSection() {
                 backgroundClip: "text",
               }}
             >
-              modern web
-            </span>{" "}
-            engineering.
+              {t.hero.headlineModernWeb}
+            </span>
+            {t.hero.headlineEnd.startsWith(".") ? t.hero.headlineEnd : ` ${t.hero.headlineEnd}`}
           </h1>
 
           {/* Sub-headline */}
@@ -138,8 +135,7 @@ export default function HeroSection() {
               maxWidth: "33rem",
             }}
           >
-            PLC programming meets responsive digital interfaces and data-driven
-            systems. Building intelligent solutions that bridge OT and IT worlds.
+            {t.hero.subheadline}
           </p>
 
           {/* CTA Buttons — Wrapped Solid Pill + Minimalist Outline Pill */}
@@ -161,7 +157,7 @@ export default function HeroSection() {
                 boxShadow: "0 10px 26px rgba(0, 0, 0, 0.4)",
               }}
             >
-              View Projects
+              {t.hero.viewProjects}
             </motion.a>
             <motion.button
               id="download-cv-btn"
@@ -183,7 +179,7 @@ export default function HeroSection() {
                 cursor: "pointer",
               }}
             >
-              View CV
+              {t.hero.viewCv}
             </motion.button>
           </div>
 

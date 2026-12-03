@@ -2,6 +2,8 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { motion } from "framer-motion";
+import { useLanguage } from "../context/LanguageContext";
+import { translations } from "../context/translations";
 
 const GITHUB_USERNAME = "kkevinsm";
 
@@ -53,40 +55,42 @@ const LANGUAGE_COLORS: Record<string, string> = {
   Shell: "#89e051",
 };
 
-function formatRelativeTime(isoDate: string): string {
+type GitHubTranslations = (typeof translations)["en"]["github"];
+
+function formatRelativeTime(isoDate: string, g: GitHubTranslations): string {
   const diffMs = Date.now() - new Date(isoDate).getTime();
   const mins = Math.max(1, Math.floor(diffMs / 60000));
-  if (mins < 60) return `${mins}m ago`;
+  if (mins < 60) return `${mins}${g.agoMinutes}`;
   const hours = Math.floor(mins / 60);
-  if (hours < 24) return `${hours}h ago`;
+  if (hours < 24) return `${hours}${g.agoHours}`;
   const days = Math.floor(hours / 24);
-  if (days < 30) return `${days}d ago`;
+  if (days < 30) return `${days}${g.agoDays}`;
   const months = Math.floor(days / 30);
-  return `${months}mo ago`;
+  return `${months}${g.agoMonths}`;
 }
 
-function formatEventAction(event: GitHubEvent): { verb: string; repoShort: string } {
+function formatEventAction(event: GitHubEvent, g: GitHubTranslations): { verb: string; repoShort: string } {
   const repoShort = event.repo.name.replace(`${GITHUB_USERNAME}/`, "");
   switch (event.type) {
     case "PushEvent":
-      return { verb: "pushed to", repoShort };
+      return { verb: g.events.pushedTo, repoShort };
     case "CreateEvent":
       return {
-        verb: event.payload?.ref_type === "branch" ? "created branch in" : "created",
+        verb: event.payload?.ref_type === "branch" ? g.events.createdBranchIn : g.events.created,
         repoShort,
       };
     case "WatchEvent":
-      return { verb: "starred", repoShort };
+      return { verb: g.events.starred, repoShort };
     case "PullRequestEvent":
-      return { verb: `${event.payload?.action || "updated"} PR in`, repoShort };
+      return { verb: `${event.payload?.action || g.events.updated} ${g.events.prSuffix}`, repoShort };
     case "IssuesEvent":
-      return { verb: `${event.payload?.action || "updated"} issue in`, repoShort };
+      return { verb: `${event.payload?.action || g.events.updated} ${g.events.issueSuffix}`, repoShort };
     case "ForkEvent":
-      return { verb: "forked", repoShort };
+      return { verb: g.events.forked, repoShort };
     case "ReleaseEvent":
-      return { verb: "released", repoShort };
+      return { verb: g.events.released, repoShort };
     default:
-      return { verb: "updated", repoShort };
+      return { verb: g.events.updated, repoShort };
   }
 }
 
@@ -106,6 +110,8 @@ function getLevelStyle(level: 0 | 1 | 2 | 3 | 4): React.CSSProperties {
 }
 
 export default function GitHubActivityView() {
+  const { t } = useLanguage();
+  const g = t.github as GitHubTranslations;
   const [user, setUser] = useState<GitHubUser | null>(null);
   const [weeks, setWeeks] = useState<ContributionDay[][]>([]);
   const [totalLast6Months, setTotalLast6Months] = useState<number>(0);
@@ -170,7 +176,7 @@ export default function GitHubActivityView() {
       setError(
         err instanceof Error
           ? err.message
-          : "Unable to load live GitHub activity right now."
+          : g.errorFallback
       );
     } finally {
       setLoading(false);
@@ -223,7 +229,7 @@ export default function GitHubActivityView() {
                 marginBottom: "0.5rem",
               }}
             >
-              Open Source &amp; Engineering Pulse
+              {g.eyebrow}
             </span>
             <h2
               className="font-display"
@@ -235,7 +241,7 @@ export default function GitHubActivityView() {
                 letterSpacing: "-0.03em",
               }}
             >
-              GitHub <span style={{ color: "#CBEF6C" }}>Activity</span>
+              {g.titleStart} <span style={{ color: "#CBEF6C" }}>{g.titleAccent}</span>
             </h2>
           </div>
 
@@ -255,8 +261,7 @@ export default function GitHubActivityView() {
                 maxWidth: "30rem",
               }}
             >
-              A live view of my public engineering work across repositories,
-              contributions, and recent GitHub activity.
+              {g.subtitle}
             </p>
             <a
               href={`https://github.com/${GITHUB_USERNAME}`}
@@ -298,7 +303,7 @@ export default function GitHubActivityView() {
           >
             <div>
               <div style={{ color: "#F49B8B", fontWeight: 700, fontSize: "0.92rem" }}>
-                Failed to load live GitHub data
+                {g.errorTitle}
               </div>
               <div style={{ color: "rgba(245, 245, 247, 0.72)", fontSize: "0.82rem", marginTop: 2 }}>
                 {error}
@@ -319,7 +324,7 @@ export default function GitHubActivityView() {
                 cursor: "pointer",
               }}
             >
-              Retry
+              {g.retry}
             </button>
           </div>
         )}
@@ -350,7 +355,7 @@ export default function GitHubActivityView() {
               {loading ? "..." : totalLast6Months.toLocaleString()}
             </div>
             <div style={{ color: "rgba(245, 245, 247, 0.62)", fontSize: "0.8rem", marginTop: 6 }}>
-              contributions in the last 6 months
+              {g.statContributions}
             </div>
           </div>
 
@@ -367,7 +372,7 @@ export default function GitHubActivityView() {
               {loading ? "..." : (user?.public_repos ?? 0)}
             </div>
             <div style={{ color: "rgba(245, 245, 247, 0.62)", fontSize: "0.8rem", marginTop: 6 }}>
-              public repositories
+              {g.statRepos}
             </div>
           </div>
 
@@ -384,7 +389,7 @@ export default function GitHubActivityView() {
               {loading ? "..." : (user?.followers ?? 0)}
             </div>
             <div style={{ color: "rgba(245, 245, 247, 0.62)", fontSize: "0.8rem", marginTop: 6 }}>
-              followers
+              {g.statFollowers}
             </div>
           </div>
         </motion.div>
@@ -423,7 +428,7 @@ export default function GitHubActivityView() {
                 textTransform: "uppercase",
               }}
             >
-              Contribution Matrix · Last 26 Weeks
+              {g.matrixHeader}
             </span>
             <span
               style={{
@@ -434,8 +439,8 @@ export default function GitHubActivityView() {
               }}
             >
               {hoveredDay
-                ? `${hoveredDay.count} contribution${hoveredDay.count === 1 ? "" : "s"} on ${hoveredDay.date}`
-                : "Tap or hover a square to inspect daily activity"}
+                ? `${hoveredDay.count} ${hoveredDay.count === 1 ? g.contributionSingular : g.contributionPlural} ${g.onDate} ${hoveredDay.date}`
+                : g.matrixPrompt}
             </span>
           </div>
 
@@ -450,7 +455,7 @@ export default function GitHubActivityView() {
                 fontSize: "0.85rem",
               }}
             >
-              Loading contribution matrix...
+              {g.matrixLoading}
             </div>
           ) : weeks.length === 0 ? (
             <div
@@ -463,7 +468,7 @@ export default function GitHubActivityView() {
                 fontSize: "0.85rem",
               }}
             >
-              No contribution data available.
+              {g.matrixEmpty}
             </div>
           ) : (
             <div style={{ overflowX: "auto", paddingBottom: "0.25rem" }}>
@@ -542,16 +547,16 @@ export default function GitHubActivityView() {
                 marginBottom: "1.25rem",
               }}
             >
-              Recently Updated
+              {g.recentlyUpdated}
             </div>
 
             {loading ? (
               <p style={{ color: "rgba(245, 245, 247, 0.62)", fontSize: "0.86rem" }}>
-                Loading repositories...
+                {g.loadingRepos}
               </p>
             ) : repos.length === 0 ? (
               <p style={{ color: "rgba(245, 245, 247, 0.62)", fontSize: "0.86rem" }}>
-                No public repositories found.
+                {g.noRepos}
               </p>
             ) : (
               <div className="github-repos-grid">
@@ -648,10 +653,10 @@ export default function GitHubActivityView() {
                             display: "inline-block",
                           }}
                         />
-                        {repo.language || "Code"}
+                        {repo.language || g.codeFallback}
                       </span>
                       <span style={{ color: "rgba(245, 245, 247, 0.55)", fontSize: "0.7rem" }}>
-                        {formatRelativeTime(repo.pushed_at)}
+                        {formatRelativeTime(repo.pushed_at, g)}
                       </span>
                     </div>
                   </motion.a>
@@ -682,21 +687,21 @@ export default function GitHubActivityView() {
                 marginBottom: "0.75rem",
               }}
             >
-              Recent Activity
+              {g.recentActivity}
             </div>
 
             {loading ? (
               <p style={{ color: "rgba(245, 245, 247, 0.62)", fontSize: "0.86rem", paddingTop: "0.5rem" }}>
-                Loading recent events...
+                {g.loadingEvents}
               </p>
             ) : events.length === 0 ? (
               <p style={{ color: "rgba(245, 245, 247, 0.62)", fontSize: "0.86rem", paddingTop: "0.5rem" }}>
-                No recent public activity found.
+                {g.noEvents}
               </p>
             ) : (
               <div style={{ display: "flex", flexDirection: "column" }}>
                 {events.map((ev) => {
-                  const { verb, repoShort } = formatEventAction(ev);
+                  const { verb, repoShort } = formatEventAction(ev, g);
                   return (
                     <motion.a
                       key={ev.id}
@@ -756,7 +761,7 @@ export default function GitHubActivityView() {
                             marginTop: 3,
                           }}
                         >
-                          {formatRelativeTime(ev.created_at)}
+                          {formatRelativeTime(ev.created_at, g)}
                         </div>
                       </div>
                     </motion.a>
