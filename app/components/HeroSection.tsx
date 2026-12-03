@@ -87,7 +87,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 28, filter: "blur(16px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          style={{ display: "flex", flexDirection: "column", gap: "1.75rem" }}
+          style={{ display: "flex", flexDirection: "column", gap: "1.35rem" }}
         >
           {/* Intro label */}
           <p
@@ -107,11 +107,11 @@ export default function HeroSection() {
           <h1
             className="font-display"
             style={{
-              fontSize: "clamp(2.35rem, 5vw, 3.85rem)",
+              fontSize: "clamp(1.85rem, 3.1vw, 2.65rem)",
               fontWeight: 800,
               color: "#F5F5F7",
-              lineHeight: 1.08,
-              letterSpacing: "-0.035em",
+              lineHeight: 1.15,
+              letterSpacing: "-0.025em",
             }}
           >
             Bridging{" "}
