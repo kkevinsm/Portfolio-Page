@@ -327,8 +327,9 @@ export default function GitHubActivityView() {
         {/* Top 3-Column Metrics Strip */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.08 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
           className="github-stats-grid"
           style={{
             borderTop: "1px solid rgba(255, 255, 255, 0.12)",
@@ -391,8 +392,9 @@ export default function GitHubActivityView() {
         {/* 26-Week Contribution Matrix Heatmap */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           style={{
             background: "#131317",
             border: "1px solid rgba(255, 255, 255, 0.11)",
@@ -513,8 +515,9 @@ export default function GitHubActivityView() {
         {/* Bottom 2-Column Split: Recently Updated (Left) + Recent Activity (Right) */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.2 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
           className="github-bottom-grid"
         >
           {/* Left Panel: Recently Updated Repositories */}
@@ -553,11 +556,13 @@ export default function GitHubActivityView() {
             ) : (
               <div className="github-repos-grid">
                 {repos.map((repo) => (
-                  <a
+                  <motion.a
                     key={repo.id}
                     href={repo.html_url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    whileHover={{ x: 4 }}
+                    transition={{ type: "spring", stiffness: 420, damping: 28 }}
                     style={{
                       display: "flex",
                       flexDirection: "column",
@@ -649,7 +654,7 @@ export default function GitHubActivityView() {
                         {formatRelativeTime(repo.pushed_at)}
                       </span>
                     </div>
-                  </a>
+                  </motion.a>
                 ))}
               </div>
             )}
@@ -693,11 +698,13 @@ export default function GitHubActivityView() {
                 {events.map((ev) => {
                   const { verb, repoShort } = formatEventAction(ev);
                   return (
-                    <a
+                    <motion.a
                       key={ev.id}
                       href={`https://github.com/${ev.repo.name}`}
                       target="_blank"
                       rel="noopener noreferrer"
+                      whileHover={{ x: 4 }}
+                      transition={{ type: "spring", stiffness: 420, damping: 28 }}
                       style={{
                         display: "flex",
                         alignItems: "flex-start",
@@ -752,7 +759,7 @@ export default function GitHubActivityView() {
                           {formatRelativeTime(ev.created_at)}
                         </div>
                       </div>
-                    </a>
+                    </motion.a>
                   );
                 })}
               </div>

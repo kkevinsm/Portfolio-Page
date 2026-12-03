@@ -1,4 +1,5 @@
 import Navbar from "./components/Navbar";
+import MotionProvider from "./components/MotionProvider";
 import HeroSection from "./components/HeroSection";
 import EducationSection from "./components/EducationSection";
 import ExperienceSection from "./components/ExperienceSection";
@@ -10,25 +11,27 @@ import Footer from "./components/Footer";
 
 export default function Home() {
   return (
-    <main
-      style={{
-        minHeight: "100vh",
-        position: "relative",
-        backgroundColor: "#121212",
-      }}
-    >
-      {/* Tactile film grain overlay across the entire canvas */}
-      <div className="film-grain-overlay" aria-hidden="true" />
+    <MotionProvider>
+      <main
+        style={{
+          minHeight: "100vh",
+          position: "relative",
+          backgroundColor: "#121212",
+        }}
+      >
+        {/* Tactile film grain overlay across the entire canvas */}
+        <div className="film-grain-overlay" aria-hidden="true" />
 
-      <Navbar />
-      <HeroSection />
-      <EducationSection />
-      <ExperienceSection />
-      <FreelanceSection />
-      <SkillsSection />
-      <GitHubActivityView />
-      <ContactSection />
-      <Footer />
-    </main>
+        <Navbar />
+        <HeroSection />
+        <EducationSection />
+        <ExperienceSection />
+        <FreelanceSection />
+        <SkillsSection />
+        <GitHubActivityView />
+        <ContactSection />
+        <Footer />
+      </main>
+    </MotionProvider>
   );
 }

@@ -203,8 +203,10 @@ export default function SkillsSection() {
                 {/* Editorial Divider List */}
                 <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
                   {cat.skills.map((skill, sIdx) => (
-                    <div
+                    <motion.div
                       key={skill}
+                      whileHover={{ x: 4 }}
+                      transition={{ type: "spring", stiffness: 420, damping: 28 }}
                       style={{
                         display: "flex",
                         alignItems: "center",
@@ -246,7 +248,7 @@ export default function SkillsSection() {
                           flexShrink: 0,
                         }}
                       />
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
               </TiltCard>

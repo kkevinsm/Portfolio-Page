@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { motion, AnimatePresence, animate } from "framer-motion";
+import { motion, AnimatePresence, animate, useScroll, useSpring } from "framer-motion";
 
 const navLinks = [
   { label: "Education", href: "#education", accent: "#A5A1F5", isRoute: false },
@@ -21,6 +21,14 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
+  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
+
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -31,7 +39,7 @@ export default function Navbar() {
         return;
       }
 
-      const scrollOffset = window.scrollY + 180;
+      const scrollOffset = window.scrollY + 220;
       let current = "";
       for (const link of navLinks) {
         if (link.isRoute) continue;
@@ -91,10 +99,12 @@ export default function Navbar() {
     }
 
     if (href === "#" || href === "#overview") {
+      setActiveSection("");
       smoothScrollTo(0);
       return;
     }
 
+    setActiveSection(href);
     const id = href.replace("#", "");
     const target = document.getElementById(id);
     if (target) {
@@ -104,316 +114,390 @@ export default function Navbar() {
   };
 
   return (
-    <header
-      style={{
-        position: "fixed",
-        top: "1.25rem",
-        left: 0,
-        right: 0,
-        zIndex: 50,
-        display: "flex",
-        justifyContent: "center",
-        pointerEvents: "none",
-        paddingLeft: "1rem",
-        paddingRight: "1rem",
-      }}
-    >
-      <motion.nav
-        initial={{ y: -50, opacity: 0, filter: "blur(12px)" }}
-        animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+    <>
+      {/* Subtle Top Spectral Scroll Progress Indicator */}
+      <motion.div
+        aria-hidden="true"
         style={{
-          pointerEvents: "auto",
-          width: "100%",
-          maxWidth: "900px",
-          borderRadius: mobileOpen && isMobile ? "1.5rem" : "9999px",
-          background: scrolled
-            ? "rgba(16, 16, 20, 0.88)"
-            : "rgba(20, 20, 24, 0.74)",
-          backdropFilter: "blur(20px)",
-          WebkitBackdropFilter: "blur(20px)",
-          border: scrolled
-            ? "1px solid rgba(255, 255, 255, 0.16)"
-            : "1px solid rgba(255, 255, 255, 0.11)",
-          boxShadow: scrolled
-            ? "0 20px 44px -12px rgba(0,0,0,0.75), 0 0 26px -6px rgba(165,161,245,0.28), 0 0 18px -8px rgba(203,239,108,0.22), inset 0 1px 0 rgba(255,255,255,0.14)"
-            : "0 14px 32px -8px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.12)",
-          transition: "all 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
-          padding: "0.55rem 1.15rem",
+          position: "fixed",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 2,
+          zIndex: 60,
+          transformOrigin: "0% 50%",
+          scaleX: smoothProgress,
+          background:
+            "linear-gradient(90deg, #A5A1F5 0%, #7CE8FF 45%, #CBEF6C 100%)",
+          pointerEvents: "none",
+        }}
+      />
+
+      <header
+        style={{
+          position: "fixed",
+          top: "1.25rem",
+          left: 0,
+          right: 0,
+          zIndex: 50,
+          display: "flex",
+          justifyContent: "center",
+          pointerEvents: "none",
+          paddingLeft: "1rem",
+          paddingRight: "1rem",
         }}
       >
-        <div
+        <motion.nav
+          initial={{ y: -36, opacity: 0, filter: "blur(10px)" }}
+          animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
+            pointerEvents: "auto",
             width: "100%",
+            maxWidth: "900px",
+            borderRadius: mobileOpen && isMobile ? "1.5rem" : "9999px",
+            background: scrolled
+              ? "rgba(16, 16, 20, 0.88)"
+              : "rgba(20, 20, 24, 0.74)",
+            backdropFilter: "blur(20px)",
+            WebkitBackdropFilter: "blur(20px)",
+            border: scrolled
+              ? "1px solid rgba(255, 255, 255, 0.16)"
+              : "1px solid rgba(255, 255, 255, 0.11)",
+            boxShadow: scrolled
+              ? "0 20px 44px -12px rgba(0,0,0,0.75), 0 0 26px -6px rgba(165,161,245,0.28), 0 0 18px -8px rgba(203,239,108,0.22), inset 0 1px 0 rgba(255,255,255,0.14)"
+              : "0 14px 32px -8px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.12)",
+            transition:
+              "background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, border-radius 0.3s ease",
+            padding: "0.55rem 1.15rem",
           }}
         >
-          {/* Logo */}
-          <motion.a
-            href={isHome ? "#overview" : "/"}
-            onClick={(e) => handleNavClick(e, "#overview", false)}
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
+          <div
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "0.55rem",
-              textDecoration: "none",
-              minWidth: 0,
+              justifyContent: "space-between",
+              width: "100%",
+              gap: "0.75rem",
             }}
           >
-            <div
+            {/* Logo */}
+            <motion.a
+              href={isHome ? "#overview" : "/"}
+              onClick={(e) => handleNavClick(e, "#overview", false)}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: "spring", stiffness: 400, damping: 24 }}
               style={{
-                width: 34,
-                height: 34,
-                borderRadius: "50%",
-                padding: 2,
-                background:
-                  "conic-gradient(from 140deg, #CBEF6C, #7CE8FF, #A5A1F5, #F49B8B, #CBEF6C)",
                 display: "flex",
                 alignItems: "center",
-                justifyContent: "center",
-                boxShadow: "0 0 16px rgba(165, 161, 245, 0.32)",
+                gap: "0.55rem",
+                textDecoration: "none",
+                minWidth: 0,
               }}
             >
               <div
+                style={{
+                  width: 34,
+                  height: 34,
+                  borderRadius: "50%",
+                  padding: 2,
+                  background:
+                    "conic-gradient(from 140deg, #CBEF6C, #7CE8FF, #A5A1F5, #F49B8B, #CBEF6C)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexShrink: 0,
+                  boxShadow: "0 0 16px rgba(165, 161, 245, 0.32)",
+                }}
+              >
+                <div
+                  className="font-display"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    borderRadius: "50%",
+                    background: "#121215",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "#CBEF6C",
+                    fontWeight: 800,
+                    fontSize: "0.85rem",
+                  }}
+                >
+                  K
+                </div>
+              </div>
+              <span
                 className="font-display"
                 style={{
-                  width: "100%",
-                  height: "100%",
-                  borderRadius: "50%",
-                  background: "#121215",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "#CBEF6C",
-                  fontWeight: 800,
-                  fontSize: "0.85rem",
-                }}
-              >
-                K
-              </div>
-            </div>
-            <span
-              className="font-display"
-              style={{
-                color: "#F5F5F7",
-                fontWeight: 700,
-                fontSize: "clamp(0.84rem, 3.2vw, 0.95rem)",
-                letterSpacing: "-0.02em",
-                whiteSpace: "nowrap",
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-              }}
-            >
-              Kevin Safrisal <span style={{ color: "#CBEF6C" }}>Maulana</span>
-            </span>
-          </motion.a>
-
-          {/* Center Nav Links (Desktop) */}
-          {!isMobile && (
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "0.3rem",
-                background: "rgba(255, 255, 255, 0.04)",
-                padding: "4px 6px",
-                borderRadius: 9999,
-                border: "1px solid rgba(255, 255, 255, 0.08)",
-              }}
-            >
-              {navLinks.map((link) => {
-                const isActive = activeSection === link.href;
-                const resolvedHref = !link.isRoute && !isHome ? `/${link.href}` : link.href;
-                return (
-                  <motion.a
-                    key={link.href}
-                    href={resolvedHref}
-                    onClick={(e) => handleNavClick(e, link.href, link.isRoute)}
-                    whileHover={{ color: link.accent }}
-                    style={{
-                      color: isActive ? link.accent : "rgba(245, 245, 247, 0.72)",
-                      textDecoration: "none",
-                      fontSize: "0.82rem",
-                      fontWeight: isActive ? 600 : 500,
-                      padding: "5px 13px",
-                      borderRadius: 9999,
-                      background: isActive
-                        ? "rgba(255, 255, 255, 0.08)"
-                        : "transparent",
-                      border: isActive
-                        ? `1px solid ${link.accent}55`
-                        : "1px solid transparent",
-                      transition: "all 0.2s ease",
-                    }}
-                  >
-                    {link.label}
-                  </motion.a>
-                );
-              })}
-            </div>
-          )}
-
-          {/* Right Side: Contact Button or Mobile Toggle */}
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexShrink: 0 }}>
-            {!isMobile && (
-              <motion.a
-                href={isHome ? "#contact" : "/#contact"}
-                id="hire-me-btn"
-                onClick={(e) => handleNavClick(e, "#contact", false)}
-                whileHover={{
-                  scale: 1.04,
-                  boxShadow: "0 0 24px rgba(203, 239, 108, 0.55)",
-                }}
-                whileTap={{ scale: 0.96 }}
-                style={{
-                  background: "#CBEF6C",
-                  color: "#121212",
-                  fontSize: "0.8rem",
+                  color: "#F5F5F7",
                   fontWeight: 700,
-                  padding: "8px 20px",
-                  borderRadius: 9999,
-                  textDecoration: "none",
+                  fontSize: "clamp(0.84rem, 3.2vw, 0.95rem)",
+                  letterSpacing: "-0.02em",
                   whiteSpace: "nowrap",
-                  display: "inline-block",
-                  border: "1px solid rgba(203, 239, 108, 0.6)",
-                  boxShadow: "0 4px 16px rgba(0, 0, 0, 0.35)",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
                 }}
               >
-                Contact Me
-              </motion.a>
-            )}
+                Kevin Safrisal <span style={{ color: "#CBEF6C" }}>Maulana</span>
+              </span>
+            </motion.a>
 
-            {isMobile && (
-              <button
-                id="mobile-menu-toggle"
-                onClick={() => setMobileOpen(!mobileOpen)}
-                aria-label="Toggle mobile menu"
+            {/* Center Nav Links (Desktop) with Sliding Spring Pill */}
+            {!isMobile && (
+              <div
+                onMouseLeave={() => setHoveredHref(null)}
                 style={{
-                  background: "rgba(255, 255, 255, 0.04)",
-                  border: "1px solid rgba(203, 239, 108, 0.45)",
-                  borderRadius: 9999,
-                  cursor: "pointer",
-                  width: 44,
-                  height: 44,
                   display: "flex",
                   alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <div style={{ display: "flex", flexDirection: "column", gap: 4, width: 16 }}>
-                  {[0, 1, 2].map((i) => (
-                    <motion.span
-                      key={i}
-                      animate={{
-                        rotate: mobileOpen && i === 0 ? 45 : mobileOpen && i === 2 ? -45 : 0,
-                        y: mobileOpen && i === 0 ? 6 : mobileOpen && i === 2 ? -6 : 0,
-                        opacity: mobileOpen && i === 1 ? 0 : 1,
-                      }}
-                      transition={{ duration: 0.2 }}
-                      style={{
-                        display: "block",
-                        height: 2,
-                        background: "#CBEF6C",
-                        borderRadius: 2,
-                      }}
-                    />
-                  ))}
-                </div>
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Mobile Dropdown */}
-        <AnimatePresence>
-          {mobileOpen && isMobile && (
-            <motion.div
-              initial={{ opacity: 0, height: 0, filter: "blur(10px)" }}
-              animate={{ opacity: 1, height: "auto", filter: "blur(0px)" }}
-              exit={{ opacity: 0, height: 0, filter: "blur(10px)" }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
-              style={{
-                overflow: "hidden",
-                borderTop: "1px solid rgba(255, 255, 255, 0.1)",
-                marginTop: "0.7rem",
-                paddingTop: "0.6rem",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "0.4rem",
-                  paddingBottom: "0.45rem",
+                  gap: "0.2rem",
+                  background: "rgba(255, 255, 255, 0.04)",
+                  padding: "4px 6px",
+                  borderRadius: 9999,
+                  border: "1px solid rgba(255, 255, 255, 0.08)",
+                  position: "relative",
                 }}
               >
                 {navLinks.map((link) => {
                   const isActive = activeSection === link.href;
+                  const isHovered = hoveredHref === link.href;
                   const resolvedHref = !link.isRoute && !isHome ? `/${link.href}` : link.href;
                   return (
                     <a
                       key={link.href}
                       href={resolvedHref}
-                      onClick={(e) =>
-                        handleNavClick(
-                          e as React.MouseEvent<HTMLAnchorElement>,
-                          link.href,
-                          link.isRoute
-                        )
-                      }
+                      onClick={(e) => handleNavClick(e, link.href, link.isRoute)}
+                      onMouseEnter={() => setHoveredHref(link.href)}
                       style={{
-                        color: isActive ? link.accent : "rgba(245, 245, 247, 0.85)",
+                        position: "relative",
+                        color: isActive
+                          ? link.accent
+                          : isHovered
+                          ? "#F5F5F7"
+                          : "rgba(245, 245, 247, 0.72)",
                         textDecoration: "none",
-                        fontSize: "0.92rem",
+                        fontSize: "0.82rem",
                         fontWeight: isActive ? 600 : 500,
-                        padding: "0.75rem 0.9rem",
-                        minHeight: 44,
-                        display: "flex",
-                        alignItems: "center",
-                        borderRadius: "0.85rem",
-                        background: isActive
-                          ? "rgba(255, 255, 255, 0.08)"
-                          : "rgba(255, 255, 255, 0.03)",
-                        border: isActive
-                          ? `1px solid ${link.accent}44`
-                          : "1px solid rgba(255, 255, 255, 0.06)",
-                        transition: "background 0.2s",
+                        padding: "6px 14px",
+                        borderRadius: 9999,
+                        transition: "color 0.2s ease",
+                        zIndex: 1,
                       }}
                     >
+                      {/* Smooth sliding hover pill */}
+                      {isHovered && !isActive && (
+                        <motion.span
+                          layoutId="navbar-hover-pill"
+                          transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                          style={{
+                            position: "absolute",
+                            inset: 0,
+                            borderRadius: 9999,
+                            background: "rgba(255, 255, 255, 0.06)",
+                            zIndex: -1,
+                          }}
+                        />
+                      )}
+
+                      {/* Smooth sliding active section pill */}
+                      {isActive && (
+                        <motion.span
+                          layoutId="navbar-active-pill"
+                          transition={{
+                            type: "spring",
+                            stiffness: 360,
+                            damping: 30,
+                            mass: 0.75,
+                          }}
+                          style={{
+                            position: "absolute",
+                            inset: 0,
+                            borderRadius: 9999,
+                            background: `${link.accent}1A`,
+                            border: `1px solid ${link.accent}66`,
+                            boxShadow: `0 0 18px -4px ${link.accent}44`,
+                            zIndex: -1,
+                          }}
+                        />
+                      )}
+
                       {link.label}
                     </a>
                   );
                 })}
-                <a
+              </div>
+            )}
+
+            {/* Right Side: Contact Button or Mobile Toggle */}
+            <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexShrink: 0 }}>
+              {!isMobile && (
+                <motion.a
                   href={isHome ? "#contact" : "/#contact"}
-                  onClick={(e) =>
-                    handleNavClick(e as React.MouseEvent<HTMLAnchorElement>, "#contact", false)
-                  }
+                  id="hire-me-btn"
+                  onClick={(e) => handleNavClick(e, "#contact", false)}
+                  whileHover={{
+                    scale: 1.05,
+                    boxShadow: "0 0 24px rgba(203, 239, 108, 0.55)",
+                  }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ type: "spring", stiffness: 420, damping: 24 }}
                   style={{
                     background: "#CBEF6C",
                     color: "#121212",
-                    textDecoration: "none",
-                    fontSize: "0.875rem",
+                    fontSize: "0.8rem",
                     fontWeight: 700,
-                    padding: "0.75rem",
+                    padding: "8px 20px",
                     borderRadius: 9999,
-                    textAlign: "center",
-                    marginTop: "0.45rem",
-                    display: "block",
-                    boxShadow: "0 4px 16px rgba(203, 239, 108, 0.25)",
+                    textDecoration: "none",
+                    whiteSpace: "nowrap",
+                    display: "inline-block",
+                    border: "1px solid rgba(203, 239, 108, 0.6)",
+                    boxShadow: "0 4px 16px rgba(0, 0, 0, 0.35)",
                   }}
                 >
                   Contact Me
-                </a>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.nav>
-    </header>
+                </motion.a>
+              )}
+
+              {isMobile && (
+                <motion.button
+                  id="mobile-menu-toggle"
+                  type="button"
+                  onClick={() => setMobileOpen(!mobileOpen)}
+                  aria-label="Toggle mobile menu"
+                  aria-expanded={mobileOpen}
+                  whileTap={{ scale: 0.92 }}
+                  style={{
+                    background: "rgba(255, 255, 255, 0.04)",
+                    border: "1px solid rgba(203, 239, 108, 0.45)",
+                    borderRadius: 9999,
+                    cursor: "pointer",
+                    width: 44,
+                    height: 44,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <div style={{ display: "flex", flexDirection: "column", gap: 4, width: 16 }}>
+                    {[0, 1, 2].map((i) => (
+                      <motion.span
+                        key={i}
+                        animate={{
+                          rotate: mobileOpen && i === 0 ? 45 : mobileOpen && i === 2 ? -45 : 0,
+                          y: mobileOpen && i === 0 ? 6 : mobileOpen && i === 2 ? -6 : 0,
+                          opacity: mobileOpen && i === 1 ? 0 : 1,
+                        }}
+                        transition={{ type: "spring", stiffness: 380, damping: 26 }}
+                        style={{
+                          display: "block",
+                          height: 2,
+                          background: "#CBEF6C",
+                          borderRadius: 2,
+                        }}
+                      />
+                    ))}
+                  </div>
+                </motion.button>
+              )}
+            </div>
+          </div>
+
+          {/* Mobile Dropdown */}
+          <AnimatePresence>
+            {mobileOpen && isMobile && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                style={{
+                  overflow: "hidden",
+                  borderTop: "1px solid rgba(255, 255, 255, 0.1)",
+                  marginTop: "0.7rem",
+                  paddingTop: "0.6rem",
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "0.4rem",
+                    paddingBottom: "0.45rem",
+                  }}
+                >
+                  {navLinks.map((link, idx) => {
+                    const isActive = activeSection === link.href;
+                    const resolvedHref = !link.isRoute && !isHome ? `/${link.href}` : link.href;
+                    return (
+                      <motion.a
+                        key={link.href}
+                        href={resolvedHref}
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: idx * 0.04, duration: 0.25 }}
+                        onClick={(e) =>
+                          handleNavClick(
+                            e as React.MouseEvent<HTMLAnchorElement>,
+                            link.href,
+                            link.isRoute
+                          )
+                        }
+                        style={{
+                          color: isActive ? link.accent : "rgba(245, 245, 247, 0.85)",
+                          textDecoration: "none",
+                          fontSize: "0.92rem",
+                          fontWeight: isActive ? 600 : 500,
+                          padding: "0.75rem 0.9rem",
+                          minHeight: 44,
+                          display: "flex",
+                          alignItems: "center",
+                          borderRadius: "0.85rem",
+                          background: isActive
+                            ? `${link.accent}18`
+                            : "rgba(255, 255, 255, 0.03)",
+                          border: isActive
+                            ? `1px solid ${link.accent}55`
+                            : "1px solid rgba(255, 255, 255, 0.06)",
+                          transition: "background 0.2s",
+                        }}
+                      >
+                        {link.label}
+                      </motion.a>
+                    );
+                  })}
+                  <a
+                    href={isHome ? "#contact" : "/#contact"}
+                    onClick={(e) =>
+                      handleNavClick(e as React.MouseEvent<HTMLAnchorElement>, "#contact", false)
+                    }
+                    style={{
+                      background: "#CBEF6C",
+                      color: "#121212",
+                      textDecoration: "none",
+                      fontSize: "0.875rem",
+                      fontWeight: 700,
+                      padding: "0.75rem",
+                      minHeight: 44,
+                      borderRadius: 9999,
+                      textAlign: "center",
+                      marginTop: "0.45rem",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      boxShadow: "0 4px 16px rgba(203, 239, 108, 0.25)",
+                    }}
+                  >
+                    Contact Me
+                  </a>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.nav>
+      </header>
+    </>
   );
 }

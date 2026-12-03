@@ -225,8 +225,10 @@ export default function ContactSection() {
                 whileHover={{
                   borderColor: "#CBEF6C",
                   backgroundColor: "rgba(203, 239, 108, 0.06)",
-                  x: 3,
+                  x: 5,
                 }}
+                whileTap={{ scale: 0.99 }}
+                transition={{ type: "spring", stiffness: 380, damping: 26 }}
                 style={{
                   display: "flex",
                   alignItems: "center",

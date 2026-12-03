@@ -304,7 +304,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
       >
         <motion.div
           animate={{ rotateY: flipped ? 180 : 0 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ type: "spring", stiffness: 260, damping: 24, mass: 0.85 }}
           style={{
             position: "relative",
             width: "100%",

@@ -382,6 +382,33 @@ select:focus-visible,
   outline-offset: 3px;
 }
 
+/* Smooth ambient aura drift for Hero orbs */
+@keyframes auraDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-18px, 16px, 0) scale(1.06);
+  }
+}
+
+@keyframes auraDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(20px, -14px, 0) scale(1.05);
+  }
+}
+
+.aura-orb-a {
+  animation: auraDriftA 14s ease-in-out infinite;
+}
+
+.aura-orb-b {
+  animation: auraDriftB 16s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;

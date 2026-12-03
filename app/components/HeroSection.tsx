@@ -48,6 +48,7 @@ export default function HeroSection() {
       {/* Thermal / Spectral Aura Ring & Orbs */}
       <div style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" }}>
         <div
+          className="aura-orb-a"
           style={{
             position: "absolute",
             top: "-10rem",
@@ -61,6 +62,7 @@ export default function HeroSection() {
           }}
         />
         <div
+          className="aura-orb-b"
           style={{
             position: "absolute",
             bottom: "-10rem",
