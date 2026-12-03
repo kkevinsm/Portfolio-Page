@@ -2,106 +2,159 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import TiltCard from "./TiltCard";
 
-const portfolioItems = [
+interface PortfolioItem {
+  id: string;
+  serial: string;
+  editionLabel: string;
+  title: string;
+  url: string;
+  href: string | null;
+  type: string;
+  category: string;
+  primaryStack: string;
+  delivery: string;
+  year: string;
+  description: string;
+  tags: string[];
+  accentColor: string;
+  frontGradient: string;
+  backGradient: string;
+  spineGradient: string;
+  screenshot: string | null;
+  screenshotAlt: string;
+  status: string;
+}
+
+const portfolioItems: PortfolioItem[] = [
   {
     id: "fl-safari",
-    serial: "#01",
+    serial: "01",
+    editionLabel: "1ST CLIENT PROJECT",
     title: "Safari Karya Maju",
     url: "safarikaryamaju.id",
     href: "https://safarikaryamaju.id",
     type: "Company Profile",
     category: "Business Website",
+    primaryStack: "Web / SEO",
+    delivery: "BPJ Vendor",
+    year: "2025",
     description:
-      "Company profile website built for Safari Karya Maju, presenting their services, portfolio, and brand identity to clients online.",
+      "Company profile website built for Safari Karya Maju, presenting their services, portfolio, and brand identity online.",
     tags: ["Company Profile", "Responsive", "SEO"],
     accentColor: "#7CE8FF",
-    accentBg: "rgba(124, 232, 255, 0.12)",
-    accentBorder: "rgba(124, 232, 255, 0.34)",
-    foilGradient:
-      "linear-gradient(155deg, rgba(124,232,255,0.22) 0%, rgba(165,161,245,0.22) 48%, rgba(20,20,26,0.96) 100%)",
+    frontGradient:
+      "linear-gradient(145deg, #f3d285 0%, #99b8f7 28%, #544cc9 68%, #6379d8 88%, #a9df9e 100%)",
+    backGradient:
+      "linear-gradient(215deg, #7485df 0%, #4b43b8 46%, #4c42b6 76%, #667bd8 100%)",
+    spineGradient:
+      "linear-gradient(180deg, rgba(226,245,255,0.68) 0%, rgba(162,155,245,0.52) 55%, rgba(186,232,148,0.65) 100%)",
     screenshot: "/images/freelance/skm.png",
     screenshotAlt: "Safarikaryamaju.id website screenshot",
     status: "Live",
   },
   {
     id: "fl-rekaruang",
-    serial: "#02",
+    serial: "02",
+    editionLabel: "2ND CLIENT PROJECT",
     title: "Reka Ruang",
     url: "rekaruang.space",
     href: "https://rekaruang.space",
-    type: "Interior Design Platform",
+    type: "Interior Platform",
     category: "Service Platform",
+    primaryStack: "Next.js / UI",
+    delivery: "BPJ Vendor",
+    year: "2025",
     description:
-      "Service platform for an interior design studio, featuring a portfolio gallery, service catalog, and inquiry system.",
+      "Service platform for an interior design studio, featuring a portfolio gallery, service catalog, and client inquiry system.",
     tags: ["Interior Design", "Portfolio Gallery", "Service Catalog"],
-    accentColor: "#A5A1F5",
-    accentBg: "rgba(165, 161, 245, 0.14)",
-    accentBorder: "rgba(165, 161, 245, 0.36)",
-    foilGradient:
-      "linear-gradient(155deg, rgba(244,155,139,0.22) 0%, rgba(165,161,245,0.24) 48%, rgba(20,20,26,0.96) 100%)",
+    accentColor: "#F49B8B",
+    frontGradient:
+      "linear-gradient(145deg, #f5b699 0%, #d48fe6 32%, #5e44bd 70%, #4d67c7 88%, #8ce0db 100%)",
+    backGradient:
+      "linear-gradient(215deg, #986ed8 0%, #583eb5 48%, #4747a8 78%, #6e8ad8 100%)",
+    spineGradient:
+      "linear-gradient(180deg, rgba(255,220,208,0.68) 0%, rgba(190,152,245,0.5) 55%, rgba(154,230,242,0.62) 100%)",
     screenshot: "/images/freelance/rekaruang.png",
     screenshotAlt: "Rekaruang.space website screenshot",
     status: "Live",
   },
   {
     id: "fl-sharp",
-    serial: "#03",
-    title: "Centralized Production Monitoring",
-    url: "PT Sharp Electronics Indonesia",
+    serial: "03",
+    editionLabel: "3RD INDUSTRIAL APP",
+    title: "Production Monitoring",
+    url: "PT Sharp Electronics ID",
     href: null,
     type: "Industrial Dashboard",
     category: "Internal System",
+    primaryStack: "Node-RED / .NET",
+    delivery: "22 PLCs + HMIs",
+    year: "2026",
     description:
-      "Full-stack centralized production monitoring dashboard for PT Sharp Electronics Indonesia's factory floor, built with Node-RED and .NET Framework for 22 PLCs and HMIs.",
+      "Centralized production monitoring dashboard for PT Sharp Electronics Indonesia's factory floor across 22 PLCs and HMIs.",
     tags: ["Node-RED", ".NET Framework", "Real-time", "PLC", "IIoT"],
     accentColor: "#F7C46C",
-    accentBg: "rgba(247, 196, 108, 0.14)",
-    accentBorder: "rgba(247, 196, 108, 0.36)",
-    foilGradient:
-      "linear-gradient(155deg, rgba(247,196,108,0.22) 0%, rgba(244,155,139,0.2) 48%, rgba(20,20,26,0.96) 100%)",
+    frontGradient:
+      "linear-gradient(145deg, #f7d688 0%, #e89b82 32%, #68429e 70%, #3d52a8 88%, #a6e38f 100%)",
+    backGradient:
+      "linear-gradient(215deg, #8e61b5 0%, #523b8f 48%, #3c4899 78%, #6482c9 100%)",
+    spineGradient:
+      "linear-gradient(180deg, rgba(255,235,186,0.7) 0%, rgba(212,148,186,0.5) 55%, rgba(176,232,150,0.62) 100%)",
     screenshot: "/images/freelance/sharp.png",
     screenshotAlt: "Sharp Electronics production monitoring dashboard screenshot",
     status: "Internal",
   },
   {
     id: "fl-eraport",
-    serial: "#04",
-    title: "E-Raport 2026 System",
-    url: "github.com/kkevinsm/E-Raport-2026",
+    serial: "04",
+    editionLabel: "4TH OPEN SOURCE",
+    title: "E-Raport 2026",
+    url: "github.com/kkevinsm",
     href: "https://github.com/kkevinsm/E-Raport-2026",
-    type: "Academic Management",
+    type: "Academic System",
     category: "Web Application",
+    primaryStack: "Laravel / MySQL",
+    delivery: "Open Source",
+    year: "2026",
     description:
-      "Automated web-based report card management system designed to streamline student grading, report generation, and academic tracking.",
-    tags: ["Laravel", "Report Card", "Web App", "Academic System"],
+      "Automated web-based report card management system designed to streamline student grading and academic performance tracking.",
+    tags: ["Laravel", "Report Card", "Web App", "Academic"],
     accentColor: "#7CE8FF",
-    accentBg: "rgba(124, 232, 255, 0.12)",
-    accentBorder: "rgba(124, 232, 255, 0.34)",
-    foilGradient:
-      "linear-gradient(155deg, rgba(124,232,255,0.2) 0%, rgba(203,239,108,0.18) 48%, rgba(20,20,26,0.96) 100%)",
+    frontGradient:
+      "linear-gradient(145deg, #b8f2dc 0%, #7ec9f5 32%, #4754c4 70%, #614ec2 88%, #d4f08c 100%)",
+    backGradient:
+      "linear-gradient(215deg, #649be0 0%, #414fb8 48%, #4c42b0 78%, #70a6d4 100%)",
+    spineGradient:
+      "linear-gradient(180deg, rgba(206,248,238,0.7) 0%, rgba(140,185,245,0.5) 55%, rgba(205,238,142,0.64) 100%)",
     screenshot: null,
     screenshotAlt: "E-Raport 2026 system preview",
     status: "Open Source",
   },
   {
     id: "fl-evote",
-    serial: "#05",
-    title: "Customizable Organization E-Vote",
-    url: "Organization E-Voting System",
+    serial: "05",
+    editionLabel: "5TH WEB PLATFORM",
+    title: "Organization E-Vote",
+    url: "Organization E-Voting",
     href: null,
     type: "Voting Platform",
     category: "Web Application",
+    primaryStack: "Laravel / React",
+    delivery: "Real-time Tally",
+    year: "2025",
     description:
-      "Customizable online e-voting platform for organization elections with real-time vote counting, candidate management, and ballot verification.",
+      "Customizable online e-voting platform for organization elections with real-time vote counting and ballot verification.",
     tags: ["Laravel", "React", "E-Voting", "Real-time"],
     accentColor: "#CBEF6C",
-    accentBg: "rgba(203, 239, 108, 0.12)",
-    accentBorder: "rgba(203, 239, 108, 0.34)",
-    foilGradient:
-      "linear-gradient(155deg, rgba(203,239,108,0.22) 0%, rgba(165,161,245,0.2) 48%, rgba(20,20,26,0.96) 100%)",
+    frontGradient:
+      "linear-gradient(145deg, #d7f28a 0%, #7ad8cb 32%, #4d50bd 70%, #6b49ba 88%, #f2b499 100%)",
+    backGradient:
+      "linear-gradient(215deg, #6aa8b8 0%, #494bb0 48%, #5a42ad 78%, #84a89e 100%)",
+    spineGradient:
+      "linear-gradient(180deg, rgba(224,248,176,0.7) 0%, rgba(145,204,224,0.52) 55%, rgba(242,188,162,0.62) 100%)",
     screenshot: null,
     screenshotAlt: "Organization E-Vote platform preview",
     status: "Live",
@@ -115,117 +168,727 @@ const displayItems = [
   ...portfolioItems.map((item, idx) => ({ ...item, uniqueKey: `set2-${item.id}-${idx}` })),
 ];
 
-function ScreenshotSlot({
-  screenshot,
-  alt,
-  accentColor,
-  accentBorder,
-  foilGradient,
-  serial,
-  title,
-}: {
-  screenshot: string | null;
-  alt: string;
-  accentColor: string;
-  accentBorder: string;
-  foilGradient: string;
-  serial: string;
-  title: string;
-}) {
-  if (screenshot) {
-    return (
-      <div
-        style={{
-          position: "relative",
-          width: "100%",
-          aspectRatio: "16/10",
-          borderRadius: "1.35rem 0.65rem 0.65rem 0.65rem",
-          overflow: "hidden",
-          border: `1px solid ${accentBorder}`,
-          background: "#0e0e12",
-        }}
-      >
-        <Image
-          src={screenshot}
-          alt={alt}
-          fill
-          sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 33vw"
-          style={{ objectFit: "cover" }}
-        />
-      </div>
-    );
-  }
+const sparklePatternBg = `url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.32'%3E%3Ccircle cx='18' cy='24' r='1'/%3E%3Ccircle cx='46' cy='14' r='0.8'/%3E%3Ccircle cx='82' cy='30' r='1.1'/%3E%3Ccircle cx='104' cy='16' r='0.7'/%3E%3Ccircle cx='28' cy='62' r='0.9'/%3E%3Ccircle cx='66' cy='54' r='1.2'/%3E%3Ccircle cx='96' cy='72' r='0.8'/%3E%3Ccircle cx='16' cy='98' r='1'/%3E%3Ccircle cx='52' cy='88' r='0.7'/%3E%3Ccircle cx='84' cy='106' r='1.1'/%3E%3Cpath d='M62 28l1.2 3.8L67 33l-3.8 1.2L62 38l-1.2-3.8L57 33l3.8-1.2z' fill-opacity='0.45'/%3E%3Cpath d='M24 82l0.9 2.6 2.6 0.9-2.6 0.9-0.9 2.6-0.9-2.6-2.6-0.9 2.6-0.9z' fill-opacity='0.38'/%3E%3C/g%3E%3C/svg%3E")`;
 
+function ChromeSparkle({
+  size = 28,
+  style,
+}: {
+  size?: number;
+  style?: React.CSSProperties;
+}) {
   return (
-    <div
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 32 32"
+      fill="none"
       style={{
-        width: "100%",
-        aspectRatio: "16/10",
-        borderRadius: "1.35rem 0.65rem 0.65rem 0.65rem",
-        background: foilGradient,
-        border: `1px dashed ${accentBorder}`,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 6,
-        position: "relative",
-        overflow: "hidden",
-        padding: "1rem",
-        textAlign: "center",
+        pointerEvents: "none",
+        filter: "drop-shadow(0 2px 6px rgba(10, 14, 40, 0.55))",
+        ...style,
       }}
     >
-      <span
-        className="font-display"
-        style={{ color: accentColor, fontSize: "1.6rem", fontWeight: 800, lineHeight: 1 }}
-      >
-        {serial}
-      </span>
-      <p style={{ color: "#F5F5F7", fontSize: "0.78rem", fontWeight: 600 }}>{title}</p>
-      <p style={{ color: "rgba(245, 245, 247, 0.65)", fontSize: "0.68rem" }}>
-        Screenshot preview coming soon
-      </p>
-    </div>
+      <path
+        d="M16 1L18.6 13.4L31 16L18.6 18.6L16 31L13.4 18.6L1 16L13.4 13.4L16 1Z"
+        fill="url(#chromeSparkleFill)"
+        stroke="#162148"
+        strokeWidth="0.9"
+      />
+      <defs>
+        <linearGradient id="chromeSparkleFill" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="40%" stopColor="#7CE8FF" />
+          <stop offset="72%" stopColor="#F5B488" />
+          <stop offset="100%" stopColor="#D6F48A" />
+        </linearGradient>
+      </defs>
+    </svg>
   );
 }
 
-function StatusBadge({ status }: { status: string }) {
-  const styles: Record<string, { bg: string; color: string }> = {
-    Live: { bg: "rgba(203, 239, 108, 0.14)", color: "#CBEF6C" },
-    Internal: { bg: "rgba(247, 196, 108, 0.14)", color: "#F7C46C" },
-    "Open Source": { bg: "rgba(124, 232, 255, 0.14)", color: "#7CE8FF" },
-    Default: { bg: "rgba(255, 255, 255, 0.08)", color: "#F5F5F7" },
+function TradingCard({ item }: { item: PortfolioItem }) {
+  const [flipped, setFlipped] = useState(false);
+
+  const toggleFlip = () => setFlipped((prev) => !prev);
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggleFlip();
+    }
   };
-  const s = styles[status] ?? styles.Default;
+
   return (
-    <span
-      className="font-condensed"
+    <TiltCard
+      maxTilt={6}
+      holographic
+      glowColor={`${item.accentColor}40`}
       style={{
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 6,
-        background: s.bg,
-        border: `1px solid ${s.color}44`,
-        color: s.color,
-        padding: "2px 10px",
-        borderRadius: 9999,
-        fontSize: "0.72rem",
-        fontWeight: 700,
-        letterSpacing: "0.06em",
-        textTransform: "uppercase",
+        height: "100%",
+        minHeight: "470px",
+        borderRadius: flipped
+          ? "1.25rem 6.5rem 1.25rem 1.25rem"
+          : "6.5rem 1.25rem 1.25rem 1.25rem",
       }}
     >
-      <span
+      <div
+        role="button"
+        tabIndex={0}
+        aria-pressed={flipped}
+        aria-label={`${item.title} trading card. Press Enter or click to flip to ${flipped ? "front" : "back"} side.`}
+        onClick={toggleFlip}
+        onKeyDown={handleKeyDown}
         style={{
-          width: 5,
-          height: 5,
-          borderRadius: "50%",
-          background: s.color,
-          display: "inline-block",
+          position: "relative",
+          width: "100%",
+          height: "100%",
+          minHeight: "470px",
+          perspective: "1200px",
+          cursor: "pointer",
         }}
-      />
-      {status}
-    </span>
+      >
+        <motion.div
+          animate={{ rotateY: flipped ? 180 : 0 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          style={{
+            position: "relative",
+            width: "100%",
+            height: "100%",
+            minHeight: "470px",
+            transformStyle: "preserve-3d",
+          }}
+        >
+          {/* ═══════════════ FRONT FACE ═══════════════ */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              backfaceVisibility: "hidden",
+              WebkitBackfaceVisibility: "hidden",
+              borderRadius: "6.5rem 1.25rem 1.25rem 1.25rem",
+              background: item.frontGradient,
+              boxShadow:
+                "0 26px 52px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.45)",
+              border: "1px solid rgba(255, 255, 255, 0.28)",
+              overflow: "hidden",
+              display: "grid",
+              gridTemplateColumns: "1fr 44px",
+            }}
+          >
+            {/* Glitter micro-starfield texture */}
+            <div
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                inset: 0,
+                backgroundImage: sparklePatternBg,
+                backgroundSize: "120px 120px",
+                pointerEvents: "none",
+              }}
+            />
+
+            {/* Main Front Column */}
+            <div
+              style={{
+                position: "relative",
+                zIndex: 1,
+                padding: "1.35rem 1.15rem 1.25rem 1.35rem",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                minWidth: 0,
+              }}
+            >
+              {/* Circular Visual Frame */}
+              <div
+                style={{
+                  position: "relative",
+                  width: "100%",
+                  maxWidth: "215px",
+                  aspectRatio: "1 / 1",
+                  margin: "0.25rem auto 0.75rem",
+                }}
+              >
+                <div
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    borderRadius: "50%",
+                    overflow: "hidden",
+                    border: "3px solid rgba(255, 255, 255, 0.72)",
+                    boxShadow: "0 14px 30px rgba(15, 16, 48, 0.42)",
+                    background: "rgba(18, 18, 28, 0.82)",
+                    position: "relative",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  {item.screenshot ? (
+                    <Image
+                      src={item.screenshot}
+                      alt={item.screenshotAlt}
+                      fill
+                      sizes="(max-width: 640px) 60vw, 220px"
+                      style={{ objectFit: "cover" }}
+                    />
+                  ) : (
+                    <div style={{ textAlign: "center", padding: "1rem" }}>
+                      <div
+                        className="font-display"
+                        style={{
+                          fontSize: "2.3rem",
+                          fontWeight: 800,
+                          color: item.accentColor,
+                          lineHeight: 1,
+                        }}
+                      >
+                        #{item.serial}
+                      </div>
+                      <div
+                        className="font-condensed"
+                        style={{
+                          marginTop: 6,
+                          color: "rgba(255, 255, 255, 0.8)",
+                          fontSize: "0.78rem",
+                          fontWeight: 700,
+                          letterSpacing: "0.08em",
+                          textTransform: "uppercase",
+                        }}
+                      >
+                        {item.type}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Chrome 4-Point Sparkles hugging the circle */}
+                <ChromeSparkle
+                  size={30}
+                  style={{ position: "absolute", top: -6, right: -10, zIndex: 3 }}
+                />
+                <ChromeSparkle
+                  size={22}
+                  style={{ position: "absolute", bottom: 14, left: -12, zIndex: 3 }}
+                />
+              </div>
+
+              {/* Bold Condensed Title */}
+              <div>
+                <h3
+                  className="font-condensed"
+                  style={{
+                    color: "#FFFFFF",
+                    fontWeight: 800,
+                    fontSize: "2.05rem",
+                    lineHeight: 0.98,
+                    letterSpacing: "-0.01em",
+                    textShadow: "0 2px 14px rgba(18, 18, 48, 0.35)",
+                  }}
+                >
+                  {item.title}
+                </h3>
+
+                {/* Thin White Divider */}
+                <div
+                  style={{
+                    height: 1,
+                    background: "rgba(255, 255, 255, 0.55)",
+                    marginTop: "0.95rem",
+                    marginBottom: "0.8rem",
+                  }}
+                />
+
+                {/* 2-Column Bottom Metrics */}
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "1fr 1fr",
+                    gap: "0.75rem",
+                  }}
+                >
+                  <div>
+                    <div
+                      className="font-display"
+                      style={{
+                        color: "rgba(255, 255, 255, 0.85)",
+                        fontSize: "0.6rem",
+                        fontWeight: 800,
+                        letterSpacing: "0.06em",
+                        textTransform: "uppercase",
+                      }}
+                    >
+                      STATUS
+                    </div>
+                    <div
+                      className="font-condensed"
+                      style={{
+                        color: "#FFFFFF",
+                        fontSize: "1.45rem",
+                        fontWeight: 800,
+                        lineHeight: 1.1,
+                        marginTop: 2,
+                      }}
+                    >
+                      {item.status}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div
+                      className="font-display"
+                      style={{
+                        color: "rgba(255, 255, 255, 0.85)",
+                        fontSize: "0.6rem",
+                        fontWeight: 800,
+                        letterSpacing: "0.06em",
+                        textTransform: "uppercase",
+                      }}
+                    >
+                      EDITION #
+                    </div>
+                    <div
+                      className="font-condensed"
+                      style={{
+                        color: "#FFFFFF",
+                        fontSize: "1.45rem",
+                        fontWeight: 800,
+                        lineHeight: 1.1,
+                        marginTop: 2,
+                      }}
+                    >
+                      {item.year}·{item.serial}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Flip Cue */}
+                <div
+                  className="font-condensed"
+                  style={{
+                    marginTop: "0.75rem",
+                    color: "rgba(255, 255, 255, 0.85)",
+                    fontSize: "0.72rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.08em",
+                    textTransform: "uppercase",
+                  }}
+                >
+                  Tap card for specs →
+                </div>
+              </div>
+            </div>
+
+            {/* Right Vertical Foil Spine */}
+            <div
+              style={{
+                position: "relative",
+                zIndex: 1,
+                background: item.spineGradient,
+                borderLeft: "1px solid rgba(255, 255, 255, 0.32)",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "space-between",
+                padding: "1.1rem 0",
+                userSelect: "none",
+              }}
+            >
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+                <span
+                  style={{
+                    width: 18,
+                    height: 18,
+                    borderRadius: "50%",
+                    background: "#121216",
+                    color: "#CBEF6C",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: "0.62rem",
+                    fontWeight: 800,
+                  }}
+                >
+                  K
+                </span>
+                <span
+                  className="font-condensed"
+                  style={{
+                    writingMode: "vertical-rl",
+                    textOrientation: "mixed",
+                    color: "#111116",
+                    fontSize: "1.08rem",
+                    fontWeight: 800,
+                    letterSpacing: "0.03em",
+                  }}
+                >
+                  2026PORTFOLIO
+                </span>
+              </div>
+
+              <span
+                className="font-condensed"
+                style={{
+                  writingMode: "vertical-rl",
+                  textOrientation: "mixed",
+                  color: "rgba(17, 17, 22, 0.85)",
+                  fontSize: "0.7rem",
+                  fontWeight: 700,
+                  letterSpacing: "0.1em",
+                  textTransform: "uppercase",
+                }}
+              >
+                {item.editionLabel}
+              </span>
+
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+                <span style={{ width: 1, height: 18, background: "rgba(17, 17, 22, 0.35)" }} />
+                <span
+                  className="font-condensed"
+                  style={{
+                    writingMode: "vertical-rl",
+                    color: "#111116",
+                    fontSize: "0.8rem",
+                    fontWeight: 800,
+                    letterSpacing: "0.06em",
+                  }}
+                >
+                  #{item.serial}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* ═══════════════ BACK FACE (FLIPPED 180°) ═══════════════ */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              backfaceVisibility: "hidden",
+              WebkitBackfaceVisibility: "hidden",
+              transform: "rotateY(180deg)",
+              borderRadius: "1.25rem 6.5rem 1.25rem 1.25rem",
+              background: item.backGradient,
+              boxShadow:
+                "0 26px 52px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.38)",
+              border: "1px solid rgba(255, 255, 255, 0.28)",
+              overflow: "hidden",
+              display: "grid",
+              gridTemplateColumns: "44px 1fr",
+            }}
+          >
+            {/* Glitter micro-starfield texture */}
+            <div
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                inset: 0,
+                backgroundImage: sparklePatternBg,
+                backgroundSize: "120px 120px",
+                pointerEvents: "none",
+              }}
+            />
+
+            {/* Left Vertical Foil Spine (Mirrored Back) */}
+            <div
+              style={{
+                position: "relative",
+                zIndex: 1,
+                background: item.spineGradient,
+                borderRight: "1px solid rgba(255, 255, 255, 0.3)",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "space-between",
+                padding: "1.1rem 0",
+                userSelect: "none",
+              }}
+            >
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+                <span
+                  style={{
+                    width: 18,
+                    height: 18,
+                    borderRadius: "50%",
+                    background: "#121216",
+                    color: "#CBEF6C",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: "0.62rem",
+                    fontWeight: 800,
+                  }}
+                >
+                  K
+                </span>
+                <span
+                  className="font-condensed"
+                  style={{
+                    writingMode: "vertical-rl",
+                    textOrientation: "mixed",
+                    color: "#111116",
+                    fontSize: "1.08rem",
+                    fontWeight: 800,
+                    letterSpacing: "0.03em",
+                  }}
+                >
+                  2026PORTFOLIO
+                </span>
+              </div>
+
+              <ChromeSparkle size={20} />
+
+              <span
+                className="font-condensed"
+                style={{
+                  writingMode: "vertical-rl",
+                  textOrientation: "mixed",
+                  color: "rgba(17, 17, 22, 0.85)",
+                  fontSize: "0.7rem",
+                  fontWeight: 700,
+                  letterSpacing: "0.1em",
+                  textTransform: "uppercase",
+                }}
+              >
+                {item.editionLabel}
+              </span>
+
+              <span
+                className="font-condensed"
+                style={{
+                  writingMode: "vertical-rl",
+                  color: "#111116",
+                  fontSize: "0.8rem",
+                  fontWeight: 800,
+                  letterSpacing: "0.06em",
+                }}
+              >
+                #{item.serial}
+              </span>
+            </div>
+
+            {/* Main Back Column — 2x2 Stats + Description + Bottom Link */}
+            <div
+              style={{
+                position: "relative",
+                zIndex: 1,
+                padding: "1.5rem 1.35rem 1.25rem 1.15rem",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                minWidth: 0,
+              }}
+            >
+              <div>
+                <h3
+                  className="font-condensed"
+                  style={{
+                    color: "#FFFFFF",
+                    fontWeight: 800,
+                    fontSize: "1.95rem",
+                    lineHeight: 1,
+                    paddingRight: "1.5rem",
+                  }}
+                >
+                  {item.title}
+                </h3>
+
+                {/* Thin Divider */}
+                <div
+                  style={{
+                    height: 1,
+                    background: "rgba(255, 255, 255, 0.45)",
+                    marginTop: "0.95rem",
+                    marginBottom: "1rem",
+                  }}
+                />
+
+                {/* 2x2 Spec Grid (Matching Wrapped Back Card) */}
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "1fr 1fr",
+                    gap: "0.85rem 0.75rem",
+                    marginBottom: "1rem",
+                  }}
+                >
+                  <div>
+                    <div
+                      className="font-display"
+                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.56rem", fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase" }}
+                    >
+                      PROJECT TYPE
+                    </div>
+                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "1.15rem", fontWeight: 800, marginTop: 2 }}>
+                      {item.type}
+                    </div>
+                  </div>
+                  <div>
+                    <div
+                      className="font-display"
+                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.56rem", fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase" }}
+                    >
+                      CORE STACK
+                    </div>
+                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "1.15rem", fontWeight: 800, marginTop: 2 }}>
+                      {item.primaryStack}
+                    </div>
+                  </div>
+                  <div>
+                    <div
+                      className="font-display"
+                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.56rem", fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase" }}
+                    >
+                      DELIVERY
+                    </div>
+                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "1.15rem", fontWeight: 800, marginTop: 2 }}>
+                      {item.delivery}
+                    </div>
+                  </div>
+                  <div>
+                    <div
+                      className="font-display"
+                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.56rem", fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase" }}
+                    >
+                      RELEASE
+                    </div>
+                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "1.15rem", fontWeight: 800, marginTop: 2 }}>
+                      {item.year}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Short Description */}
+                <p
+                  style={{
+                    color: "rgba(255, 255, 255, 0.9)",
+                    fontSize: "0.78rem",
+                    lineHeight: 1.55,
+                    marginBottom: "0.85rem",
+                  }}
+                >
+                  {item.description}
+                </p>
+
+                {/* Tech Tags */}
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.3rem" }}>
+                  {item.tags.slice(0, 4).map((tag) => (
+                    <span
+                      key={tag}
+                      style={{
+                        background: "rgba(17, 17, 26, 0.38)",
+                        border: "1px solid rgba(255, 255, 255, 0.28)",
+                        color: "#FFFFFF",
+                        fontSize: "0.66rem",
+                        padding: "2px 8px",
+                        borderRadius: 9999,
+                        fontWeight: 500,
+                      }}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Bottom Feature Strip (Matching Mini Album + TOP SONG Row) */}
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.7rem",
+                  paddingTop: "0.85rem",
+                  borderTop: "1px solid rgba(255, 255, 255, 0.25)",
+                  marginTop: "0.75rem",
+                }}
+              >
+                <div
+                  style={{
+                    width: 42,
+                    height: 42,
+                    borderRadius: "0.5rem",
+                    overflow: "hidden",
+                    border: "1px solid rgba(255, 255, 255, 0.4)",
+                    background: "rgba(18, 18, 28, 0.7)",
+                    position: "relative",
+                    flexShrink: 0,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  {item.screenshot ? (
+                    <Image
+                      src={item.screenshot}
+                      alt={item.screenshotAlt}
+                      fill
+                      sizes="42px"
+                      style={{ objectFit: "cover" }}
+                    />
+                  ) : (
+                    <span className="font-condensed" style={{ color: "#FFFFFF", fontWeight: 800, fontSize: "0.85rem" }}>
+                      #{item.serial}
+                    </span>
+                  )}
+                </div>
+
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <div
+                    className="font-display"
+                    style={{
+                      color: "rgba(255, 255, 255, 0.75)",
+                      fontSize: "0.55rem",
+                      fontWeight: 800,
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    {item.href ? "LIVE DESTINATION" : "DEPLOYMENT"}
+                  </div>
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      style={{
+                        color: "#FFFFFF",
+                        fontSize: "0.82rem",
+                        fontWeight: 700,
+                        textDecoration: "underline",
+                        textUnderlineOffset: 3,
+                        display: "inline-block",
+                        maxWidth: "100%",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {item.url}
+                    </a>
+                  ) : (
+                    <div
+                      style={{
+                        color: "#FFFFFF",
+                        fontSize: "0.82rem",
+                        fontWeight: 700,
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {item.url}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </TiltCard>
   );
 }
 
@@ -238,7 +901,7 @@ export default function FreelanceSection() {
       const container = scrollRef.current;
       const firstCard = container.querySelector<HTMLElement>(".portfolio-carousel-item");
       if (firstCard) {
-        const cardWidth = firstCard.offsetWidth + 20;
+        const cardWidth = firstCard.offsetWidth + 24;
         const setWidth = portfolioItems.length * cardWidth;
         container.style.scrollSnapType = "none";
         container.scrollLeft = setWidth;
@@ -255,7 +918,7 @@ export default function FreelanceSection() {
     const firstCard = container.querySelector<HTMLElement>(".portfolio-carousel-item");
     if (!firstCard) return;
 
-    const cardWidth = firstCard.offsetWidth + 20;
+    const cardWidth = firstCard.offsetWidth + 24;
     const setWidth = portfolioItems.length * cardWidth;
     const currentScroll = container.scrollLeft;
 
@@ -334,7 +997,7 @@ export default function FreelanceSection() {
               marginBottom: "0.6rem",
             }}
           >
-            Selected Editions · #01–05
+            Collectible Editions · Tap Any Card To Flip
           </span>
 
           <div
@@ -358,7 +1021,7 @@ export default function FreelanceSection() {
               >
                 Web <span style={{ color: "#7CE8FF" }}>Development</span> Portfolio
               </h2>
-              <p style={{ color: "rgba(245, 245, 247, 0.62)", fontSize: "0.92rem", marginTop: "0.6rem" }}>
+              <p style={{ color: "rgba(245, 245, 247, 0.65)", fontSize: "0.92rem", marginTop: "0.6rem" }}>
                 Client websites and custom web applications delivered under Bangun Program Jaya.
               </p>
             </div>
@@ -367,6 +1030,7 @@ export default function FreelanceSection() {
             <div style={{ display: "flex", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "0.55rem" }}>
                 <motion.button
+                  type="button"
                   whileHover={{ scale: 1.06, borderColor: "#7CE8FF", backgroundColor: "rgba(124,232,255,0.14)" }}
                   whileTap={{ scale: 0.94 }}
                   onClick={() => scroll("left")}
@@ -388,6 +1052,7 @@ export default function FreelanceSection() {
                   ←
                 </motion.button>
                 <motion.button
+                  type="button"
                   whileHover={{ scale: 1.06, borderColor: "#7CE8FF", backgroundColor: "rgba(124,232,255,0.14)" }}
                   whileTap={{ scale: 0.94 }}
                   onClick={() => scroll("right")}
@@ -470,13 +1135,13 @@ export default function FreelanceSection() {
           className="portfolio-carousel"
           style={{
             display: "flex",
-            gap: "1.25rem",
+            gap: "1.5rem",
             overflowX: "auto",
             scrollSnapType: "x mandatory",
-            paddingTop: "1.5rem",
-            paddingBottom: "1.75rem",
-            paddingLeft: "0.25rem",
-            paddingRight: "0.25rem",
+            paddingTop: "1.75rem",
+            paddingBottom: "2rem",
+            paddingLeft: "0.5rem",
+            paddingRight: "0.5rem",
             marginTop: "-1.25rem",
             marginBottom: "-0.5rem",
             scrollbarWidth: "none",
@@ -500,198 +1165,7 @@ export default function FreelanceSection() {
               }}
               className="portfolio-carousel-item"
             >
-              <TiltCard
-                maxTilt={5}
-                holographic
-                glowColor={`${item.accentColor}38`}
-                style={{
-                  background: "#14141A",
-                  backgroundImage: item.foilGradient,
-                  border: `1px solid ${item.accentBorder}`,
-                  borderRadius: "2.1rem 0.95rem 0.95rem 0.95rem",
-                  overflow: "hidden",
-                  height: "100%",
-                  display: "grid",
-                  gridTemplateColumns: "1fr 34px",
-                  boxShadow: "0 22px 48px -18px rgba(0, 0, 0, 0.78)",
-                }}
-              >
-                {/* Main Trading Card Content */}
-                <div
-                  style={{
-                    padding: "1.15rem 1rem 1.15rem 1.2rem",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "0.85rem",
-                    minWidth: 0,
-                  }}
-                >
-                  {/* Screenshot Slot */}
-                  <ScreenshotSlot
-                    screenshot={item.screenshot}
-                    alt={item.screenshotAlt}
-                    accentColor={item.accentColor}
-                    accentBorder={item.accentBorder}
-                    foilGradient={item.foilGradient}
-                    serial={item.serial}
-                    title={item.title}
-                  />
-
-                  {/* Status + Title */}
-                  <div>
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 6 }}>
-                      <StatusBadge status={item.status} />
-                      <span
-                        className="font-condensed"
-                        style={{
-                          color: "rgba(245, 245, 247, 0.52)",
-                          fontSize: "0.75rem",
-                          fontWeight: 700,
-                          letterSpacing: "0.06em",
-                          textTransform: "uppercase",
-                        }}
-                      >
-                        {item.type}
-                      </span>
-                    </div>
-                    <h3
-                      className="font-condensed"
-                      style={{
-                        color: "#F5F5F7",
-                        fontWeight: 800,
-                        fontSize: "1.45rem",
-                        lineHeight: 1.12,
-                        letterSpacing: "0.01em",
-                      }}
-                    >
-                      {item.title}
-                    </h3>
-                  </div>
-
-                  {/* Description */}
-                  <p
-                    style={{
-                      color: "rgba(245, 245, 247, 0.72)",
-                      fontSize: "0.8rem",
-                      lineHeight: 1.62,
-                      flex: 1,
-                    }}
-                  >
-                    {item.description}
-                  </p>
-
-                  {/* Tech Stack Tags */}
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem" }}>
-                    {item.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        style={{
-                          background: "rgba(18, 18, 22, 0.65)",
-                          border: "1px solid rgba(255, 255, 255, 0.14)",
-                          color: "rgba(245, 245, 247, 0.84)",
-                          fontSize: "0.68rem",
-                          padding: "3px 9px",
-                          borderRadius: 9999,
-                          fontWeight: 500,
-                        }}
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Card Footer */}
-                  <div
-                    style={{
-                      borderTop: "1px solid rgba(255, 255, 255, 0.1)",
-                      paddingTop: "0.7rem",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      gap: "0.5rem",
-                    }}
-                  >
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Visit ${item.title}`}
-                        style={{
-                          color: item.accentColor,
-                          fontSize: "0.76rem",
-                          fontWeight: 600,
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: "6px",
-                          textDecoration: "none",
-                        }}
-                      >
-                        <span>{item.url}</span>
-                        <svg
-                          aria-hidden="true"
-                          width="14"
-                          height="14"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                          <polyline points="15 3 21 3 21 9" />
-                          <line x1="10" y1="14" x2="21" y2="3" />
-                        </svg>
-                      </a>
-                    ) : (
-                      <span style={{ color: "rgba(245, 245, 247, 0.65)", fontSize: "0.74rem" }}>
-                        {item.url}
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                {/* Vertical Foil Metadata Strip (Inspired by 2026 WRAPPED Trading Cards) */}
-                <div
-                  style={{
-                    borderLeft: "1px solid rgba(255, 255, 255, 0.12)",
-                    background: "rgba(10, 10, 14, 0.45)",
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    padding: "1rem 0",
-                    userSelect: "none",
-                  }}
-                >
-                  <span
-                    className="font-condensed"
-                    style={{
-                      writingMode: "vertical-rl",
-                      textOrientation: "mixed",
-                      color: item.accentColor,
-                      fontSize: "0.76rem",
-                      fontWeight: 800,
-                      letterSpacing: "0.12em",
-                      textTransform: "uppercase",
-                    }}
-                  >
-                    {item.category}
-                  </span>
-                  <span
-                    className="font-condensed"
-                    style={{
-                      color: "rgba(245, 245, 247, 0.55)",
-                      fontSize: "0.78rem",
-                      fontWeight: 800,
-                      letterSpacing: "0.06em",
-                    }}
-                  >
-                    {item.serial}
-                  </span>
-                </div>
-              </TiltCard>
+              <TradingCard item={item} />
             </motion.div>
           ))}
         </div>
@@ -704,7 +1178,7 @@ export default function FreelanceSection() {
           transition={{ duration: 0.5, delay: 0.15 }}
           style={{ marginTop: "2.25rem", textAlign: "center" }}
         >
-          <p style={{ color: "rgba(245, 245, 247, 0.6)", fontSize: "0.86rem" }}>
+          <p style={{ color: "rgba(245, 245, 247, 0.65)", fontSize: "0.86rem" }}>
             Need a website or custom platform?{" "}
             <a
               href="#contact"
