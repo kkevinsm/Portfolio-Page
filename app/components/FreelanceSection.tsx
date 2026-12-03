@@ -279,7 +279,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
       holographic={false}
       style={{
         height: "100%",
-        minHeight: "390px",
+        minHeight: "430px",
         borderRadius: flipped
           ? "1.1rem 2.35rem 1.1rem 1.1rem"
           : "2.35rem 1.1rem 1.1rem 1.1rem",
@@ -296,7 +296,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
           position: "relative",
           width: "100%",
           height: "100%",
-          minHeight: "390px",
+          minHeight: "430px",
           perspective: "1200px",
           cursor: "pointer",
           WebkitTapHighlightColor: "transparent",
@@ -309,7 +309,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
             position: "relative",
             width: "100%",
             height: "100%",
-            minHeight: "390px",
+            minHeight: "430px",
             transformStyle: "preserve-3d",
           }}
         >
@@ -772,12 +772,12 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               </span>
             </div>
 
-            {/* Main Back Column — 2x2 Stats + Description + Bottom Link */}
+            {/* Main Back Column — 2x2 Stats + Description + Bottom Icon Link */}
             <div
               style={{
                 position: "relative",
                 zIndex: 1,
-                padding: "1.1rem 1rem 1rem 0.9rem",
+                padding: "1rem 0.9rem 0.9rem 0.85rem",
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
@@ -790,8 +790,8 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                   style={{
                     color: "#FFFFFF",
                     fontWeight: 800,
-                    fontSize: "1.45rem",
-                    lineHeight: 1.02,
+                    fontSize: "1.3rem",
+                    lineHeight: 1.08,
                     paddingRight: "0.75rem",
                   }}
                 >
@@ -803,8 +803,8 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                   style={{
                     height: 1,
                     background: "rgba(255, 255, 255, 0.45)",
-                    marginTop: "0.7rem",
-                    marginBottom: "0.75rem",
+                    marginTop: "0.55rem",
+                    marginBottom: "0.6rem",
                   }}
                 />
 
@@ -813,51 +813,51 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                   style={{
                     display: "grid",
                     gridTemplateColumns: "1fr 1fr",
-                    gap: "0.6rem 0.5rem",
-                    marginBottom: "0.75rem",
+                    gap: "0.5rem 0.45rem",
+                    marginBottom: "0.6rem",
                   }}
                 >
                   <div>
                     <div
                       className="font-display"
-                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.5rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
+                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.48rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
                     >
                       TYPE
                     </div>
-                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.96rem", fontWeight: 800, marginTop: 1 }}>
+                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.86rem", fontWeight: 700, lineHeight: 1.2, marginTop: 1 }}>
                       {item.type}
                     </div>
                   </div>
                   <div>
                     <div
                       className="font-display"
-                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.5rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
+                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.48rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
                     >
                       STACK
                     </div>
-                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.96rem", fontWeight: 800, marginTop: 1 }}>
+                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.86rem", fontWeight: 700, lineHeight: 1.2, marginTop: 1 }}>
                       {item.primaryStack}
                     </div>
                   </div>
                   <div>
                     <div
                       className="font-display"
-                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.5rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
+                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.48rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
                     >
                       DELIVERY
                     </div>
-                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.96rem", fontWeight: 800, marginTop: 1 }}>
+                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.86rem", fontWeight: 700, lineHeight: 1.2, marginTop: 1 }}>
                       {item.delivery}
                     </div>
                   </div>
                   <div>
                     <div
                       className="font-display"
-                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.5rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
+                      style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.48rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
                     >
                       YEAR
                     </div>
-                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.96rem", fontWeight: 800, marginTop: 1 }}>
+                    <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.86rem", fontWeight: 700, lineHeight: 1.2, marginTop: 1 }}>
                       {item.year}
                     </div>
                   </div>
@@ -867,9 +867,13 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                 <p
                   style={{
                     color: "rgba(255, 255, 255, 0.9)",
-                    fontSize: "0.72rem",
-                    lineHeight: 1.5,
-                    marginBottom: "0.65rem",
+                    fontSize: "0.7rem",
+                    lineHeight: 1.45,
+                    marginBottom: "0.55rem",
+                    display: "-webkit-box",
+                    WebkitLineClamp: 3,
+                    WebkitBoxOrient: "vertical",
+                    overflow: "hidden",
                   }}
                 >
                   {item.description}
@@ -884,7 +888,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                         background: "rgba(17, 17, 26, 0.38)",
                         border: "1px solid rgba(255, 255, 255, 0.28)",
                         color: "#FFFFFF",
-                        fontSize: "0.6rem",
+                        fontSize: "0.58rem",
                         padding: "2px 7px",
                         borderRadius: 9999,
                         fontWeight: 500,
@@ -896,120 +900,107 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                 </div>
               </div>
 
-              {/* Bottom Feature Strip */}
+              {/* Bottom Feature Strip (Thumbnail + Compact Icon Link) */}
               <div
                 style={{
                   display: "flex",
                   alignItems: "center",
+                  justifyContent: "space-between",
                   gap: "0.55rem",
-                  paddingTop: "0.65rem",
+                  paddingTop: "0.55rem",
                   borderTop: "1px solid rgba(255, 255, 255, 0.25)",
-                  marginTop: "0.55rem",
+                  marginTop: "0.45rem",
                 }}
               >
-                <div
-                  style={{
-                    width: 34,
-                    height: 34,
-                    borderRadius: "0.45rem",
-                    overflow: "hidden",
-                    border: "1px solid rgba(255, 255, 255, 0.4)",
-                    background: "rgba(18, 18, 28, 0.7)",
-                    position: "relative",
-                    flexShrink: 0,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  {item.screenshot ? (
-                    <Image
-                      src={item.screenshot}
-                      alt={item.screenshotAlt}
-                      fill
-                      sizes="34px"
-                      style={{ objectFit: "cover" }}
-                    />
-                  ) : (
-                    <span className="font-condensed" style={{ color: "#FFFFFF", fontWeight: 800, fontSize: "0.76rem" }}>
-                      #{item.serial}
-                    </span>
-                  )}
-                </div>
-
-                <div style={{ minWidth: 0, flex: 1 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.55rem", minWidth: 0 }}>
                   <div
-                    className="font-display"
                     style={{
-                      color: "rgba(255, 255, 255, 0.75)",
-                      fontSize: "0.48rem",
-                      fontWeight: 800,
-                      letterSpacing: "0.08em",
-                      textTransform: "uppercase",
+                      width: 32,
+                      height: 32,
+                      borderRadius: "0.45rem",
+                      overflow: "hidden",
+                      border: "1px solid rgba(255, 255, 255, 0.4)",
+                      background: "rgba(18, 18, 28, 0.7)",
+                      position: "relative",
+                      flexShrink: 0,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
                     }}
                   >
-                    {item.href ? "LIVE LINK" : "DEPLOYMENT"}
-                  </div>
-                  {item.href ? (
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      aria-label={`Visit ${item.title} (${item.url})`}
-                      style={{
-                        color: "#FFFFFF",
-                        fontSize: "0.74rem",
-                        fontWeight: 700,
-                        textDecoration: "underline",
-                        textUnderlineOffset: 3,
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 5,
-                        maxWidth: "100%",
-                      }}
-                    >
-                      <span
-                        style={{
-                          overflow: "hidden",
-                          textOverflow: "ellipsis",
-                          whiteSpace: "nowrap",
-                        }}
-                      >
-                        {item.url}
+                    {item.screenshot ? (
+                      <Image
+                        src={item.screenshot}
+                        alt={item.screenshotAlt}
+                        fill
+                        sizes="32px"
+                        style={{ objectFit: "cover" }}
+                      />
+                    ) : (
+                      <span className="font-condensed" style={{ color: "#FFFFFF", fontWeight: 800, fontSize: "0.72rem" }}>
+                        #{item.serial}
                       </span>
-                      <svg
-                        aria-hidden="true"
-                        width="11"
-                        height="11"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.4"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        style={{ flexShrink: 0 }}
-                      >
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                        <polyline points="15 3 21 3 21 9" />
-                        <line x1="10" y1="14" x2="21" y2="3" />
-                      </svg>
-                    </a>
-                  ) : (
+                    )}
+                  </div>
+
+                  <div style={{ minWidth: 0 }}>
                     <div
+                      className="font-display"
                       style={{
-                        color: "#FFFFFF",
-                        fontSize: "0.74rem",
-                        fontWeight: 700,
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        whiteSpace: "nowrap",
+                        color: "rgba(255, 255, 255, 0.75)",
+                        fontSize: "0.48rem",
+                        fontWeight: 800,
+                        letterSpacing: "0.08em",
+                        textTransform: "uppercase",
                       }}
                     >
-                      {item.url}
+                      {item.href ? "LIVE LINK" : "DEPLOYMENT"}
                     </div>
-                  )}
+                    <div style={{ color: "#FFFFFF", fontSize: "0.72rem", fontWeight: 700 }}>
+                      {item.href ? item.status : "Internal"}
+                    </div>
+                  </div>
                 </div>
+
+                {item.href && (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    aria-label={`Open ${item.title} (${item.url})`}
+                    title={`Open ${item.url}`}
+                    style={{
+                      width: 34,
+                      height: 34,
+                      borderRadius: "50%",
+                      background: "rgba(17, 17, 24, 0.72)",
+                      border: "1px solid rgba(255, 255, 255, 0.45)",
+                      color: "#FFFFFF",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      flexShrink: 0,
+                      textDecoration: "none",
+                    }}
+                  >
+                    <svg
+                      aria-hidden="true"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                )}
               </div>
             </div>
           </div>
