@@ -6,7 +6,7 @@ const infoItems = [
   { label: "University", value: "Institut Teknologi Sepuluh Nopember (ITS)" },
   { label: "Major", value: "Automation Engineering" },
   { label: "Focus", value: "Industrial Automation, Deep Learning, Web Dev" },
-  { label: "Location", value: "Surabaya / Karawang" },
+  { label: "Location", value: "Jakarta, Indonesia" },
 ];
 
 const glassCard: React.CSSProperties = {

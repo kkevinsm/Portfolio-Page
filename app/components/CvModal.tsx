@@ -190,7 +190,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                     </a>
                   </div>
                   <div style={{ color: "rgba(245, 245, 247, 0.55)", fontSize: "0.8rem", marginTop: "0.4rem" }}>
-                    Surabaya, Indonesia
+                    Jakarta, Indonesia
                   </div>
                 </div>
 

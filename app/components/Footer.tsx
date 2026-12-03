@@ -82,7 +82,7 @@ export default function Footer() {
               Location &amp; Status
             </span>
             <p style={{ color: "rgba(245, 245, 247, 0.75)", fontSize: "0.84rem" }}>
-              Surabaya, Indonesia
+              Jakarta, Indonesia
             </p>
 
             <div

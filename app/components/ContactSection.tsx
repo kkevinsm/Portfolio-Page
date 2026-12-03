@@ -301,7 +301,7 @@ export default function ContactSection() {
                   textTransform: "uppercase",
                 }}
               >
-                LOCATION: SURABAYA, INDONESIA
+                LOCATION: JAKARTA, INDONESIA
               </div>
               <div
                 className="font-condensed"

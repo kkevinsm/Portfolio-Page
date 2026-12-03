@@ -107,11 +107,11 @@ export default function HeroSection() {
           <h1
             className="font-display"
             style={{
-              fontSize: "clamp(1.85rem, 3.1vw, 2.65rem)",
-              fontWeight: 800,
+              fontSize: "clamp(2.1rem, 3.8vw, 3.1rem)",
+              fontWeight: 700,
               color: "#F5F5F7",
               lineHeight: 1.15,
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.02em",
             }}
           >
             Bridging{" "}
