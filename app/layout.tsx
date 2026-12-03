@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { LanguageProvider } from "./context/LanguageContext";
 
 export const metadata: Metadata = {
   title: "Kevin Safrisal Maulana | Industrial Automation & Full-Stack Engineer",
@@ -43,7 +42,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased bg-animated">
-        <LanguageProvider>{children}</LanguageProvider>
+        {children}
       </body>
     </html>
   );

@@ -2,10 +2,8 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence, animate } from "framer-motion";
-import { useLanguage } from "../context/LanguageContext";
 
 export default function Footer() {
-  const { t } = useLanguage();
   const year = new Date().getFullYear();
   const [isTopHovered, setIsTopHovered] = useState(false);
 
@@ -65,7 +63,7 @@ export default function Footer() {
                 maxWidth: "24rem",
               }}
             >
-              {t.footer.tagline}
+              Bridging industrial automation with modern web engineering.
             </p>
           </div>
 
@@ -81,10 +79,10 @@ export default function Footer() {
                 letterSpacing: "0.14em",
               }}
             >
-              {t.footer.locationStatus}
+              Location &amp; Status
             </span>
             <p style={{ color: "rgba(245, 245, 247, 0.75)", fontSize: "0.84rem" }}>
-              {t.footer.location}
+              Jakarta, Indonesia
             </p>
 
             <div
@@ -110,7 +108,7 @@ export default function Footer() {
                 }}
               />
               <span style={{ color: "#CBEF6C", fontSize: "0.75rem", fontWeight: 600 }}>
-                {t.footer.availability}
+                Open to opportunities
               </span>
             </div>
           </div>
@@ -129,7 +127,7 @@ export default function Footer() {
           }}
         >
           <p style={{ color: "rgba(245, 245, 247, 0.62)", fontSize: "0.76rem" }}>
-            © {year} Kevin Safrisal Maulana. {t.footer.rights}
+            © {year} Kevin Safrisal Maulana. All rights reserved.
           </p>
 
           <motion.a
@@ -143,8 +141,8 @@ export default function Footer() {
               backgroundColor: "rgba(203, 239, 108, 0.14)",
             }}
             whileTap={{ scale: 0.95 }}
-            aria-label={t.footer.scrollTopAria}
-            title={t.footer.scrollTopAria}
+            aria-label="Scroll back to top"
+            title="Scroll back to top"
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -181,7 +179,7 @@ export default function Footer() {
                     color: "#CBEF6C",
                   }}
                 >
-                  {t.footer.topLabel}
+                  Top
                 </motion.span>
               )}
             </AnimatePresence>

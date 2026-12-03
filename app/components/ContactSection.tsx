@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { useLanguage } from "../context/LanguageContext";
 
 const contactChannels = [
   {
@@ -78,8 +77,6 @@ const contactChannels = [
 ];
 
 export default function ContactSection() {
-  const { t } = useLanguage();
-  const c = t.contact;
   const [formState, setFormState] = useState({ name: "", email: "", message: "" });
   const [isSending, setIsSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -114,10 +111,10 @@ export default function ContactSection() {
         setFormState({ name: "", email: "", message: "" });
         setTimeout(() => setSubmitted(false), 5000);
       } else {
-        setErrorMessage(data.message || c.errorFallback);
+        setErrorMessage(data.message || "Failed to send message. Please try again.");
       }
     } catch {
-      setErrorMessage(c.errorNetwork);
+      setErrorMessage("Something went wrong. Please check your internet connection.");
     } finally {
       setIsSending(false);
     }
@@ -183,7 +180,7 @@ export default function ContactSection() {
               marginBottom: "0.65rem",
             }}
           >
-            {c.eyebrow}
+            Get In Touch
           </span>
           <h2
             className="font-display"
@@ -194,7 +191,7 @@ export default function ContactSection() {
               lineHeight: 1.12,
             }}
           >
-            {c.titleStart} <span style={{ color: "#CBEF6C" }}>{c.titleAccent}</span>
+            Let&apos;s <span style={{ color: "#CBEF6C" }}>Work Together</span>
           </h2>
           <p
             style={{
@@ -205,7 +202,7 @@ export default function ContactSection() {
               lineHeight: 1.65,
             }}
           >
-            {c.subtitle}
+            Whether it&apos;s an industrial automation challenge, a web application, or a machine learning problem, reach out directly or send a message.
           </p>
         </motion.div>
 
@@ -266,7 +263,7 @@ export default function ContactSection() {
                       textTransform: "uppercase",
                     }}
                   >
-                    {c.channels[ch.id as keyof typeof c.channels] ?? ch.label}
+                    {ch.label}
                   </div>
                   <div
                     style={{
@@ -306,7 +303,7 @@ export default function ContactSection() {
                   textTransform: "uppercase",
                 }}
               >
-                {c.locationLabel}
+                LOCATION: JAKARTA, INDONESIA
               </div>
               <div
                 className="font-condensed"
@@ -318,7 +315,7 @@ export default function ContactSection() {
                   textTransform: "uppercase",
                 }}
               >
-                {c.timezoneLabel}
+                TIME ZONE: UTC+7 (GMT+7)
               </div>
             </div>
           </motion.div>
@@ -374,7 +371,7 @@ export default function ContactSection() {
                     className="font-display"
                     style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "1.2rem" }}
                   >
-                    {c.formTitle}
+                    Send a Message
                   </h3>
                   <span
                     className="font-condensed"
@@ -386,7 +383,7 @@ export default function ContactSection() {
                       textTransform: "uppercase",
                     }}
                   >
-                    {c.directInbox}
+                    Direct Inbox
                   </span>
                 </div>
 
@@ -407,10 +404,10 @@ export default function ContactSection() {
                       className="font-display"
                       style={{ color: "#CBEF6C", fontWeight: 800, fontSize: "1.3rem", marginBottom: 8 }}
                     >
-                      {c.sentTitle}
+                      Message sent
                     </div>
                     <div style={{ color: "rgba(245, 245, 247, 0.75)", fontSize: "0.9rem" }}>
-                      {c.sentSubtitle}
+                      Thank you for reaching out. I will get back to you soon.
                     </div>
                   </motion.div>
                 ) : (
@@ -434,12 +431,12 @@ export default function ContactSection() {
 
                     <div>
                       <label htmlFor="contact-name" className="font-condensed" style={labelStyle}>
-                        {c.nameLabel}
+                        Name
                       </label>
                       <input
                         id="contact-name"
                         type="text"
-                        placeholder={c.namePlaceholder}
+                        placeholder="Your Name"
                         value={formState.name}
                         onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                         required
@@ -450,12 +447,12 @@ export default function ContactSection() {
 
                     <div>
                       <label htmlFor="contact-email" className="font-condensed" style={labelStyle}>
-                        {c.emailLabel}
+                        Email
                       </label>
                       <input
                         id="contact-email"
                         type="email"
-                        placeholder={c.emailPlaceholder}
+                        placeholder="email@example.com"
                         value={formState.email}
                         onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                         required
@@ -466,11 +463,11 @@ export default function ContactSection() {
 
                     <div>
                       <label htmlFor="contact-message" className="font-condensed" style={labelStyle}>
-                        {c.messageLabel}
+                        Message
                       </label>
                       <textarea
                         id="contact-message"
-                        placeholder={c.messagePlaceholder}
+                        placeholder="Share details about your project or inquiry..."
                         rows={5}
                         value={formState.message}
                         onChange={(e) => setFormState({ ...formState, message: e.target.value })}
@@ -500,7 +497,7 @@ export default function ContactSection() {
                         transition: "all 0.2s",
                       }}
                     >
-                      {isSending ? c.sendingBtn : c.sendBtn}
+                      {isSending ? "Sending message..." : "Send Message"}
                     </motion.button>
                   </form>
                 )}

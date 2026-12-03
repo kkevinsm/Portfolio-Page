@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { useRef, useEffect, useState } from "react";
 import TiltCard from "./TiltCard";
-import { useLanguage } from "../context/LanguageContext";
 
 interface PortfolioItem {
   id: string;
@@ -263,15 +262,6 @@ function ChromeSparkle({
 
 function TradingCard({ item }: { item: PortfolioItem }) {
   const [flipped, setFlipped] = useState(false);
-  const { t } = useLanguage();
-  const fl = t.freelance;
-  const localized = fl.items[item.id] ?? {
-    editionLabel: item.editionLabel,
-    type: item.type,
-    delivery: item.delivery,
-    description: item.description,
-    status: item.status,
-  };
 
   const toggleFlip = () => setFlipped((prev) => !prev);
 
@@ -427,7 +417,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                           textTransform: "uppercase",
                         }}
                       >
-                        {localized.type}
+                        {item.type}
                       </div>
                     </div>
                   )}
@@ -489,7 +479,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                         textTransform: "uppercase",
                       }}
                     >
-                      {fl.cardStatusLabel}
+                      STATUS
                     </div>
                     <div
                       className="font-condensed"
@@ -501,7 +491,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                         marginTop: 2,
                       }}
                     >
-                      {localized.status}
+                      {item.status}
                     </div>
                   </div>
 
@@ -516,7 +506,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                         textTransform: "uppercase",
                       }}
                     >
-                      {fl.cardEditionLabel}
+                      EDITION #
                     </div>
                     <div
                       className="font-condensed"
@@ -553,7 +543,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                       textTransform: "uppercase",
                     }}
                   >
-                    {fl.tapForSpecs}
+                    Tap for specs →
                   </span>
 
                   {item.href && (
@@ -579,7 +569,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                         textDecoration: "none",
                       }}
                     >
-                      <span>{fl.visit}</span>
+                      <span>Visit</span>
                       <svg
                         aria-hidden="true"
                         width="12"
@@ -660,7 +650,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                   textTransform: "uppercase",
                 }}
               >
-                {localized.editionLabel}
+                {item.editionLabel}
               </span>
 
               <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 5 }}>
@@ -777,7 +767,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                   textTransform: "uppercase",
                 }}
               >
-                {localized.editionLabel}
+                {item.editionLabel}
               </span>
 
               <span
@@ -844,10 +834,10 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                       className="font-display"
                       style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.46rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
                     >
-                      {fl.typeLabel}
+                      TYPE
                     </div>
                     <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.82rem", fontWeight: 700, lineHeight: 1.18, marginTop: 1 }}>
-                      {localized.type}
+                      {item.type}
                     </div>
                   </div>
                   <div>
@@ -855,7 +845,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                       className="font-display"
                       style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.46rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
                     >
-                      {fl.stackLabel}
+                      STACK
                     </div>
                     <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.82rem", fontWeight: 700, lineHeight: 1.18, marginTop: 1 }}>
                       {item.primaryStack}
@@ -866,10 +856,10 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                       className="font-display"
                       style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.46rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
                     >
-                      {fl.deliveryLabel}
+                      DELIVERY
                     </div>
                     <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.82rem", fontWeight: 700, lineHeight: 1.18, marginTop: 1 }}>
-                      {localized.delivery}
+                      {item.delivery}
                     </div>
                   </div>
                   <div>
@@ -877,7 +867,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                       className="font-display"
                       style={{ color: "rgba(255,255,255,0.78)", fontSize: "0.46rem", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}
                     >
-                      {fl.yearLabel}
+                      YEAR
                     </div>
                     <div className="font-condensed" style={{ color: "#FFFFFF", fontSize: "0.82rem", fontWeight: 700, lineHeight: 1.18, marginTop: 1 }}>
                       {item.year}
@@ -898,7 +888,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                     overflow: "hidden",
                   }}
                 >
-                  {localized.description}
+                  {item.description}
                 </p>
 
                 {/* Tech Tags */}
@@ -976,10 +966,10 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                         textTransform: "uppercase",
                       }}
                     >
-                      {item.href ? fl.liveLinkLabel : fl.deploymentLabel}
+                      {item.href ? "LIVE LINK" : "DEPLOYMENT"}
                     </div>
                     <div style={{ color: "#FFFFFF", fontSize: "0.72rem", fontWeight: 700 }}>
-                      {item.href ? localized.status : fl.internalLabel}
+                      {item.href ? item.status : "Internal"}
                     </div>
                   </div>
                 </div>
@@ -1033,8 +1023,6 @@ function TradingCard({ item }: { item: PortfolioItem }) {
 }
 
 export default function FreelanceSection() {
-  const { t } = useLanguage();
-  const fl = t.freelance;
   const scrollRef = useRef<HTMLDivElement>(null);
   const isAnimatingRef = useRef(false);
 
@@ -1139,7 +1127,7 @@ export default function FreelanceSection() {
               marginBottom: "0.6rem",
             }}
           >
-            {fl.eyebrow}
+            Collectible Editions · Tap Any Card To Flip
           </span>
 
           <div
@@ -1161,10 +1149,10 @@ export default function FreelanceSection() {
                   lineHeight: 1.12,
                 }}
               >
-                {fl.titleStart} <span style={{ color: "#7CE8FF" }}>{fl.titleAccent}</span> {fl.titleEnd}
+                Web <span style={{ color: "#7CE8FF" }}>Development</span> Portfolio
               </h2>
               <p style={{ color: "rgba(245, 245, 247, 0.65)", fontSize: "0.92rem", marginTop: "0.6rem" }}>
-                {fl.subtitle}
+                Client websites and custom web applications delivered under Bangun Program Jaya.
               </p>
             </div>
 
@@ -1176,7 +1164,7 @@ export default function FreelanceSection() {
                   whileHover={{ scale: 1.06, borderColor: "#7CE8FF", backgroundColor: "rgba(124,232,255,0.14)" }}
                   whileTap={{ scale: 0.94 }}
                   onClick={() => scroll("left")}
-                  aria-label={fl.scrollLeftAria}
+                  aria-label="Scroll projects left"
                   style={{
                     width: 44,
                     height: 44,
@@ -1198,7 +1186,7 @@ export default function FreelanceSection() {
                   whileHover={{ scale: 1.06, borderColor: "#7CE8FF", backgroundColor: "rgba(124,232,255,0.14)" }}
                   whileTap={{ scale: 0.94 }}
                   onClick={() => scroll("right")}
-                  aria-label={fl.scrollRightAria}
+                  aria-label="Scroll projects right"
                   style={{
                     width: 44,
                     height: 44,
@@ -1263,7 +1251,7 @@ export default function FreelanceSection() {
                       letterSpacing: "0.08em",
                     }}
                   >
-                    {fl.vendorSubtitle}
+                    Web Development Vendor
                   </div>
                 </div>
               </div>
@@ -1321,7 +1309,7 @@ export default function FreelanceSection() {
           style={{ marginTop: "2.25rem", textAlign: "center" }}
         >
           <p style={{ color: "rgba(245, 245, 247, 0.65)", fontSize: "0.86rem" }}>
-            {fl.ctaPrefix}{" "}
+            Need a website or custom platform?{" "}
             <a
               href="#contact"
               style={{
@@ -1332,9 +1320,9 @@ export default function FreelanceSection() {
                 paddingBottom: 1,
               }}
             >
-              {fl.ctaLink}
+              Start a conversation
             </a>
-            {fl.ctaSuffix}
+            , available for new freelance projects.
           </p>
         </motion.div>
       </div>
