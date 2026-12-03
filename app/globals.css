@@ -254,9 +254,49 @@ body {
   display: inline-block;
 }
 
-/* Placeholder styling */
+/* Placeholder styling (WCAG AA >= 4.5:1 on #1B1B21) */
 ::placeholder {
-  color: rgba(255, 255, 255, 0.34);
+  color: rgba(245, 245, 247, 0.58);
+}
+
+/* Base interactive affordances (R-39) & keyboard focus ring (R-32) */
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+[role="button"] {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+textarea:disabled,
+select:disabled {
+  cursor: not-allowed;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent-lime);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Input focus */

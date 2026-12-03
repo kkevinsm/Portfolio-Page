@@ -105,7 +105,7 @@ export default function Footer() {
             <span
               className="font-condensed"
               style={{
-                color: "rgba(245, 245, 247, 0.48)",
+                color: "rgba(245, 245, 247, 0.65)",
                 fontSize: "0.75rem",
                 fontWeight: 700,
                 textTransform: "uppercase",
@@ -159,7 +159,7 @@ export default function Footer() {
             gap: "0.85rem",
           }}
         >
-          <p style={{ color: "rgba(245, 245, 247, 0.45)", fontSize: "0.76rem" }}>
+          <p style={{ color: "rgba(245, 245, 247, 0.62)", fontSize: "0.76rem" }}>
             © {year} Kevin Safrisal Maulana. All rights reserved.
           </p>
 

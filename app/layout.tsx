@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Kevin Safrisal Maulana | Industrial Automation & Full-Stack Engineer",
   description:
-    "Portfolio of Kevin Safrisal Maulana — Automation Engineering student at ITS specializing in PLC programming, SCADA systems, Machine Learning, and Full-Stack Web Development.",
+    "Portfolio of Kevin Safrisal Maulana, Automation Engineering student at ITS specializing in PLC programming, SCADA systems, Machine Learning, and Full-Stack Web Development.",
   keywords: [
     "Kevin Safrisal Maulana",
     "PLC Programming",

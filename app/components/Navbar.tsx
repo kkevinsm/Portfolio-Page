@@ -181,19 +181,6 @@ export default function Navbar() {
             >
               Kevin Safrisal <span style={{ color: "#CBEF6C" }}>Maulana</span>
             </span>
-            <motion.span
-              animate={{ scale: [1, 1.35, 1], opacity: [1, 0.45, 1] }}
-              transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
-              style={{
-                width: 6,
-                height: 6,
-                borderRadius: "50%",
-                background: "#CBEF6C",
-                boxShadow: "0 0 8px rgba(203, 239, 108, 0.7)",
-                display: "inline-block",
-                flexShrink: 0,
-              }}
-            />
           </motion.a>
 
           {/* ── Center Nav Links (Desktop) ── */}
@@ -280,8 +267,8 @@ export default function Navbar() {
                   border: "1px solid rgba(203, 239, 108, 0.45)",
                   borderRadius: 9999,
                   cursor: "pointer",
-                  width: 38,
-                  height: 38,
+                  width: 44,
+                  height: 44,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",

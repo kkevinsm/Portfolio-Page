@@ -346,7 +346,7 @@ export default function EducationSection() {
                     >
                       {education.gpa}
                     </span>
-                    <span style={{ color: "rgba(245, 245, 247, 0.45)", fontSize: "0.85rem", fontWeight: 600 }}>
+                    <span style={{ color: "rgba(245, 245, 247, 0.65)", fontSize: "0.85rem", fontWeight: 600 }}>
                       / {education.gpaMax}
                     </span>
                   </div>

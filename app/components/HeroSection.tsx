@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import CvModal from "./CvModal";
 
 const codeLines = [
-  { type: "comment", content: "# LSTM Autoencoder — Anomaly Detection" },
+  { type: "comment", content: "# LSTM Autoencoder: Anomaly Detection" },
   { type: "keyword", content: "import", rest: " torch" },
   { type: "keyword", content: "from", rest: " torch.nn import LSTM, Linear, MSELoss" },
   { type: "blank" },
@@ -89,38 +89,19 @@ export default function HeroSection() {
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           style={{ display: "flex", flexDirection: "column", gap: "1.75rem" }}
         >
-          {/* Greeting Badge */}
-          <div>
-            <span
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 10,
-                background: "rgba(18, 18, 22, 0.82)",
-                backdropFilter: "blur(12px)",
-                border: "1px solid rgba(203, 239, 108, 0.38)",
-                color: "#CBEF6C",
-                fontSize: "0.82rem",
-                padding: "7px 18px",
-                borderRadius: 9999,
-                fontWeight: 600,
-                letterSpacing: "0.01em",
-                boxShadow: "0 0 24px -6px rgba(203, 239, 108, 0.28)",
-              }}
-            >
-              <span
-                style={{
-                  width: 8,
-                  height: 8,
-                  borderRadius: "50%",
-                  background: "#CBEF6C",
-                  boxShadow: "0 0 10px #CBEF6C",
-                  display: "inline-block",
-                }}
-              />
-              Hi, I am Kevin Safrisal Maulana
-            </span>
-          </div>
+          {/* Intro label */}
+          <p
+            className="font-condensed"
+            style={{
+              color: "#CBEF6C",
+              fontSize: "0.92rem",
+              fontWeight: 700,
+              letterSpacing: "0.12em",
+              textTransform: "uppercase",
+            }}
+          >
+            Hi, I am Kevin Safrisal Maulana
+          </p>
 
           {/* Headline — Bold Extended Display */}
           <h1
@@ -199,8 +180,7 @@ export default function HeroSection() {
                 padding: "13px 30px",
                 borderRadius: 9999,
                 fontSize: "0.9rem",
-                background: "rgba(18, 18, 22, 0.72)",
-                backdropFilter: "blur(8px)",
+                background: "rgba(18, 18, 22, 0.85)",
                 cursor: "pointer",
               }}
             >
@@ -218,8 +198,7 @@ export default function HeroSection() {
                 transition={{ delay: 0.45 + i * 0.1, duration: 0.65 }}
                 whileHover={{ y: -3, borderColor: `${item.accent}66` }}
                 style={{
-                  background: "rgba(18, 18, 22, 0.85)",
-                  backdropFilter: "blur(12px)",
+                  background: "#15151A",
                   border: "1px solid rgba(255, 255, 255, 0.1)",
                   borderRadius: "1.15rem",
                   padding: "16px 20px",
@@ -462,18 +441,17 @@ export default function HeroSection() {
                   </motion.div>
                 ))}
 
-                {/* Blinking cursor */}
+                {/* Static terminal cursor */}
                 <div style={{ display: "flex", marginTop: 6 }}>
                   <span style={{ width: 28, flexShrink: 0 }} />
-                  <motion.span
-                    animate={{ opacity: [1, 0, 1] }}
-                    transition={{ repeat: Infinity, duration: 1 }}
+                  <span
+                    aria-hidden="true"
                     style={{
                       width: 8,
                       height: 16,
                       background: "#CBEF6C",
                       borderRadius: 2,
-                      boxShadow: "0 0 8px rgba(203, 239, 108, 0.65)",
+                      display: "inline-block",
                     }}
                   />
                 </div>

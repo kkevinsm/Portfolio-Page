@@ -182,7 +182,7 @@ function ScreenshotSlot({
         {serial}
       </span>
       <p style={{ color: "#F5F5F7", fontSize: "0.78rem", fontWeight: 600 }}>{title}</p>
-      <p style={{ color: "rgba(245, 245, 247, 0.5)", fontSize: "0.68rem" }}>
+      <p style={{ color: "rgba(245, 245, 247, 0.65)", fontSize: "0.68rem" }}>
         Screenshot preview coming soon
       </p>
     </div>
@@ -645,7 +645,7 @@ export default function FreelanceSection() {
                         </svg>
                       </a>
                     ) : (
-                      <span style={{ color: "rgba(245, 245, 247, 0.45)", fontSize: "0.74rem" }}>
+                      <span style={{ color: "rgba(245, 245, 247, 0.65)", fontSize: "0.74rem" }}>
                         {item.url}
                       </span>
                     )}

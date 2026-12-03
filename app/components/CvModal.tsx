@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface CvModalProps {
@@ -8,6 +9,15 @@ interface CvModalProps {
 }
 
 export default function CvModal({ isOpen, onClose }: CvModalProps) {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -32,6 +42,9 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
           }}
         >
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Curriculum Vitae preview"
             initial={{ scale: 0.94, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.94, opacity: 0, y: 20 }}
@@ -68,7 +81,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                   className="font-display"
                   style={{ color: "#CBEF6C", fontWeight: 700, fontSize: "0.95rem", letterSpacing: "-0.01em" }}
                 >
-                  Curriculum Vitae — ATS Preview
+                  Curriculum Vitae: ATS Preview
                 </span>
                 <span
                   className="font-condensed"
@@ -94,8 +107,8 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                   background: "rgba(18, 18, 22, 0.7)",
                   border: "1px solid rgba(203, 239, 108, 0.45)",
                   color: "#CBEF6C",
-                  width: "34px",
-                  height: "34px",
+                  width: "44px",
+                  height: "44px",
                   borderRadius: "50%",
                   display: "flex",
                   alignItems: "center",
@@ -413,7 +426,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                     <li><strong style={{ color: "#F5F5F7" }}>Soft Skills:</strong> Collaborative, Leadership, Project Management, Problem solver, Critical thinking, Adaptable.</li>
                     <li><strong style={{ color: "#F5F5F7" }}>Hard Skills:</strong> Web Development Frontend/Backend (HTML, CSS, JS, PHP, Laravel, React), PLC Programming, SCADA, Automation/IoT Programming (C, C++, C#), Python Programming, Embedded System, 3D Design (Autodesk Fusion), Adobe Creative Software, Microsoft Office Software.</li>
                     <li><strong style={{ color: "#F5F5F7" }}>Project-based Learning (College):</strong> Mobile Robot Vacuum Cleaner, Line Tracer Analog Robot.</li>
-                    <li><strong style={{ color: "#F5F5F7" }}>Achievement:</strong> 1st Winner — Final Project at High School with <em>&quot;Prototype Automatic Door Lock system using Mask and Thermal Detection Based on IoT for COVID19 Prevention&quot;</em>.</li>
+                    <li><strong style={{ color: "#F5F5F7" }}>Achievement:</strong> 1st Winner, Final Project at High School with <em>&quot;Prototype Automatic Door Lock system using Mask and Thermal Detection Based on IoT for COVID19 Prevention&quot;</em>.</li>
                     <li><strong style={{ color: "#F5F5F7" }}>Participant:</strong> LIGA PKM VGK ITS 2024 with <em>&quot;AquaVision: Optimising Fish Catching with a Real-Time Integrated Subsea Docking System for Mapping and Detecting Fish Types in the Sea&quot;</em>.</li>
                   </ul>
                 </div>
@@ -434,13 +447,12 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                 flexWrap: "wrap",
               }}
             >
-              <span style={{ color: "rgba(245, 245, 247, 0.45)", fontSize: "0.75rem" }}>
-                Official ATS Resume Preview • Protected View Only
+              <span style={{ color: "rgba(245, 245, 247, 0.65)", fontSize: "0.78rem" }}>
+                Official ATS Resume Preview · View Only
               </span>
               <div style={{ display: "flex", alignItems: "center", gap: "0.65rem" }}>
-                <motion.a
-                  href="/CV_Kevin_Safrisal_Maulana.pdf"
-                  download="CV_Kevin_Safrisal_Maulana.pdf"
+                <motion.button
+                  type="button"
                   onClick={() => {
                     try {
                       window.print();
@@ -456,28 +468,30 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                     color: "#121212",
                     border: "1px solid rgba(203, 239, 108, 0.7)",
                     borderRadius: "9999px",
-                    padding: "8px 20px",
+                    padding: "10px 20px",
+                    minHeight: 44,
                     fontSize: "0.8rem",
                     fontWeight: 700,
                     display: "flex",
                     alignItems: "center",
                     gap: "0.45rem",
-                    textDecoration: "none",
                     cursor: "pointer",
                     whiteSpace: "nowrap",
                   }}
                 >
-                  <span>Download</span>
-                </motion.a>
+                  <span>Print / Save PDF</span>
+                </motion.button>
 
                 <button
+                  type="button"
                   onClick={onClose}
                   style={{
                     background: "rgba(255, 255, 255, 0.05)",
                     color: "#F5F5F7",
                     border: "1px solid rgba(255, 255, 255, 0.18)",
                     borderRadius: "9999px",
-                    padding: "8px 20px",
+                    padding: "10px 20px",
+                    minHeight: 44,
                     fontSize: "0.8rem",
                     fontWeight: 600,
                     cursor: "pointer",
