@@ -274,7 +274,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
 
   return (
     <TiltCard
-      maxTilt={8}
+      maxTilt={6}
       showGlare={false}
       holographic={false}
       style={{
