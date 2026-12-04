@@ -2,6 +2,17 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import * as THREE from "three";
+import {
+  POKEDEX_CARDS,
+  SECRET_RARE_ID,
+  rollPokedexCard,
+  type PokedexCard,
+} from "../data/pokedexCards";
+import {
+  renderPokedexCardTextures,
+  renderCardBackTexture,
+} from "./pokedexCardRenderer";
+import { useCanHover } from "../hooks/useCanHover";
 
 type PackPhase = "sealed" | "tearing" | "opening" | "revealed";
 
@@ -9,6 +20,11 @@ const PACK_W = 2.28;
 const PACK_H = 3.36;
 const TEAR_V = 0.875; // Top 12.5% of the pack is the horizontal rip-off strip
 const TEAR_Y = -PACK_H / 2 + PACK_H * TEAR_V;
+
+const CARD_W = 1.96;
+const CARD_H = 2.74;
+const CARD_R = 0.125;
+const STORAGE_KEY = "kevin-pokedex-collected-v1";
 
 /**
  * Compute pillow-puffy Z displacement + horizontal crimp grooves + corner tension creases
@@ -18,7 +34,6 @@ function computePackZ(u: number, v: number, isBack: boolean): number {
   const crimpTop = 0.905;
   const crimpBottom = 0.095;
 
-  // Smooth mask: 0 in crimp fins, 1 in pillow body
   const smoothstep = (e0: number, e1: number, x: number) => {
     const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
     return t * t * (3 - 2 * t);
@@ -30,7 +45,6 @@ function computePackZ(u: number, v: number, isBack: boolean): number {
   const bodyMaskU =
     smoothstep(0.0, 0.14, u) * (1 - smoothstep(0.86, 1.0, u));
 
-  // Soft pillow dome
   const domeU = Math.pow(Math.sin(Math.PI * u), 0.72);
   const domeV = Math.pow(
     Math.sin(
@@ -41,7 +55,6 @@ function computePackZ(u: number, v: number, isBack: boolean): number {
   );
   let z = 0.012 + 0.195 * domeU * domeV * bodyMaskV * (0.25 + 0.75 * bodyMaskU);
 
-  // Subtle diagonal foil tension creases near the 4 corners of the pillow
   const edgeProxU = Math.pow(Math.abs(u - 0.5) * 2, 2.2);
   const edgeProxV = Math.pow(Math.abs(v - 0.5) * 2, 2.0);
   const crease =
@@ -52,7 +65,6 @@ function computePackZ(u: number, v: number, isBack: boolean): number {
     bodyMaskV;
   z += crease;
 
-  // Horizontal crimped foil grooves on top & bottom heat-seal fins
   const inTopCrimp = smoothstep(crimpTop - 0.015, crimpTop + 0.01, v);
   const inBotCrimp = 1 - smoothstep(crimpBottom - 0.01, crimpBottom + 0.015, v);
   const crimpFactor = Math.max(inTopCrimp, inBotCrimp);
@@ -62,7 +74,6 @@ function computePackZ(u: number, v: number, isBack: boolean): number {
     z = 0.014 + ridges + verticalMicro;
   }
 
-  // Authentic vertical center back fin seam on the back of booster pack
   if (isBack) {
     const centerDist = Math.abs(u - 0.5);
     const fin = Math.exp(-centerDist * 34) * 0.042 * (0.4 + 0.6 * bodyMaskV);
@@ -73,7 +84,7 @@ function computePackZ(u: number, v: number, isBack: boolean): number {
 }
 
 /**
- * Build a sealed 3D foil segment (either the lower pouch body or the top tear-off strip)
+ * Build a sealed 3D foil segment (lower pouch body or top tear-off strip)
  * with front sheet, back sheet, and stitched perimeter walls.
  */
 function buildFoilSegmentGeometry(
@@ -92,7 +103,6 @@ function buildFoilSegmentGeometry(
   const cols = segU + 1;
   const rows = segV + 1;
 
-  // 1. Front sheet (uv.x from 0..1, uv.y from vMin..vMax)
   const frontStart = 0;
   for (let iy = 0; iy < rows; iy++) {
     const ty = iy / segV;
@@ -118,7 +128,6 @@ function buildFoilSegmentGeometry(
     }
   }
 
-  // 2. Back sheet (flipped winding so normals face -Z; u mirrored so back text reads cleanly)
   const backStart = positions.length / 3;
   for (let iy = 0; iy < rows; iy++) {
     const ty = iy / segV;
@@ -144,7 +153,6 @@ function buildFoilSegmentGeometry(
     }
   }
 
-  // Helper to stitch two vertex chains (front & back edges) with quads
   const stitchEdge = (
     frontIdxFn: (i: number) => number,
     backIdxFn: (i: number) => number,
@@ -176,21 +184,18 @@ function buildFoilSegmentGeometry(
     }
   };
 
-  // Left sealed edge (ix = 0)
   stitchEdge(
     (i) => frontStart + i * cols,
     (i) => backStart + i * cols,
     segV,
     false
   );
-  // Right sealed edge (ix = segU)
   stitchEdge(
     (i) => frontStart + i * cols + segU,
     (i) => backStart + i * cols + segU,
     segV,
     true
   );
-  // Bottom sealed edge (iy = 0)
   if (closeBottom) {
     stitchEdge(
       (i) => frontStart + i,
@@ -199,7 +204,6 @@ function buildFoilSegmentGeometry(
       true
     );
   }
-  // Top sealed edge (iy = segV)
   if (closeTop) {
     stitchEdge(
       (i) => frontStart + segV * cols + i,
@@ -218,19 +222,10 @@ function buildFoilSegmentGeometry(
   return geom;
 }
 
-/**
- * Build a crisp 3D rounded-corner solid white card mesh.
- */
-function buildBlankCardGeometry(
-  w = 1.92,
-  h = 2.68,
-  depth = 0.032,
-  radius = 0.13
-): THREE.BufferGeometry {
+function makeRoundedCardShape(w: number, h: number, radius: number): THREE.Shape {
   const shape = new THREE.Shape();
   const x = -w / 2;
   const y = -h / 2;
-
   shape.moveTo(x + radius, y);
   shape.lineTo(x + w - radius, y);
   shape.quadraticCurveTo(x + w, y, x + w, y + radius);
@@ -240,13 +235,43 @@ function buildBlankCardGeometry(
   shape.quadraticCurveTo(x, y + h, x, y + h - radius);
   shape.lineTo(x, y + radius);
   shape.quadraticCurveTo(x, y, x + radius, y);
+  return shape;
+}
 
+/**
+ * Rounded-rectangle flat face with exact normalized 0..1 UVs for pixel-sharp card artwork.
+ */
+function buildCardFaceGeometry(w = CARD_W, h = CARD_H, radius = CARD_R): THREE.BufferGeometry {
+  const shape = makeRoundedCardShape(w, h, radius);
+  const geom = new THREE.ShapeGeometry(shape, 18);
+  const pos = geom.attributes.position;
+  const uvs = new Float32Array(pos.count * 2);
+  for (let i = 0; i < pos.count; i++) {
+    const px = pos.getX(i);
+    const py = pos.getY(i);
+    uvs[i * 2] = (px + w / 2) / w;
+    uvs[i * 2 + 1] = (py + h / 2) / h;
+  }
+  geom.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
+  return geom;
+}
+
+/**
+ * Beveled metallic edge core for 3D cardstock thickness.
+ */
+function buildCardEdgeCoreGeometry(
+  w = CARD_W,
+  h = CARD_H,
+  depth = 0.026,
+  radius = CARD_R
+): THREE.BufferGeometry {
+  const shape = makeRoundedCardShape(w - 0.01, h - 0.01, radius);
   const geom = new THREE.ExtrudeGeometry(shape, {
     depth,
     bevelEnabled: true,
-    bevelThickness: 0.008,
-    bevelSize: 0.008,
-    bevelSegments: 3,
+    bevelThickness: 0.006,
+    bevelSize: 0.006,
+    bevelSegments: 2,
     curveSegments: 16,
   });
   geom.center();
@@ -254,9 +279,7 @@ function buildBlankCardGeometry(
 }
 
 /**
- * Draw high-DPI procedural textures matching the Spotify Wrapped pearlescent foil pack reference:
- * Returns both a base pearl-pastel color texture AND an ink-mask texture so the shader keeps
- * black typography razor-sharp while bare foil shimmers with full 3D iridescence.
+ * Draw high-DPI procedural textures matching the Spotify Wrapped pearlescent foil pack reference.
  */
 function createPackTextures(): {
   frontColorTex: THREE.CanvasTexture;
@@ -268,7 +291,6 @@ function createPackTextures(): {
   const H = 1500;
 
   const paintFoilBase = (ctx: CanvasRenderingContext2D, isBack: boolean) => {
-    // Luminous pearlescent silvery-white base
     const baseGrad = ctx.createLinearGradient(0, 0, W, H);
     baseGrad.addColorStop(0, "#eef7fb");
     baseGrad.addColorStop(0.28, "#f7f2fb");
@@ -278,7 +300,6 @@ function createPackTextures(): {
     ctx.fillStyle = baseGrad;
     ctx.fillRect(0, 0, W, H);
 
-    // Soft pastel iridescent blooms (cyan, orchid-pink, lavender, mint) like the reference
     const blooms: Array<[number, number, number, string]> = isBack
       ? [
           [W * 0.25, H * 0.25, W * 0.65, "rgba(182, 240, 255, 0.45)"],
@@ -303,7 +324,6 @@ function createPackTextures(): {
       ctx.fillRect(0, 0, W, H);
     }
 
-    // Subtle edge foil shading to accentuate pillow tension
     const leftEdge = ctx.createLinearGradient(0, 0, W * 0.11, 0);
     leftEdge.addColorStop(0, "rgba(120, 145, 175, 0.28)");
     leftEdge.addColorStop(0.45, "rgba(255, 255, 255, 0.32)");
@@ -318,7 +338,6 @@ function createPackTextures(): {
     ctx.fillStyle = rightEdge;
     ctx.fillRect(W * 0.88, 0, W * 0.12, H);
 
-    // Top & bottom horizontal crimped foil bands
     const drawCrimpBand = (yStart: number, bandH: number) => {
       const bandGrad = ctx.createLinearGradient(0, yStart, 0, yStart + bandH);
       bandGrad.addColorStop(0, "rgba(255, 255, 255, 0.5)");
@@ -329,7 +348,6 @@ function createPackTextures(): {
       ctx.fillStyle = bandGrad;
       ctx.fillRect(0, yStart, W, bandH);
 
-      // Horizontal seal lines
       for (let y = yStart + 6; y < yStart + bandH; y += 11) {
         ctx.fillStyle = "rgba(255, 255, 255, 0.52)";
         ctx.fillRect(0, y, W, 3);
@@ -337,7 +355,6 @@ function createPackTextures(): {
         ctx.fillRect(0, y + 3, W, 2.5);
       }
 
-      // Crisp metallic heat-seal crease border
       ctx.fillStyle = "rgba(95, 115, 155, 0.32)";
       ctx.fillRect(0, yStart === 0 ? bandH - 3 : yStart, W, 3);
     };
@@ -345,7 +362,6 @@ function createPackTextures(): {
     drawCrimpBand(0, H * 0.095);
     drawCrimpBand(H * 0.905, H * 0.095);
 
-    // Subtle tear perforation notch marks along the tear line (y = H * (1 - TEAR_V))
     const tearPixelY = H * (1 - TEAR_V);
     ctx.save();
     ctx.strokeStyle = "rgba(90, 105, 140, 0.22)";
@@ -357,7 +373,6 @@ function createPackTextures(): {
     ctx.stroke();
     ctx.restore();
 
-    // Small V-notches on left and right edges at the tear line
     ctx.fillStyle = "rgba(60, 70, 95, 0.45)";
     ctx.beginPath();
     ctx.moveTo(0, tearPixelY - 12);
@@ -373,7 +388,6 @@ function createPackTextures(): {
     ctx.closePath();
     ctx.fill();
 
-    // Center vertical foil flap shadow on back
     if (isBack) {
       const seam = ctx.createLinearGradient(W * 0.45, 0, W * 0.55, 0);
       seam.addColorStop(0, "rgba(255,255,255,0)");
@@ -386,7 +400,6 @@ function createPackTextures(): {
     }
   };
 
-  // --- FRONT CANVAS ---
   const frontColorCanvas = document.createElement("canvas");
   frontColorCanvas.width = W;
   frontColorCanvas.height = H;
@@ -400,15 +413,12 @@ function createPackTextures(): {
   fiCtx.fillStyle = "#000000";
   fiCtx.fillRect(0, 0, W, H);
 
-  // Helper to paint black print on BOTH color canvas (deep black) and ink mask (white = ink)
   const drawFrontPrint = (ctx: CanvasRenderingContext2D, color: string) => {
     ctx.save();
     ctx.fillStyle = color;
     ctx.strokeStyle = color;
     ctx.textBaseline = "alphabetic";
 
-    // Giant stacked editorial display headline (matching "Your / Top 5 / Artists")
-    // Condensed horizontally via scale(0.70, 1.08) with generous clearance before right spine
     const lines = ["Kev's", "Booster", "Pack EX"];
     const startY = 478;
     const lineStep = 236;
@@ -421,14 +431,12 @@ function createPackTextures(): {
       ctx.restore();
     });
 
-    // Right vertical spine: black circle "K" badge + "2026" bold + "PORTFOLIO" outline!
     const spineX = W - 110;
     const badgeY = 300;
     ctx.beginPath();
     ctx.arc(spineX, badgeY, 54, 0, Math.PI * 2);
     ctx.fill();
 
-    // Cutout / contrast K inside circle
     ctx.save();
     ctx.fillStyle = color === "#FFFFFF" ? "#000000" : "#eef6fa";
     ctx.font = "800 58px Outfit, Poppins, sans-serif";
@@ -437,7 +445,6 @@ function createPackTextures(): {
     ctx.fillText("K", spineX, badgeY + 3);
     ctx.restore();
 
-    // Rotated "2026" (solid heavy) + "PORTFOLIO" (sleek outlined)
     ctx.save();
     ctx.translate(spineX, badgeY + 76);
     ctx.rotate(Math.PI / 2);
@@ -450,14 +457,12 @@ function createPackTextures(): {
     ctx.fillText("2026", 0, 0);
     const yearW = ctx.measureText("2026").width;
 
-    // Outlined "PORTFOLIO" right after "2026"
     ctx.font = "700 102px Outfit, Poppins, sans-serif";
     ctx.lineWidth = 4.2;
     ctx.strokeText("PORTFOLIO", yearW + 8, 0);
     ctx.restore();
     ctx.restore();
 
-    // Bottom left: "TRADING CARD PACK"
     ctx.save();
     ctx.translate(68, H - 208);
     ctx.scale(1.04, 0.96);
@@ -465,7 +470,6 @@ function createPackTextures(): {
     ctx.fillText("TRADING CARD PACK", 0, 0);
     ctx.restore();
 
-    // Bottom right: "#1-6"
     ctx.save();
     ctx.textAlign = "right";
     ctx.font = "800 42px Outfit, Poppins, sans-serif";
@@ -478,7 +482,6 @@ function createPackTextures(): {
   drawFrontPrint(fCtx, "#0B0B0F");
   drawFrontPrint(fiCtx, "#FFFFFF");
 
-  // --- BACK CANVAS ---
   const backColorCanvas = document.createElement("canvas");
   backColorCanvas.width = W;
   backColorCanvas.height = H;
@@ -498,18 +501,15 @@ function createPackTextures(): {
     ctx.strokeStyle = color;
     ctx.textAlign = "center";
 
-    // Top label
     ctx.font = "800 30px Outfit, Poppins, sans-serif";
-    ctx.fillText("SERIES 01 · 2026 PORTFOLIO EDITION", W / 2, 265);
+    ctx.fillText("SERIES 01 · ENGINEERING POKÉDEX", W / 2, 265);
 
-    // Thin divider
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(110, 295);
     ctx.lineTo(W - 110, 295);
     ctx.stroke();
 
-    // Center emblem
     ctx.beginPath();
     ctx.arc(W / 2, 620, 74, 0, Math.PI * 2);
     ctx.lineWidth = 6;
@@ -524,22 +524,19 @@ function createPackTextures(): {
     ctx.fillText("KEVIN SAFRISAL MAULANA", W / 2, 770);
 
     ctx.font = "600 28px Outfit, Poppins, sans-serif";
-    ctx.fillText("CONTAINS 1 COLLECTIBLE MYSTERY CARD", W / 2, 828);
+    ctx.fillText("CONTAINS 1 RANDOM TECH-MONSTER CARD", W / 2, 828);
 
-    // Rarity odds pill box
     ctx.lineWidth = 3;
     ctx.strokeRect(190, 880, W - 380, 92);
     ctx.font = "700 26px Outfit, Poppins, sans-serif";
-    ctx.fillText("5 COMMON   ·   1 SECRET RARE", W / 2, 936);
+    ctx.fillText("5 COMMON   ·   1 SECRET RARE ★", W / 2, 936);
 
-    // Bottom left info
     ctx.textAlign = "left";
     ctx.font = "700 24px Outfit, Poppins, sans-serif";
     ctx.fillText("SWIPE TOP TO RIP OPEN", 96, H - 255);
     ctx.font = "600 22px Outfit, Poppins, sans-serif";
     ctx.fillText("KEVINSAFRISAL.WEB.ID", 96, H - 215);
 
-    // Minimalist barcode bottom right
     const barX = W - 310;
     const barY = H - 295;
     const barPattern = [4, 2, 7, 3, 2, 6, 2, 4, 8, 2, 3, 5, 2, 7, 3, 4, 2, 6, 3, 5, 2, 4];
@@ -560,9 +557,7 @@ function createPackTextures(): {
   const makeTex = (canvas: HTMLCanvasElement, isColor: boolean) => {
     const tex = new THREE.CanvasTexture(canvas);
     tex.anisotropy = 4;
-    if (isColor) {
-      tex.colorSpace = THREE.SRGBColorSpace;
-    }
+    if (isColor) tex.colorSpace = THREE.SRGBColorSpace;
     tex.needsUpdate = true;
     return tex;
   };
@@ -592,21 +587,17 @@ const FOIL_VERTEX_SHADER = /* glsl */ `
     vSide = aSide;
     vec3 pos = position;
 
-    // Subtle foil micro-crinkle vibration when user drags the top strip
     if (uCrinkle > 0.001) {
       float wave = sin(pos.x * 18.0 + pos.y * 24.0 + uCrinkle * 40.0);
       pos.z += wave * 0.012 * uCrinkle;
     }
 
-    // Progressive horizontal rip-open curl on the top tear strip
-    // Uses physical position.x so front sheet, back sheet, and edge walls peel together in lockstep
     if (uIsTopStrip > 0.5 && uTearProgress > 0.001) {
       float xNorm = clamp((pos.x / 2.28) + 0.5, 0.0, 1.0);
       float uAlong = uTearDir > 0.0 ? xNorm : (1.0 - xNorm);
       float peel = clamp((uTearProgress * 1.32 - uAlong) / 0.42, 0.0, 1.0);
       float easePeel = peel * peel * (3.0 - 2.0 * peel);
 
-      // Lift upward, curl back slightly, and pull away along tear direction
       pos.y += easePeel * (0.28 + 0.48 * uTearProgress);
       pos.z += sin(easePeel * 3.14159) * 0.28 + easePeel * 0.14;
       pos.x += uTearDir * easePeel * 0.22 * uTearProgress;
@@ -633,7 +624,6 @@ const FOIL_FRAGMENT_SHADER = /* glsl */ `
   uniform float uOpacity;
   uniform float uTearHighlight;
 
-  // Smooth pearlescent rainbow cosine palette (cyan -> orchid pink -> lavender -> mint)
   vec3 iridPalette(float t) {
     vec3 a = vec3(0.84, 0.88, 0.93);
     vec3 b = vec3(0.18, 0.17, 0.21);
@@ -659,11 +649,9 @@ const FOIL_FRAGMENT_SHADER = /* glsl */ `
       ? 0.0
       : (isBack ? texture2D(uBackInk, vUv).r : texture2D(uFrontInk, vUv).r);
 
-    // Dynamic angle-dependent iridescent foil shift
     float phase = ndotv * 1.45 + vUv.x * 0.55 - vUv.y * 0.42 + sin(uTime * 0.55) * 0.06;
     vec3 irid = iridPalette(phase);
 
-    // Three-point studio lighting for crisp metallic pillow contours
     vec3 L1 = normalize(vec3(0.55, 0.72, 0.95));
     vec3 L2 = normalize(vec3(-0.75, -0.35, 0.7));
     vec3 H1 = normalize(L1 + V);
@@ -674,19 +662,16 @@ const FOIL_FRAGMENT_SHADER = /* glsl */ `
     float spec1 = pow(max(dot(N, H1), 0.0), 34.0);
     float spec2 = pow(max(dot(N, H2), 0.0), 18.0);
 
-    // Metallic foil blend
     vec3 foilLit = mix(baseCol, irid, 0.42 + fresnel * 0.36);
     foilLit *= (0.76 + 0.30 * diff1 + 0.14 * diff2);
     foilLit += vec3(0.95, 0.98, 1.0) * spec1 * 0.48;
     foilLit += irid * spec2 * 0.28;
     foilLit += irid * fresnel * 0.22;
 
-    // Subtle sheen along the top tear line when user hovers/swipes it
     float distToTear = abs(vUv.y - 0.875);
     float tearGlow = smoothstep(0.014, 0.0, distToTear) * uTearHighlight;
     foilLit += vec3(0.82, 0.96, 0.48) * tearGlow * 0.45;
 
-    // Deep crisp printed black ink with subtle satin gloss (keeps text sharp at all angles)
     vec3 inkCol = vec3(0.045, 0.048, 0.062) + vec3(0.14) * spec1;
     vec3 finalCol = mix(foilLit, inkCol, smoothstep(0.15, 0.75, inkMask));
 
@@ -694,16 +679,142 @@ const FOIL_FRAGMENT_SHADER = /* glsl */ `
   }
 `;
 
+/**
+ * Custom TCG Card Surface Shader:
+ * - Common cards: crisp dark metallic card stock with soft diagonal gloss & frame sheen
+ * - Secret Rare (006/005 ★): full-art prismatic rainbow holo foil + micro-etched foil ridges + sparkle glint
+ */
+const CARD_VERTEX_SHADER = /* glsl */ `
+  varying vec2 vUv;
+  varying vec3 vNormalView;
+  varying vec3 vViewPos;
+
+  void main() {
+    vUv = uv;
+    vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+    vViewPos = -mvPos.xyz;
+    vNormalView = normalize(normalMatrix * normal);
+    gl_Position = projectionMatrix * mvPos;
+  }
+`;
+
+const CARD_FRAGMENT_SHADER = /* glsl */ `
+  varying vec2 vUv;
+  varying vec3 vNormalView;
+  varying vec3 vViewPos;
+
+  uniform sampler2D uCardTex;
+  uniform sampler2D uHoloTex;
+  uniform float uIsSecretRare;
+  uniform float uTime;
+
+  vec3 prismRainbow(float t) {
+    vec3 a = vec3(0.55, 0.58, 0.62);
+    vec3 b = vec3(0.45, 0.42, 0.38);
+    vec3 c = vec3(1.0, 1.0, 1.0);
+    vec3 d = vec3(0.12, 0.42, 0.72);
+    return a + b * cos(6.28318 * (c * t + d));
+  }
+
+  float hash21(vec2 p) {
+    p = fract(p * vec2(234.34, 435.345));
+    p += dot(p, p + 34.23);
+    return fract(p.x * p.y);
+  }
+
+  void main() {
+    vec3 N = normalize(vNormalView);
+    vec3 V = normalize(vViewPos);
+    float ndotv = clamp(dot(N, V), 0.0, 1.0);
+    float fresnel = pow(1.0 - ndotv, 2.0);
+
+    vec3 baseCol = texture2D(uCardTex, vUv).rgb;
+    float holoMask = texture2D(uHoloTex, vUv).r;
+
+    // View-dependent gloss sweep across the card face as it tilts/rotates
+    vec3 L = normalize(vec3(0.5, 0.65, 1.0));
+    vec3 H = normalize(L + V);
+    float spec = pow(max(dot(N, H), 0.0), 28.0);
+    float diagonalBand = exp(-pow(((vUv.x * 0.8 + vUv.y * 0.6) - (0.7 + (N.x * 0.9 - N.y * 0.6))) * 5.2, 2.0));
+
+    vec3 col = baseCol;
+
+    if (uIsSecretRare > 0.5) {
+      // Full-Art Prismatic Rainbow Foil + etched micro-texture
+      float etch = 0.5 + 0.5 * sin((vUv.x * 135.0 + vUv.y * 135.0) + N.x * 14.0);
+      float prismPhase = vUv.x * 0.85 + vUv.y * 0.65 + N.x * 1.45 - N.y * 1.1 + uTime * 0.14;
+      vec3 rainbow = prismRainbow(prismPhase);
+
+      // Subtle holographic stardust sparkles triggered by tilt angle
+      vec2 grid = floor(vUv * vec2(44.0, 62.0));
+      float rnd = hash21(grid);
+      float glint = step(0.92, rnd) * pow(max(0.0, sin(rnd * 28.0 + N.x * 11.0 + N.y * 9.0 + uTime * 1.8)), 6.0);
+
+      float foilStrength = holoMask * (0.18 + 0.34 * diagonalBand + 0.24 * fresnel) * (0.78 + 0.22 * etch);
+      col += rainbow * foilStrength;
+      col += vec3(0.84, 0.97, 0.55) * spec * 0.32 * holoMask;
+      col += vec3(1.0, 0.99, 0.95) * glint * 0.85 * holoMask;
+    } else {
+      // Common: sleek metallic silver clearcoat sweep (restrained & refined)
+      vec3 coolSheen = vec3(0.84, 0.88, 0.96);
+      col += coolSheen * (diagonalBand * 0.16 + spec * 0.2 + fresnel * 0.1) * holoMask;
+    }
+
+    gl_FragColor = vec4(col, 1.0);
+  }
+`;
+
 export default function BoosterPack3D() {
+  const canHover = useCanHover();
   const containerRef = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<PackPhase>("sealed");
-  const [tearUI, setTearUI] = useState(0); // 0..1 visual tear bar progress
+  const [tearUI, setTearUI] = useState(0);
   const [webglFailed, setWebglFailed] = useState(false);
 
-  // Mutable animation state shared cleanly between React UI and Three.js rAF loop
+  // Pokédex Gacha & Collection state
+  const [pulledCard, setPulledCard] = useState<PokedexCard | null>(null);
+  const [collectedIds, setCollectedIds] = useState<string[]>([]);
+  const [isNewPull, setIsNewPull] = useState(false);
+
+  // Cached artwork images & Three.js card-texture updater hook
+  const artImagesRef = useRef<Map<string, HTMLImageElement>>(new Map());
+  const applyCardTo3DRef = useRef<((card: PokedexCard) => void) | null>(null);
+  const pullsSinceSecretRef = useRef(0);
+  const lastCardIdRef = useRef<string | null>(null);
+
+  // Hydrate collected Pokédex cards from localStorage
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          setCollectedIds(parsed.filter((id): id is string => typeof id === "string"));
+        }
+      }
+    } catch {
+      // Ignore storage errors in private mode
+    }
+
+    // Preload all 6 custom card artworks immediately so pack rips are instantaneous
+    POKEDEX_CARDS.forEach((card) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = card.image;
+      img.onload = () => {
+        artImagesRef.current.set(card.id, img);
+        // If this card is currently displayed, refresh its crisp texture immediately
+        if (stateRef.current.activeCardId === card.id) {
+          applyCardTo3DRef.current?.(card);
+        }
+      };
+      artImagesRef.current.set(card.id, img);
+    });
+  }, []);
+
   const stateRef = useRef({
     phase: "sealed" as PackPhase,
-    // Rotation & tilt targets (smoothly damped)
+    activeCardId: null as string | null,
     rotY: 0,
     targetRotY: 0,
     rotX: 0,
@@ -712,40 +823,61 @@ export default function BoosterPack3D() {
     velX: 0,
     hoverTiltX: 0,
     hoverTiltY: 0,
-    // Card-specific rotation once revealed
     cardRotY: 0,
     cardTargetRotY: 0,
     cardRotX: 0,
     cardTargetRotX: 0,
     cardVelY: 0,
     cardVelX: 0,
-    // Tear state
     tearProgress: 0,
     targetTearProgress: 0,
-    tearDir: 1, // +1 left-to-right, -1 right-to-left
+    tearDir: 1,
     tearHighlight: 0,
     crinkle: 0,
-    // Reveal timeline progress (0..1)
     openElapsed: 0,
-    // Pointer interaction state
     dragging: false,
     dragMode: "none" as "none" | "rotate" | "tear",
     lastX: 0,
     lastY: 0,
     startX: 0,
     startY: 0,
-    // Visibility pause
     inView: true,
   });
 
-  const triggerInstantRip = useCallback(() => {
+  const startOpeningWithRoll = useCallback(() => {
     const s = stateRef.current;
-    if (s.phase !== "sealed" && s.phase !== "tearing") return;
-    s.tearDir = 1;
+    const rolled = rollPokedexCard(
+      pullsSinceSecretRef.current,
+      lastCardIdRef.current
+    );
+
+    lastCardIdRef.current = rolled.id;
+    if (rolled.id === SECRET_RARE_ID) {
+      pullsSinceSecretRef.current = 0;
+    } else {
+      pullsSinceSecretRef.current += 1;
+    }
+
+    s.activeCardId = rolled.id;
+    applyCardTo3DRef.current?.(rolled);
+    setPulledCard(rolled);
+
+    setCollectedIds((prev) => {
+      const alreadyHas = prev.includes(rolled.id);
+      setIsNewPull(!alreadyHas);
+      if (alreadyHas) return prev;
+      const next = [...prev, rolled.id];
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+
     s.targetTearProgress = 1;
     s.phase = "opening";
     s.openElapsed = 0;
-    // Gently face forward so the tear & card reveal look centered
     const fullTurns = Math.round(s.targetRotY / (Math.PI * 2));
     s.targetRotY = fullTurns * Math.PI * 2;
     s.targetRotX = 0.04;
@@ -754,6 +886,13 @@ export default function BoosterPack3D() {
     setPhase("opening");
     setTearUI(1);
   }, []);
+
+  const triggerInstantRip = useCallback(() => {
+    const s = stateRef.current;
+    if (s.phase !== "sealed" && s.phase !== "tearing") return;
+    s.tearDir = 1;
+    startOpeningWithRoll();
+  }, [startOpeningWithRoll]);
 
   const resetPack = useCallback(() => {
     const s = stateRef.current;
@@ -776,6 +915,39 @@ export default function BoosterPack3D() {
     s.cardVelX = 0;
     setPhase("sealed");
     setTearUI(0);
+    setIsNewPull(false);
+  }, []);
+
+  // Inspect any already-collected card directly in 3D from the mini Pokédex bar
+  const inspectCollectedCard = useCallback((card: PokedexCard) => {
+    const s = stateRef.current;
+    s.activeCardId = card.id;
+    applyCardTo3DRef.current?.(card);
+    setPulledCard(card);
+    setIsNewPull(false);
+    s.phase = "revealed";
+    s.cardRotY = -0.35;
+    s.cardTargetRotY = 0;
+    s.cardRotX = 0.08;
+    s.cardTargetRotX = 0;
+    s.cardVelY = 0;
+    s.cardVelX = 0;
+    setPhase("revealed");
+  }, []);
+
+  const claimSecretRare = useCallback(() => {
+    window.dispatchEvent(
+      new CustomEvent("portfolio:claim-secret-rare", {
+        detail: {
+          message:
+            "Hi Kevin! I just pulled your Secret Rare 006/005 ★ (KEVIN · THE ARCHITECT) card from Kev's Booster Pack EX — let's connect!",
+        },
+      })
+    );
+    const contactEl = document.getElementById("contact");
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }, []);
 
   useEffect(() => {
@@ -799,7 +971,7 @@ export default function BoosterPack3D() {
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.06;
+    renderer.toneMappingExposure = 1.04;
 
     const canvas = renderer.domElement;
     canvas.style.width = "100%";
@@ -813,21 +985,19 @@ export default function BoosterPack3D() {
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
     camera.position.set(0, 0.05, 7.3);
 
-    // Lighting for the solid white 3D card (so its edges & depth read cleanly)
-    const ambient = new THREE.AmbientLight(0xffffff, 0.85);
+    const ambient = new THREE.AmbientLight(0xffffff, 0.9);
     scene.add(ambient);
-    const keyLight = new THREE.DirectionalLight(0xffffff, 0.72);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 0.85);
     keyLight.position.set(3.5, 4.5, 5.5);
     scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0xc7d2fe, 0.45);
+    const rimLight = new THREE.DirectionalLight(0xc7d2fe, 0.5);
     rimLight.position.set(-4, -2, 3);
     scene.add(rimLight);
 
-    // Master group for the sealed/opening booster pack
+    // Master group for booster pack
     const packGroup = new THREE.Group();
     scene.add(packGroup);
 
-    // Create procedural textures (refresh once Google Fonts finish loading for exact Outfit typography)
     let textures = createPackTextures();
 
     const makeFoilMaterial = (isTopStrip: boolean) =>
@@ -861,7 +1031,6 @@ export default function BoosterPack3D() {
     const topMesh = new THREE.Mesh(topGeom, topMat);
     packGroup.add(topMesh);
 
-    // Dark metallic interior strip visible right inside the pouch once top tears open
     const cavityGeom = new THREE.PlaneGeometry(PACK_W * 0.72, 0.036);
     const cavityMat = new THREE.MeshBasicMaterial({
       color: 0x0b0b10,
@@ -874,27 +1043,53 @@ export default function BoosterPack3D() {
     cavityMesh.rotation.x = Math.PI / 2;
     packGroup.add(cavityMesh);
 
-    // Blank Solid White Collectible Card (starts tucked inside pack, emerges on rip)
+    // 3D Collectible Pokédex Card Assembly (beveled edge core + textured holo front + emblem back)
     const cardGroup = new THREE.Group();
-    const cardGeom = buildBlankCardGeometry();
-    const cardMat = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff,
+    const cardCoreGeom = buildCardEdgeCoreGeometry();
+    const cardCoreMat = new THREE.MeshStandardMaterial({
+      color: 0x2a2c38,
+      metalness: 0.72,
       roughness: 0.28,
-      metalness: 0.0,
-      clearcoat: 0.3,
-      clearcoatRoughness: 0.24,
-      emissive: 0xffffff,
-      emissiveIntensity: 0.32,
-      transparent: true,
-      opacity: 1,
     });
-    const cardMesh = new THREE.Mesh(cardGeom, cardMat);
-    cardGroup.add(cardMesh);
+    const cardCoreMesh = new THREE.Mesh(cardCoreGeom, cardCoreMat);
+    cardGroup.add(cardCoreMesh);
+
+    const initialCardTex = renderPokedexCardTextures(POKEDEX_CARDS[0], null);
+    let activeCardColorTex = initialCardTex.colorTex;
+    let activeCardHoloTex = initialCardTex.holoTex;
+
+    const cardFrontGeom = buildCardFaceGeometry();
+    const cardFrontMat = new THREE.ShaderMaterial({
+      vertexShader: CARD_VERTEX_SHADER,
+      fragmentShader: CARD_FRAGMENT_SHADER,
+      uniforms: {
+        uCardTex: { value: activeCardColorTex },
+        uHoloTex: { value: activeCardHoloTex },
+        uIsSecretRare: { value: 0.0 },
+        uTime: { value: 0.0 },
+      },
+    });
+    const cardFrontMesh = new THREE.Mesh(cardFrontGeom, cardFrontMat);
+    cardFrontMesh.position.z = 0.0205;
+    cardGroup.add(cardFrontMesh);
+
+    const cardBackTex = renderCardBackTexture();
+    const cardBackGeom = buildCardFaceGeometry();
+    const cardBackMat = new THREE.MeshStandardMaterial({
+      map: cardBackTex,
+      roughness: 0.36,
+      metalness: 0.25,
+    });
+    const cardBackMesh = new THREE.Mesh(cardBackGeom, cardBackMat);
+    cardBackMesh.position.z = -0.0205;
+    cardBackMesh.rotation.y = Math.PI;
+    cardGroup.add(cardBackMesh);
+
     cardGroup.visible = false;
     scene.add(cardGroup);
 
-    // Subtle foil sparkle particles emitted along the tear line
-    const SPARKLE_COUNT = 26;
+    // Sparkle particles emitted along the tear line (turns golden Acid Lime for Secret Rare!)
+    const SPARKLE_COUNT = 34;
     const sparklePositions = new Float32Array(SPARKLE_COUNT * 3);
     const sparkleVelocities: THREE.Vector3[] = [];
     for (let i = 0; i < SPARKLE_COUNT; i++) {
@@ -903,8 +1098,8 @@ export default function BoosterPack3D() {
       sparklePositions[i * 3 + 2] = 0.2;
       sparkleVelocities.push(
         new THREE.Vector3(
-          (Math.random() - 0.5) * 1.9,
-          0.6 + Math.random() * 1.8,
+          (Math.random() - 0.5) * 2.1,
+          0.6 + Math.random() * 1.9,
           (Math.random() - 0.5) * 1.4
         )
       );
@@ -916,7 +1111,7 @@ export default function BoosterPack3D() {
     );
     const sparkleMat = new THREE.PointsMaterial({
       color: 0xffffff,
-      size: 0.075,
+      size: 0.085,
       transparent: true,
       opacity: 0,
       blending: THREE.AdditiveBlending,
@@ -925,8 +1120,39 @@ export default function BoosterPack3D() {
     const sparkles = new THREE.Points(sparkleGeom, sparkleMat);
     scene.add(sparkles);
 
-    // Refresh canvas textures once custom fonts (Outfit) finish loading
+    // Register dynamic card renderer callback for gacha rolls & Pokédex inspect
     let disposed = false;
+    applyCardTo3DRef.current = (card: PokedexCard) => {
+      if (disposed) return;
+      const img = artImagesRef.current.get(card.id) || null;
+      const next = renderPokedexCardTextures(card, img);
+      cardFrontMat.uniforms.uCardTex.value = next.colorTex;
+      cardFrontMat.uniforms.uHoloTex.value = next.holoTex;
+      cardFrontMat.uniforms.uIsSecretRare.value =
+        card.rarity === "SECRET RARE" ? 1.0 : 0.0;
+
+      // Update cardstock rim & tear sparkles for Secret Rare vs Common
+      if (card.rarity === "SECRET RARE") {
+        cardCoreMat.color.setHex(0xcbef6c);
+        cardCoreMat.metalness = 0.88;
+        cardCoreMat.roughness = 0.18;
+        sparkleMat.color.setHex(0xcbef6c);
+        sparkleMat.size = 0.115;
+      } else {
+        cardCoreMat.color.setHex(0x2a2c38);
+        cardCoreMat.metalness = 0.72;
+        cardCoreMat.roughness = 0.28;
+        sparkleMat.color.setHex(0xffffff);
+        sparkleMat.size = 0.08;
+      }
+
+      activeCardColorTex.dispose();
+      activeCardHoloTex.dispose();
+      activeCardColorTex = next.colorTex;
+      activeCardHoloTex = next.holoTex;
+    };
+
+    // Refresh canvas textures once Google Fonts (Outfit) finish loading
     if (typeof document !== "undefined" && document.fonts?.ready) {
       document.fonts.ready.then(() => {
         if (disposed) return;
@@ -944,16 +1170,22 @@ export default function BoosterPack3D() {
         textures.backColorTex.dispose();
         textures.backInkTex.dispose();
         textures = nextTextures;
+
+        // Also re-render active card if one is open
+        if (stateRef.current.activeCardId) {
+          const active = POKEDEX_CARDS.find(
+            (c) => c.id === stateRef.current.activeCardId
+          );
+          if (active) applyCardTo3DRef.current?.(active);
+        }
       });
     }
 
-    // Resize handling
     const handleResize = () => {
       const rect = container.getBoundingClientRect();
       const width = Math.max(1, rect.width);
       const height = Math.max(1, rect.height);
       camera.aspect = width / height;
-      // Slightly adjust camera distance on narrow screens so pack never clips
       camera.position.z = width < 340 ? 7.9 : 7.2;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height, false);
@@ -962,7 +1194,6 @@ export default function BoosterPack3D() {
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(container);
 
-    // Pause animation loop when scrolled offscreen to save mobile GPU/battery
     const intersectionObserver = new IntersectionObserver(
       (entries) => {
         stateRef.current.inView = entries[0]?.isIntersecting ?? true;
@@ -971,12 +1202,10 @@ export default function BoosterPack3D() {
     );
     intersectionObserver.observe(container);
 
-    // Pointer interaction helpers
     const isPointerInTearZone = (clientX: number, clientY: number) => {
       const rect = canvas.getBoundingClientRect();
       const nx = (clientX - rect.left) / rect.width;
       const ny = (clientY - rect.top) / rect.height;
-      // Top band of the centered pack (~10% to 33% from top of canvas, middle 78% horizontally)
       return nx >= 0.11 && nx <= 0.89 && ny >= 0.08 && ny <= 0.34;
     };
 
@@ -987,7 +1216,7 @@ export default function BoosterPack3D() {
       try {
         canvas.setPointerCapture(e.pointerId);
       } catch {
-        // Ignore synthetic events without active pointerId
+        // Ignore synthetic events
       }
       s.dragging = true;
       s.lastX = e.clientX;
@@ -1018,7 +1247,6 @@ export default function BoosterPack3D() {
       const rect = canvas.getBoundingClientRect();
 
       if (!s.dragging) {
-        // Desktop hover tilt + top tear-line highlight
         if (e.pointerType === "mouse") {
           const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
           const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
@@ -1052,7 +1280,6 @@ export default function BoosterPack3D() {
         s.tearHighlight = 1;
         setTearUI(progress);
 
-        // Subtle physical tug on the pack while ripping
         s.targetRotY =
           Math.round(s.targetRotY / (Math.PI * 2)) * Math.PI * 2 +
           s.tearDir * progress * 0.16;
@@ -1061,14 +1288,7 @@ export default function BoosterPack3D() {
         if (progress >= 0.62) {
           s.dragging = false;
           s.dragMode = "none";
-          s.targetTearProgress = 1;
-          s.phase = "opening";
-          s.openElapsed = 0;
-          const fullTurns = Math.round(s.targetRotY / (Math.PI * 2));
-          s.targetRotY = fullTurns * Math.PI * 2;
-          s.targetRotX = 0.04;
-          setPhase("opening");
-          setTearUI(1);
+          startOpeningWithRoll();
           canvas.style.cursor = "grab";
         }
         return;
@@ -1103,16 +1323,8 @@ export default function BoosterPack3D() {
 
       if (s.dragMode === "tear") {
         if (s.targetTearProgress >= 0.48) {
-          s.targetTearProgress = 1;
-          s.phase = "opening";
-          s.openElapsed = 0;
-          const fullTurns = Math.round(s.targetRotY / (Math.PI * 2));
-          s.targetRotY = fullTurns * Math.PI * 2;
-          s.targetRotX = 0.04;
-          setPhase("opening");
-          setTearUI(1);
+          startOpeningWithRoll();
         } else {
-          // Spring cleanly back to sealed if swipe was too short
           s.targetTearProgress = 0;
           s.phase = "sealed";
           setPhase("sealed");
@@ -1137,7 +1349,6 @@ export default function BoosterPack3D() {
     canvas.addEventListener("pointercancel", onPointerUpOrCancel);
     canvas.addEventListener("pointerleave", onPointerLeave);
 
-    // Main animation loop
     let rafId = 0;
     const clock = new THREE.Clock();
     const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -1153,13 +1364,12 @@ export default function BoosterPack3D() {
       const elapsed = clock.elapsedTime;
       bodyMat.uniforms.uTime.value = elapsed;
       topMat.uniforms.uTime.value = elapsed;
+      cardFrontMat.uniforms.uTime.value = elapsed;
 
-      // Smooth crinkle decay
       s.crinkle += (0 - s.crinkle) * Math.min(1, dt * 8);
       bodyMat.uniforms.uCrinkle.value = s.crinkle * 0.45;
       topMat.uniforms.uCrinkle.value = s.crinkle;
 
-      // Tear highlight pulse when sealed so users notice the horizontal rip zone
       const idlePulse =
         s.phase === "sealed" ? 0.22 + 0.16 * Math.sin(elapsed * 2.6) : 0;
       const targetHighlight = Math.max(idlePulse, s.tearHighlight);
@@ -1169,7 +1379,6 @@ export default function BoosterPack3D() {
       topMat.uniforms.uTearHighlight.value =
         bodyMat.uniforms.uTearHighlight.value;
 
-      // Tear progress spring interpolation
       const tearSpeed = s.phase === "opening" ? 7.5 : 14;
       s.tearProgress +=
         (s.targetTearProgress - s.tearProgress) * Math.min(1, dt * tearSpeed);
@@ -1177,13 +1386,11 @@ export default function BoosterPack3D() {
       topMat.uniforms.uTearDir.value = s.tearDir;
 
       if (s.phase === "sealed" || s.phase === "tearing") {
-        // Inertia when released
         if (!s.dragging) {
           s.targetRotY += s.velY;
           s.targetRotX = Math.max(-0.55, Math.min(0.55, s.targetRotX + s.velX));
           s.velY *= Math.pow(0.92, dt * 60);
           s.velX *= Math.pow(0.92, dt * 60);
-          // Gently return vertical tilt toward 0 when idle
           s.targetRotX *= Math.pow(0.97, dt * 60);
         }
 
@@ -1213,13 +1420,12 @@ export default function BoosterPack3D() {
       } else if (s.phase === "opening") {
         s.openElapsed += dt;
         const t = s.openElapsed;
+        const isSecret = s.activeCardId === SECRET_RARE_ID;
 
-        // Smoothly align pack to face forward
         s.rotY += (s.targetRotY - s.rotY) * Math.min(1, dt * 8);
         s.rotX += (s.targetRotX - s.rotX) * Math.min(1, dt * 8);
         packGroup.rotation.set(s.rotX, s.rotY, 0);
 
-        // Phase 1 (0.0s - 0.55s): Top strip detaches & floats away with spin
         const topFly = Math.max(0, Math.min(1, (t - 0.06) / 0.5));
         const topEase = easeOutCubic(topFly);
         topMesh.position.set(
@@ -1227,49 +1433,54 @@ export default function BoosterPack3D() {
           topEase * 1.25,
           topEase * 0.45
         );
-        topMesh.rotation.set(-topEase * 0.45, s.tearDir * topEase * 0.35, -s.tearDir * topEase * 0.32);
+        topMesh.rotation.set(
+          -topEase * 0.45,
+          s.tearDir * topEase * 0.35,
+          -s.tearDir * topEase * 0.32
+        );
         topMat.uniforms.uOpacity.value = Math.max(0, 1 - topEase * 1.15);
         cavityMat.opacity = 1;
 
-        // Sparkle burst along tear line
-        const sparkT = Math.max(0, Math.min(1, t / 0.72));
-        sparkleMat.opacity = sparkT < 0.25 ? sparkT * 3.5 : Math.max(0, (1 - sparkT) * 1.15);
+        const sparkT = Math.max(0, Math.min(1, t / (isSecret ? 0.95 : 0.72)));
+        sparkleMat.opacity =
+          sparkT < 0.25 ? sparkT * 3.8 : Math.max(0, (1 - sparkT) * 1.2);
         const posArr = sparkleGeom.attributes.position.array as Float32Array;
         for (let i = 0; i < SPARKLE_COUNT; i++) {
           const vel = sparkleVelocities[i];
-          const baseX = ((i / (SPARKLE_COUNT - 1)) - 0.5) * PACK_W * 0.92;
-          posArr[i * 3] = baseX + vel.x * sparkT * 0.55;
-          posArr[i * 3 + 1] = TEAR_Y + vel.y * sparkT * 0.65 - sparkT * sparkT * 0.4;
+          const baseX = (i / (SPARKLE_COUNT - 1) - 0.5) * PACK_W * 0.92;
+          posArr[i * 3] = baseX + vel.x * sparkT * (isSecret ? 0.78 : 0.55);
+          posArr[i * 3 + 1] =
+            TEAR_Y + vel.y * sparkT * (isSecret ? 0.85 : 0.65) - sparkT * sparkT * 0.4;
           posArr[i * 3 + 2] = 0.22 + vel.z * sparkT * 0.5;
         }
         sparkleGeom.attributes.position.needsUpdate = true;
 
-        // Phase 2 (0.20s - 1.18s): Solid white card slides straight UP out of the ripped top opening,
-        // then glides forward to center stage as the empty foil pouch drops away (zero Z-clipping!)
+        // Clean slide UP out of ripped pouch, then center flourish (extra 360° spin for Secret Rare!)
         const slideUpT = Math.max(0, Math.min(1, (t - 0.2) / 0.48));
         const slideUpEase = easeOutCubic(slideUpT);
-        const centerT = Math.max(0, Math.min(1, (t - 0.56) / 0.62));
+        const centerT = Math.max(0, Math.min(1, (t - 0.56) / 0.64));
         const centerEase = easeInOutCubic(centerT);
         cardGroup.visible = t >= 0.2;
 
         const cardY = -0.16 + slideUpEase * 1.18 - centerEase * 1.02;
-        const cardZ = centerEase * 0.64;
+        const cardZ = centerEase * 0.68;
         cardGroup.position.set(0, cardY, cardZ);
         cardGroup.rotation.set(
-          (1 - centerEase) * 0.04,
-          Math.sin(centerEase * Math.PI) * 0.24,
+          (1 - centerEase) * 0.05,
+          isSecret
+            ? centerEase * Math.PI * 2
+            : Math.sin(centerEase * Math.PI) * 0.26,
           0
         );
-        cardGroup.scale.setScalar(0.92 + centerEase * 0.14);
+        cardGroup.scale.setScalar(0.92 + centerEase * 0.16);
 
-        // Phase 3 (0.38s - 1.12s): Opened foil pouch gracefully drops down & fades away
         const packDrop = Math.max(0, Math.min(1, (t - 0.38) / 0.72));
         const dropEase = easeInOutCubic(packDrop);
         packGroup.position.set(0, -dropEase * 3.1, -dropEase * 0.45);
         bodyMat.uniforms.uOpacity.value = Math.max(0, 1 - dropEase * 1.18);
         cavityMat.opacity = Math.max(0, 1 - dropEase * 1.5);
 
-        if (t >= 1.18) {
+        if (t >= 1.22) {
           s.phase = "revealed";
           packGroup.visible = false;
           sparkleMat.opacity = 0;
@@ -1295,7 +1506,7 @@ export default function BoosterPack3D() {
         }
 
         const idleBobY = Math.sin(elapsed * 1.9) * 0.055;
-        const idleSway = s.dragging ? 0 : Math.sin(elapsed * 1.15) * 0.06;
+        const idleSway = s.dragging ? 0 : Math.sin(elapsed * 1.15) * 0.08;
 
         s.cardRotY +=
           (s.cardTargetRotY + s.hoverTiltY + idleSway - s.cardRotY) *
@@ -1304,9 +1515,9 @@ export default function BoosterPack3D() {
           (s.cardTargetRotX + s.hoverTiltX - s.cardRotX) *
           Math.min(1, dt * 10);
 
-        cardGroup.position.set(0, idleBobY, 0.64);
+        cardGroup.position.set(0, idleBobY, 0.68);
         cardGroup.rotation.set(s.cardRotX, s.cardRotY, 0);
-        cardGroup.scale.setScalar(1.06);
+        cardGroup.scale.setScalar(1.08);
       }
 
       renderer.render(scene, camera);
@@ -1316,6 +1527,7 @@ export default function BoosterPack3D() {
 
     return () => {
       disposed = true;
+      applyCardTo3DRef.current = null;
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
@@ -1328,13 +1540,20 @@ export default function BoosterPack3D() {
       bodyGeom.dispose();
       topGeom.dispose();
       cavityGeom.dispose();
-      cardGeom.dispose();
+      cardCoreGeom.dispose();
+      cardFrontGeom.dispose();
+      cardBackGeom.dispose();
       sparkleGeom.dispose();
       bodyMat.dispose();
       topMat.dispose();
       cavityMat.dispose();
-      cardMat.dispose();
+      cardCoreMat.dispose();
+      cardFrontMat.dispose();
+      cardBackMat.dispose();
       sparkleMat.dispose();
+      activeCardColorTex.dispose();
+      activeCardHoloTex.dispose();
+      cardBackTex.dispose();
       textures.frontColorTex.dispose();
       textures.frontInkTex.dispose();
       textures.backColorTex.dispose();
@@ -1345,7 +1564,7 @@ export default function BoosterPack3D() {
         container.removeChild(canvas);
       }
     };
-  }, []);
+  }, [startOpeningWithRoll]);
 
   if (webglFailed) {
     return (
@@ -1370,6 +1589,8 @@ export default function BoosterPack3D() {
     );
   }
 
+  const isSecretPulled = pulledCard?.rarity === "SECRET RARE";
+
   return (
     <div
       style={{
@@ -1383,21 +1604,24 @@ export default function BoosterPack3D() {
         WebkitUserSelect: "none",
       }}
     >
-      {/* Subtle Deep Indigo Gallery Glow Behind the 3D Booster Pack */}
+      {/* Subtle Deep Indigo Gallery Glow (shifts to subtle prismatic lime mist on Secret Rare reveal!) */}
       <div
         aria-hidden="true"
         style={{
           position: "absolute",
-          top: "50%",
+          top: "48%",
           left: "50%",
           transform: "translate(-50%, -52%)",
-          width: "min(340px, 86%)",
-          height: "360px",
+          width: "min(350px, 88%)",
+          height: "370px",
           borderRadius: "50%",
           background:
-            "radial-gradient(circle, rgba(165, 180, 252, 0.22) 0%, rgba(99, 102, 241, 0.12) 48%, transparent 74%)",
+            phase === "revealed" && isSecretPulled
+              ? "radial-gradient(circle, rgba(203, 239, 108, 0.24) 0%, rgba(165, 161, 245, 0.16) 46%, transparent 74%)"
+              : "radial-gradient(circle, rgba(165, 180, 252, 0.22) 0%, rgba(99, 102, 241, 0.12) 48%, transparent 74%)",
           filter: "blur(36px)",
           pointerEvents: "none",
+          transition: "background 0.5s ease",
           zIndex: 0,
         }}
       />
@@ -1406,7 +1630,7 @@ export default function BoosterPack3D() {
       <div
         ref={containerRef}
         role="region"
-        aria-label="Interactive 3D Trading Card Booster Pack. Swipe horizontally across the top edge to rip open, or drag the body to rotate 360 degrees."
+        aria-label="Interactive 3D Trading Card Booster Pack. Swipe horizontally across the top edge to rip open and pull a Tech-Monster card, or drag to rotate 360 degrees."
         style={{
           position: "relative",
           zIndex: 1,
@@ -1416,7 +1640,6 @@ export default function BoosterPack3D() {
           minHeight: "380px",
         }}
       >
-        {/* Subtle horizontal tear-zone guide cue when sealed/tearing */}
         {(phase === "sealed" || phase === "tearing") && (
           <div
             aria-hidden="true"
@@ -1459,7 +1682,7 @@ export default function BoosterPack3D() {
         )}
       </div>
 
-      {/* Caption & Action Bar below Pack (matching Spotify Wrapped's clean minimalist prompt) */}
+      {/* Caption, Pull Details & Actions */}
       <div
         style={{
           position: "relative",
@@ -1468,9 +1691,11 @@ export default function BoosterPack3D() {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: "0.65rem",
+          gap: "0.6rem",
           textAlign: "center",
-          minHeight: "4.6rem",
+          minHeight: "6.4rem",
+          width: "100%",
+          maxWidth: "380px",
         }}
       >
         {phase === "sealed" || phase === "tearing" ? (
@@ -1491,7 +1716,7 @@ export default function BoosterPack3D() {
               <div
                 style={{
                   color: "rgba(245, 245, 247, 0.48)",
-                  fontSize: "0.75rem",
+                  fontSize: "0.74rem",
                   marginTop: 2,
                 }}
               >
@@ -1505,7 +1730,7 @@ export default function BoosterPack3D() {
               style={{
                 background: "rgba(255, 255, 255, 0.05)",
                 border: "1px solid rgba(255, 255, 255, 0.16)",
-                color: "rgba(245, 245, 247, 0.85)",
+                color: "rgba(245, 245, 247, 0.88)",
                 borderRadius: 9999,
                 padding: "6px 16px",
                 fontSize: "0.74rem",
@@ -1514,10 +1739,12 @@ export default function BoosterPack3D() {
                 transition: "border-color 0.2s ease, background-color 0.2s ease",
               }}
               onMouseEnter={(e) => {
+                if (!canHover) return;
                 e.currentTarget.style.borderColor = "rgba(203, 239, 108, 0.55)";
                 e.currentTarget.style.background = "rgba(203, 239, 108, 0.08)";
               }}
               onMouseLeave={(e) => {
+                if (!canHover) return;
                 e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.16)";
                 e.currentTarget.style.background = "rgba(255, 255, 255, 0.05)";
               }}
@@ -1532,52 +1759,186 @@ export default function BoosterPack3D() {
               fontSize: "0.84rem",
               fontWeight: 600,
               letterSpacing: "0.04em",
+              paddingTop: "0.75rem",
             }}
           >
-            Ripping foil pack...
+            {isSecretPulled ? "✦ SECRET RARE DETECTED! ✦" : "Ripping foil pack..."}
           </div>
         ) : (
           <>
-            <div>
-              <div
-                style={{
-                  color: "#F5F5F7",
-                  fontSize: "0.86rem",
-                  fontWeight: 600,
-                }}
-              >
-                Mystery Card Slot · Coming Soon
+            {pulledCard && (
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", justifyContent: "center" }}>
+                  <span
+                    className="font-condensed"
+                    style={{
+                      fontSize: "0.66rem",
+                      fontWeight: 800,
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
+                      padding: "2px 9px",
+                      borderRadius: 9999,
+                      background: isSecretPulled
+                        ? "rgba(203, 239, 108, 0.16)"
+                        : "rgba(255, 255, 255, 0.07)",
+                      border: isSecretPulled
+                        ? "1px solid rgba(203, 239, 108, 0.55)"
+                        : "1px solid rgba(255, 255, 255, 0.16)",
+                      color: isSecretPulled ? "#CBEF6C" : "rgba(245, 245, 247, 0.82)",
+                    }}
+                  >
+                    {pulledCard.rarity} · {pulledCard.number}
+                  </span>
+                  {isNewPull && (
+                    <span
+                      className="font-condensed"
+                      style={{
+                        fontSize: "0.62rem",
+                        fontWeight: 800,
+                        letterSpacing: "0.08em",
+                        color: "#0F0F12",
+                        background: "#CBEF6C",
+                        padding: "2px 7px",
+                        borderRadius: 9999,
+                      }}
+                    >
+                      NEW
+                    </span>
+                  )}
+                </div>
+                <div
+                  className="font-display"
+                  style={{
+                    color: "#FFFFFF",
+                    fontSize: "0.94rem",
+                    fontWeight: 700,
+                    marginTop: 2,
+                  }}
+                >
+                  {pulledCard.name}
+                </div>
+                <div style={{ color: "rgba(245, 245, 247, 0.5)", fontSize: "0.72rem" }}>
+                  Drag card to tilt &amp; inspect 360°
+                </div>
               </div>
-              <div
-                style={{
-                  color: "rgba(245, 245, 247, 0.5)",
-                  fontSize: "0.74rem",
-                  marginTop: 2,
-                }}
-              >
-                Drag card to inspect &amp; rotate 360°
-              </div>
-            </div>
+            )}
 
-            <button
-              type="button"
-              onClick={resetPack}
-              style={{
-                background: "#CBEF6C",
-                color: "#0F0F12",
-                border: "1px solid rgba(203, 239, 108, 0.75)",
-                borderRadius: 9999,
-                padding: "7px 20px",
-                fontSize: "0.76rem",
-                fontWeight: 700,
-                cursor: "pointer",
-                boxShadow: "0 4px 16px rgba(203, 239, 108, 0.22)",
-              }}
-            >
-              Rip Another Pack ↻
-            </button>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.55rem", flexWrap: "wrap", justifyContent: "center" }}>
+              {isSecretPulled && (
+                <button
+                  type="button"
+                  onClick={claimSecretRare}
+                  style={{
+                    background: "#CBEF6C",
+                    color: "#0F0F12",
+                    border: "1px solid rgba(203, 239, 108, 0.8)",
+                    borderRadius: 9999,
+                    padding: "7px 16px",
+                    fontSize: "0.75rem",
+                    fontWeight: 700,
+                    cursor: "pointer",
+                    boxShadow: "0 4px 18px rgba(203, 239, 108, 0.28)",
+                  }}
+                >
+                  Claim Secret Rare · Say Hi ✦
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={resetPack}
+                style={{
+                  background: isSecretPulled ? "rgba(255, 255, 255, 0.06)" : "#CBEF6C",
+                  color: isSecretPulled ? "#F5F5F7" : "#0F0F12",
+                  border: isSecretPulled
+                    ? "1px solid rgba(255, 255, 255, 0.22)"
+                    : "1px solid rgba(203, 239, 108, 0.75)",
+                  borderRadius: 9999,
+                  padding: "7px 18px",
+                  fontSize: "0.75rem",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                  boxShadow: isSecretPulled ? "none" : "0 4px 16px rgba(203, 239, 108, 0.22)",
+                }}
+              >
+                Rip Another Pack ↻
+              </button>
+            </div>
           </>
         )}
+
+        {/* Mini Engineering Pokédex Collection Bar (X/6 Collected — click unlocked slots to re-inspect!) */}
+        <div
+          style={{
+            marginTop: "0.2rem",
+            display: "flex",
+            alignItems: "center",
+            gap: "0.45rem",
+            padding: "5px 10px",
+            borderRadius: 9999,
+            background: "rgba(255, 255, 255, 0.03)",
+            border: "1px solid rgba(255, 255, 255, 0.09)",
+          }}
+        >
+          <span
+            className="font-condensed"
+            style={{
+              fontSize: "0.66rem",
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "rgba(245, 245, 247, 0.56)",
+              marginRight: 2,
+            }}
+          >
+            Dex {collectedIds.length}/{POKEDEX_CARDS.length}
+          </span>
+          {POKEDEX_CARDS.map((card, idx) => {
+            const unlocked = collectedIds.includes(card.id);
+            const isSelected = phase === "revealed" && pulledCard?.id === card.id;
+            const isSecret = card.rarity === "SECRET RARE";
+            return (
+              <button
+                key={card.id}
+                type="button"
+                disabled={!unlocked}
+                onClick={() => unlocked && inspectCollectedCard(card)}
+                title={unlocked ? `Inspect ${card.name} (${card.number})` : "Uncollected card — rip packs to discover!"}
+                aria-label={unlocked ? `Inspect collected card ${card.name}` : `Locked card slot ${idx + 1}`}
+                style={{
+                  width: 22,
+                  height: 22,
+                  borderRadius: "50%",
+                  fontSize: "0.62rem",
+                  fontWeight: 800,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  padding: 0,
+                  cursor: unlocked ? "pointer" : "default",
+                  background: unlocked
+                    ? isSecret
+                      ? "rgba(203, 239, 108, 0.22)"
+                      : "rgba(255, 255, 255, 0.12)"
+                    : "rgba(255, 255, 255, 0.03)",
+                  border: isSelected
+                    ? `1.5px solid ${isSecret ? "#CBEF6C" : "#FFFFFF"}`
+                    : unlocked
+                    ? `1px solid ${isSecret ? "rgba(203, 239, 108, 0.55)" : "rgba(255, 255, 255, 0.28)"}`
+                    : "1px dashed rgba(255, 255, 255, 0.14)",
+                  color: unlocked
+                    ? isSecret
+                      ? "#CBEF6C"
+                      : "#F5F5F7"
+                    : "rgba(245, 245, 247, 0.26)",
+                  transition: "transform 0.15s ease, border-color 0.2s ease",
+                }}
+              >
+                {unlocked ? (isSecret ? "★" : idx + 1) : "?"}
+              </button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

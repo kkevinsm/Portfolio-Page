@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useCanHover } from "../hooks/useCanHover";
 
 const contactChannels = [
@@ -83,6 +83,20 @@ export default function ContactSection() {
   const [isSending, setIsSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+
+  useEffect(() => {
+    const handleSecretRareClaim = (event: Event) => {
+      const custom = event as CustomEvent<{ message?: string }>;
+      const preset =
+        custom.detail?.message ||
+        "Hi Kevin! I just pulled your Secret Rare 006/005 ★ (KEVIN · THE ARCHITECT) card from your booster pack — let's connect!";
+      setSubmitted(false);
+      setFormState((prev) => ({ ...prev, message: preset }));
+    };
+    window.addEventListener("portfolio:claim-secret-rare", handleSecretRareClaim);
+    return () =>
+      window.removeEventListener("portfolio:claim-secret-rare", handleSecretRareClaim);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
