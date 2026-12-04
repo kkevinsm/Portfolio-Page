@@ -750,10 +750,10 @@ const CARD_FRAGMENT_SHADER = /* glsl */ `
       float rnd = hash21(grid);
       float glint = step(0.92, rnd) * pow(max(0.0, sin(rnd * 28.0 + N.x * 11.0 + N.y * 9.0 + uTime * 1.8)), 6.0);
 
-      float foilStrength = holoMask * (0.09 + 0.22 * diagonalBand + 0.16 * fresnel) * (0.78 + 0.22 * etch);
+      float foilStrength = holoMask * (0.04 + 0.16 * diagonalBand + 0.12 * fresnel) * (0.82 + 0.18 * etch);
       col += rainbow * foilStrength;
-      col += vec3(0.84, 0.97, 0.55) * spec * 0.32 * holoMask;
-      col += vec3(1.0, 0.99, 0.95) * glint * 0.85 * holoMask;
+      col += vec3(0.84, 0.97, 0.55) * spec * 0.18 * holoMask;
+      col += vec3(1.0, 0.99, 0.95) * glint * 0.55 * holoMask;
     } else {
       // Common: sleek metallic silver clearcoat sweep (restrained & refined)
       vec3 coolSheen = vec3(0.84, 0.88, 0.96);

@@ -496,26 +496,26 @@ export function renderPokedexCardTextures(
     ctx.font = "600 16px Poppins, Outfit, sans-serif";
     ctx.fillText("©2026 Kevin Safrisal Maulana / 2026 Portfolio TCG", CARD_TEX_W / 2, CARD_TEX_H - 16);
 
-    // Holo mask: balanced rainbow prismatic foil across border & photo backdrop, gentler on face & text box
-    hCtx.fillStyle = "#848484";
+    // Holo mask: keep the photo crystal clear (very subtle holo on photo, full rainbow on outer silver border)
+    hCtx.fillStyle = "#262626";
     hCtx.fillRect(0, 0, CARD_TEX_W, CARD_TEX_H);
-    // Keep Kevin's face clearer (less washed out by rainbow) while edges & background shimmer nicely!
+    // Keep Kevin, Pikachu & Froakie crisp and un-washed by additive rainbow
     const faceClear = hCtx.createRadialGradient(
-      CARD_TEX_W * 0.64,
-      CARD_TEX_H * 0.45,
-      30,
-      CARD_TEX_W * 0.64,
-      CARD_TEX_H * 0.45,
-      200
+      CARD_TEX_W * 0.55,
+      CARD_TEX_H * 0.44,
+      40,
+      CARD_TEX_W * 0.55,
+      CARD_TEX_H * 0.44,
+      280
     );
-    faceClear.addColorStop(0, "#282828");
-    faceClear.addColorStop(1, "rgba(132,132,132,0)");
+    faceClear.addColorStop(0, "#0a0a0a");
+    faceClear.addColorStop(1, "rgba(38,38,38,0)");
     hCtx.fillStyle = faceClear;
     hCtx.fillRect(0, 0, CARD_TEX_W, CARD_TEX_H);
 
-    // Slightly calmer holo over text box for readability
+    // Minimal holo over text box for maximum readability
     drawRoundedRect(hCtx, boxX, boxY, boxW, boxH, 20);
-    hCtx.fillStyle = "#484848";
+    hCtx.fillStyle = "#181818";
     hCtx.fill();
 
     // Maximum prismatic shine on silver outer border
