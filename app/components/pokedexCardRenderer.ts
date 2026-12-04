@@ -324,8 +324,8 @@ export function renderPokedexCardTextures(
     ctx.fillRect(pad, pad, innerW, innerH);
 
     if (artworkImg && artworkImg.complete && artworkImg.naturalWidth > 0) {
-      // Slight gentle warmth & contrast lift so the photo shines inside the foil card
-      ctx.filter = "contrast(1.06) saturate(1.12) brightness(1.04)";
+      // Lift brightness & contrast so the photo pops cleanly through the full rainbow foil
+      ctx.filter = "contrast(1.08) saturate(1.14) brightness(1.22)";
       // verticalFocus = 0.28 keeps Pikachu's ears at top & Froakie + ITS medal cleanly centered above the bottom HUD!
       drawCoverImage(ctx, artworkImg, pad, pad, innerW, innerH, 0.28);
       ctx.filter = "none";
@@ -496,26 +496,26 @@ export function renderPokedexCardTextures(
     ctx.font = "600 16px Poppins, Outfit, sans-serif";
     ctx.fillText("©2026 Kevin Safrisal Maulana / 2026 Portfolio TCG", CARD_TEX_W / 2, CARD_TEX_H - 16);
 
-    // Holo mask: keep the photo crystal clear (very subtle holo on photo, full rainbow on outer silver border)
-    hCtx.fillStyle = "#262626";
+    // Holo mask: bright rainbow prismatic foil across border & photo backdrop, slightly gentler on face & text box
+    hCtx.fillStyle = "#b8b8b8";
     hCtx.fillRect(0, 0, CARD_TEX_W, CARD_TEX_H);
-    // Keep Kevin, Pikachu & Froakie crisp and un-washed by additive rainbow
+    // Keep Kevin's face slightly clearer (less washed out by rainbow) while edges & background shimmer heavily!
     const faceClear = hCtx.createRadialGradient(
-      CARD_TEX_W * 0.55,
-      CARD_TEX_H * 0.44,
-      40,
-      CARD_TEX_W * 0.55,
-      CARD_TEX_H * 0.44,
-      280
+      CARD_TEX_W * 0.64,
+      CARD_TEX_H * 0.45,
+      30,
+      CARD_TEX_W * 0.64,
+      CARD_TEX_H * 0.45,
+      200
     );
-    faceClear.addColorStop(0, "#0a0a0a");
-    faceClear.addColorStop(1, "rgba(38,38,38,0)");
+    faceClear.addColorStop(0, "#383838");
+    faceClear.addColorStop(1, "rgba(184,184,184,0)");
     hCtx.fillStyle = faceClear;
     hCtx.fillRect(0, 0, CARD_TEX_W, CARD_TEX_H);
 
-    // Minimal holo over text box for maximum readability
+    // Slightly calmer holo over text box for readability
     drawRoundedRect(hCtx, boxX, boxY, boxW, boxH, 20);
-    hCtx.fillStyle = "#181818";
+    hCtx.fillStyle = "#484848";
     hCtx.fill();
 
     // Maximum prismatic shine on silver outer border
