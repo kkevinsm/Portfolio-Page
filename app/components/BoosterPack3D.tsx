@@ -527,9 +527,9 @@ function createPackTextures(): {
     ctx.fillText("CONTAINS 1 RANDOM TECH-MONSTER CARD", W / 2, 828);
 
     ctx.lineWidth = 3;
-    ctx.strokeRect(190, 880, W - 380, 92);
-    ctx.font = "700 26px Outfit, Poppins, sans-serif";
-    ctx.fillText("5 COMMON   ·   1 SECRET RARE ★", W / 2, 936);
+    ctx.strokeRect(170, 880, W - 340, 92);
+    ctx.font = "700 25px Outfit, Poppins, sans-serif";
+    ctx.fillText("5 COMMON (95%)  ·  1 SECRET RARE (5%)", W / 2, 936);
 
     ctx.textAlign = "left";
     ctx.font = "700 24px Outfit, Poppins, sans-serif";
@@ -940,7 +940,7 @@ export default function BoosterPack3D() {
       new CustomEvent("portfolio:claim-secret-rare", {
         detail: {
           message:
-            "Hi Kevin! I just pulled your Secret Rare 006/005 ★ (KEVIN · THE ARCHITECT) card from Kev's Booster Pack EX — let's connect!",
+            "Hi Kevin! I just pulled your 5% Secret Rare 006/005 ★ (Kevin · The Architect) card from Kev's Booster Pack ex — let's connect!",
         },
       })
     );
@@ -1047,9 +1047,9 @@ export default function BoosterPack3D() {
     const cardGroup = new THREE.Group();
     const cardCoreGeom = buildCardEdgeCoreGeometry();
     const cardCoreMat = new THREE.MeshStandardMaterial({
-      color: 0x2a2c38,
-      metalness: 0.72,
-      roughness: 0.28,
+      color: 0xc5cad4,
+      metalness: 0.65,
+      roughness: 0.3,
     });
     const cardCoreMesh = new THREE.Mesh(cardCoreGeom, cardCoreMat);
     cardGroup.add(cardCoreMesh);
@@ -1139,9 +1139,9 @@ export default function BoosterPack3D() {
         sparkleMat.color.setHex(0xcbef6c);
         sparkleMat.size = 0.115;
       } else {
-        cardCoreMat.color.setHex(0x2a2c38);
-        cardCoreMat.metalness = 0.72;
-        cardCoreMat.roughness = 0.28;
+        cardCoreMat.color.setHex(0xc5cad4);
+        cardCoreMat.metalness = 0.65;
+        cardCoreMat.roughness = 0.3;
         sparkleMat.color.setHex(0xffffff);
         sparkleMat.size = 0.08;
       }
