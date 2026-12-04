@@ -409,7 +409,7 @@ function createPackTextures(): {
 
     // Giant stacked editorial display headline (matching "Your / Top 5 / Artists")
     // Condensed horizontally via scale(0.70, 1.08) with generous clearance before right spine
-    const lines = ["Kevin's", "Mystery", "Pack"];
+    const lines = ["Kev's", "Booster", "Pack EX"];
     const startY = 478;
     const lineStep = 236;
     lines.forEach((line, idx) => {
