@@ -214,6 +214,32 @@ const portfolioItems: PortfolioItem[] = [
     screenshotAlt: "Organization E-Vote platform preview",
     status: "Live",
   },
+  {
+    id: "fl-catering",
+    serial: "08",
+    editionLabel: "8TH WEB PLATFORM",
+    title: "Catering Order App",
+    url: "masakantante.web.id",
+    href: "https://masakantante.web.id",
+    type: "Order Management",
+    category: "Web Application",
+    primaryStack: "Express / Supabase",
+    delivery: "SSE + Excel Export",
+    year: "2026",
+    description:
+      "Catering Order Management System with decoupled Express REST API, real-time SSE quota sync, and automated Excel kitchen recaps.",
+    tags: ["Express", "Supabase", "SSE", "ExcelJS"],
+    accentColor: "#F7C46C",
+    frontGradient:
+      "linear-gradient(145deg, #f7d08a 0%, #ea9364 32%, #5c46b8 70%, #3e54ad 88%, #9ee6c8 100%)",
+    backGradient:
+      "linear-gradient(215deg, #c97d5a 0%, #563eb3 48%, #3c4da3 78%, #6d9c98 100%)",
+    spineGradient:
+      "linear-gradient(180deg, rgba(255,228,176,0.72) 0%, rgba(235,168,132,0.52) 55%, rgba(164,232,202,0.64) 100%)",
+    screenshot: "/images/freelance/catering-order-app.png",
+    screenshotAlt: "Catering Order App (Pesan Masakan Tante) website screenshot",
+    status: "Live",
+  },
 ];
 
 // Duplicated items for 3-set infinite horizontal loop
