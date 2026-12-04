@@ -750,7 +750,7 @@ const CARD_FRAGMENT_SHADER = /* glsl */ `
       float rnd = hash21(grid);
       float glint = step(0.92, rnd) * pow(max(0.0, sin(rnd * 28.0 + N.x * 11.0 + N.y * 9.0 + uTime * 1.8)), 6.0);
 
-      float foilStrength = holoMask * (0.18 + 0.34 * diagonalBand + 0.24 * fresnel) * (0.78 + 0.22 * etch);
+      float foilStrength = holoMask * (0.03 + 0.34 * diagonalBand + 0.24 * fresnel) * (0.78 + 0.22 * etch);
       col += rainbow * foilStrength;
       col += vec3(0.84, 0.97, 0.55) * spec * 0.32 * holoMask;
       col += vec3(1.0, 0.99, 0.95) * glint * 0.85 * holoMask;
