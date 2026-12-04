@@ -419,7 +419,7 @@ function createPackTextures(): {
     ctx.strokeStyle = color;
     ctx.textBaseline = "alphabetic";
 
-    const lines = ["Kev's", "Booster", "Pack EX"];
+    const lines = ["Kev's", "Booster", "Pack ex"];
     const startY = 478;
     const lineStep = 236;
     lines.forEach((line, idx) => {
