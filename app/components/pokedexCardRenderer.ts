@@ -496,10 +496,10 @@ export function renderPokedexCardTextures(
     ctx.font = "600 16px Poppins, Outfit, sans-serif";
     ctx.fillText("©2026 Kevin Safrisal Maulana / 2026 Portfolio TCG", CARD_TEX_W / 2, CARD_TEX_H - 16);
 
-    // Holo mask: bright rainbow prismatic foil across border & photo backdrop, slightly gentler on face & text box
-    hCtx.fillStyle = "#b8b8b8";
+    // Holo mask: balanced rainbow prismatic foil across border & photo backdrop, gentler on face & text box
+    hCtx.fillStyle = "#848484";
     hCtx.fillRect(0, 0, CARD_TEX_W, CARD_TEX_H);
-    // Keep Kevin's face slightly clearer (less washed out by rainbow) while edges & background shimmer heavily!
+    // Keep Kevin's face clearer (less washed out by rainbow) while edges & background shimmer nicely!
     const faceClear = hCtx.createRadialGradient(
       CARD_TEX_W * 0.64,
       CARD_TEX_H * 0.45,
@@ -508,8 +508,8 @@ export function renderPokedexCardTextures(
       CARD_TEX_H * 0.45,
       200
     );
-    faceClear.addColorStop(0, "#383838");
-    faceClear.addColorStop(1, "rgba(184,184,184,0)");
+    faceClear.addColorStop(0, "#282828");
+    faceClear.addColorStop(1, "rgba(132,132,132,0)");
     hCtx.fillStyle = faceClear;
     hCtx.fillRect(0, 0, CARD_TEX_W, CARD_TEX_H);
 
