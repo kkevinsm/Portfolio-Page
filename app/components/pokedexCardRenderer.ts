@@ -324,8 +324,8 @@ export function renderPokedexCardTextures(
     ctx.fillRect(pad, pad, innerW, innerH);
 
     if (artworkImg && artworkImg.complete && artworkImg.naturalWidth > 0) {
-      // Lift brightness & contrast so the photo pops cleanly through the full rainbow foil
-      ctx.filter = "contrast(1.08) saturate(1.14) brightness(1.22)";
+      // Lift brightness cleanly while toning down the warm orange cast so skin & details look bright and natural
+      ctx.filter = "brightness(1.36) contrast(1.06) saturate(0.82)";
       // verticalFocus = 0.28 keeps Pikachu's ears at top & Froakie + ITS medal cleanly centered above the bottom HUD!
       drawCoverImage(ctx, artworkImg, pad, pad, innerW, innerH, 0.28);
       ctx.filter = "none";
