@@ -473,7 +473,7 @@ function createPackTextures(): {
     ctx.save();
     ctx.textAlign = "right";
     ctx.font = "800 42px Outfit, Poppins, sans-serif";
-    ctx.fillText("#1-6", W - 66, H - 208);
+    ctx.fillText("#1-3", W - 66, H - 208);
     ctx.restore();
 
     ctx.restore();
@@ -529,7 +529,7 @@ function createPackTextures(): {
     ctx.lineWidth = 3;
     ctx.strokeRect(170, 880, W - 340, 92);
     ctx.font = "700 25px Outfit, Poppins, sans-serif";
-    ctx.fillText("5 COMMON (95%)  ·  1 SECRET RARE (5%)", W / 2, 936);
+    ctx.fillText("2 COMMON (95%)  ·  1 SECRET RARE (5%)", W / 2, 936);
 
     ctx.textAlign = "left";
     ctx.font = "700 24px Outfit, Poppins, sans-serif";
@@ -789,7 +789,10 @@ export default function BoosterPack3D() {
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
-          setCollectedIds(parsed.filter((id): id is string => typeof id === "string"));
+          const validIds = new Set(POKEDEX_CARDS.map((c) => c.id));
+          setCollectedIds(
+            parsed.filter((id): id is string => typeof id === "string" && validIds.has(id))
+          );
         }
       }
     } catch {
@@ -940,7 +943,7 @@ export default function BoosterPack3D() {
       new CustomEvent("portfolio:claim-secret-rare", {
         detail: {
           message:
-            "Hi Kevin! I just pulled your 5% Secret Rare 006/005 ★ (Kevin · The Architect) card from Kev's Booster Pack ex — let's connect!",
+            "Hi Kevin! I just pulled your 5% Secret Rare 003/002 ★ (Kevin · The Architect) card from Kev's Booster Pack ex — let's connect!",
         },
       })
     );

@@ -38,7 +38,7 @@ export interface PokedexCard {
 export const POKEDEX_CARDS: PokedexCard[] = [
   {
     id: "ragmon",
-    number: "001/005",
+    number: "001/002",
     name: "Ragmon",
     stageLabel: "BASIC",
     subtitle: "Vector Spirit",
@@ -68,11 +68,11 @@ export const POKEDEX_CARDS: PokedexCard[] = [
     ],
     flavor:
       "Reads a thousand scanned documents in one gulp and never hallucinates a single citation.",
-    weight: 19,
+    weight: 47.5,
   },
   {
     id: "voltix",
-    number: "002/005",
+    number: "002/002",
     name: "Voltix",
     stageLabel: "BASIC",
     subtitle: "Factory Spark",
@@ -102,113 +102,11 @@ export const POKEDEX_CARDS: PokedexCard[] = [
     ],
     flavor:
       "It stores live telemetry inside its copper coils. Born in Karawang factories, it never drops a packet.",
-    weight: 19,
-  },
-  {
-    id: "arsy-mk2",
-    number: "003/005",
-    name: "Arsy-MK2",
-    stageLabel: "BASIC",
-    subtitle: "Coastal Buoy",
-    dexSpec: "NO. 003  Coastal Buoy  HT: 2'2\"  WT: 18.6 lbs.",
-    rarity: "COMMON",
-    energyType: "water",
-    hp: "80",
-    image: "/images/cards/arsy.jpg",
-    accentColor: "#7CE8FF",
-    weakness: { type: "electric", mult: "×2" },
-    resistance: null,
-    retreat: 1,
-    illustrator: "kev.studio",
-    moves: [
-      {
-        name: "Feather Shell",
-        metric: "-40%",
-        cost: ["water"],
-        description: "3D-printed ergonomic controller shaves 40% carry weight.",
-      },
-      {
-        name: "Auto Return",
-        metric: "60",
-        cost: ["water", "colorless"],
-        description: "Locks vision camera onto home base across open sea waves.",
-      },
-    ],
-    flavor:
-      "Glides smoothly across Semarang coastal waters, returning safely home on autopilot.",
-    weight: 19,
-  },
-  {
-    id: "thermalux",
-    number: "004/005",
-    name: "Thermalux",
-    stageLabel: "BASIC",
-    subtitle: "Infrared Owl",
-    dexSpec: "NO. 004  Infrared Owl  HT: 1'11\"  WT: 15.0 lbs.",
-    rarity: "COMMON",
-    energyType: "fire",
-    hp: "70",
-    image: "/images/cards/thermalux.jpg",
-    accentColor: "#F49B8B",
-    weakness: { type: "water", mult: "×2" },
-    resistance: null,
-    retreat: 1,
-    illustrator: "kev.studio",
-    moves: [
-      {
-        name: "Zone Glance",
-        metric: "20",
-        cost: ["fire"],
-        description: "Maps real-time room heat zones through thermal vision eyes.",
-      },
-      {
-        name: "Eco Overdrive",
-        metric: "-20%",
-        cost: ["fire", "colorless"],
-        description: "Balances HVAC cooling via SQL API, saving up to 20% energy.",
-      },
-    ],
-    flavor:
-      "Perches quietly at dusk, spotting stray warmth across every corner to save energy.",
-    weight: 19,
-  },
-  {
-    id: "critipath",
-    number: "005/005",
-    name: "Critipath",
-    stageLabel: "BASIC",
-    subtitle: "Release Sentinel",
-    dexSpec: "NO. 005  Release Sentinel  HT: 2'6\"  WT: 24.1 lbs.",
-    rarity: "COMMON",
-    energyType: "metal",
-    hp: "90",
-    image: "/images/cards/critipath.jpg",
-    accentColor: "#D4D4D8",
-    weakness: { type: "fire", mult: "×2" },
-    resistance: { type: "psychic", val: "-30" },
-    retreat: 2,
-    illustrator: "kev.studio",
-    moves: [
-      {
-        name: "Zero-Freeze",
-        metric: "40",
-        cost: ["metal"],
-        description: "Validates 239K+ DB migration records & REST/SOA APIs.",
-      },
-      {
-        name: "Critical Rush",
-        metric: "-11W",
-        cost: ["metal", "colorless"],
-        description: "Guides 4 parallel streams & 8,904 test cases to early launch.",
-      },
-    ],
-    flavor:
-      "Its crystal hourglass turns complex 241-day enterprise schedules into clockwork.",
-    weight: 19,
+    weight: 47.5,
   },
   {
     id: "kevin-sr",
-    number: "006/005 ★",
+    number: "003/002 ★",
     name: "Kevin · The Architect",
     stageLabel: "TRAINER",
     subtitle: "Supporter",
@@ -244,8 +142,8 @@ export const POKEDEX_CARDS: PokedexCard[] = [
 ];
 
 export const SECRET_RARE_ID = "kevin-sr";
-// 5% base drop rate (< 6%) with hard pity at 20 pulls (1/20 = 5% < 6%)
-export const PITY_THRESHOLD = 19;
+// 5% base drop rate (< 6%) with guaranteed pity on the 5th pull/open pack without Secret Rare
+export const PITY_THRESHOLD = 4;
 
 /**
  * Weighted gacha roll: 5.0% Secret Rare (< 6%), 95% split across 5 Common cards (19% each),

@@ -484,11 +484,11 @@ export function renderPokedexCardTextures(
     ctx.font = "800 18px Outfit, sans-serif";
     ctx.fillText("KEV EN", 144, footY + 22);
 
-    // Secret Rare Number 006/005 ★
+    // Secret Rare Number 003/002 ★
     ctx.textAlign = "left";
     ctx.fillStyle = "#FCD34D";
     ctx.font = "800 26px Outfit, sans-serif";
-    ctx.fillText("006/005 ★", 202, footY + 22);
+    ctx.fillText(card.number, 202, footY + 22);
 
     // Bottom silver rim copyright
     ctx.textAlign = "center";

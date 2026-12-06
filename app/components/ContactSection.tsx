@@ -89,7 +89,7 @@ export default function ContactSection() {
       const custom = event as CustomEvent<{ message?: string }>;
       const preset =
         custom.detail?.message ||
-        "Hi Kevin! I just pulled your Secret Rare 006/005 ★ (KEVIN · THE ARCHITECT) card from your booster pack — let's connect!";
+        "Hi Kevin! I just pulled your Secret Rare 003/002 ★ (Kevin · The Architect) card from your booster pack — let's connect!";
       setSubmitted(false);
       setFormState((prev) => ({ ...prev, message: preset }));
     };
