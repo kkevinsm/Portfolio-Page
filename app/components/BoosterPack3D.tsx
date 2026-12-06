@@ -529,7 +529,7 @@ function createPackTextures(): {
     ctx.lineWidth = 3;
     ctx.strokeRect(170, 880, W - 340, 92);
     ctx.font = "700 25px Outfit, Poppins, sans-serif";
-    ctx.fillText("2 COMMON (95%)  ·  1 SECRET RARE (5%)", W / 2, 936);
+    ctx.fillText("2 COMMON (70%)  ·  1 SECRET RARE (30%)", W / 2, 936);
 
     ctx.textAlign = "left";
     ctx.font = "700 24px Outfit, Poppins, sans-serif";
@@ -943,7 +943,7 @@ export default function BoosterPack3D() {
       new CustomEvent("portfolio:claim-secret-rare", {
         detail: {
           message:
-            "Hi Kevin! I just pulled your 5% Secret Rare 003/002 ★ (Kevin · The Architect) card from Kev's Booster Pack ex — let's connect!",
+            "Hi Kevin! I just pulled your Secret Rare 003/002 ★ (Kevin · The Architect) card from Kev's Booster Pack ex — let's connect!",
         },
       })
     );

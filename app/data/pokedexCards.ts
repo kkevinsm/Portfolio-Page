@@ -32,7 +32,7 @@ export interface PokedexCard {
   illustrator: string;
   moves: [CardMove, CardMove];
   flavor: string;
-  weight: number; // Out of 100: 19% each Common (95%), 5% Secret Rare (<6%)
+  weight: number; // Out of 100: 35% each Common (70%), 30% Secret Rare
 }
 
 export const POKEDEX_CARDS: PokedexCard[] = [
@@ -68,7 +68,7 @@ export const POKEDEX_CARDS: PokedexCard[] = [
     ],
     flavor:
       "Reads a thousand scanned documents in one gulp and never hallucinates a single citation.",
-    weight: 47.5,
+    weight: 35,
   },
   {
     id: "voltix",
@@ -102,7 +102,7 @@ export const POKEDEX_CARDS: PokedexCard[] = [
     ],
     flavor:
       "It stores live telemetry inside its copper coils. Born in Karawang factories, it never drops a packet.",
-    weight: 47.5,
+    weight: 35,
   },
   {
     id: "kevin-sr",
@@ -133,21 +133,21 @@ export const POKEDEX_CARDS: PokedexCard[] = [
         metric: "3.51",
         cost: ["colorless"],
         description:
-          "Diploma 4 Automation Electrical Engineering · Pull this 5% Secret Rare to unlock the Say-Hi pass!",
+          "Diploma 4 Automation Electrical Engineering · Pull this 30% Secret Rare to unlock the Say-Hi pass!",
       },
     ],
     flavor: "You may play this card anytime to start a great project together.",
-    weight: 5, // 5.0% base rate (< 6%)
+    weight: 30, // 30% base rate
   },
 ];
 
 export const SECRET_RARE_ID = "kevin-sr";
-// 5% base drop rate (< 6%) with guaranteed pity on the 5th pull/open pack without Secret Rare
+// 30% base drop rate on pulls 1-4, guaranteed pity on the 5th pull/open pack without Secret Rare
 export const PITY_THRESHOLD = 4;
 
 /**
- * Weighted gacha roll: 5.0% Secret Rare (< 6%), 95% split across 5 Common cards (19% each),
- * with gentle dupe damping on consecutive commons and hard pity on pull #20.
+ * Weighted gacha roll: 30% Secret Rare on pulls 1-4, 70% split across 2 Common cards (35% each),
+ * with soft duplicate reduction on consecutive commons and guaranteed pity on pull #5.
  */
 export function rollPokedexCard(
   pullsSinceSecret: number,

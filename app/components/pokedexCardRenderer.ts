@@ -434,7 +434,7 @@ export function renderPokedexCardTextures(
     ctx.textBaseline = "alphabetic";
     ctx.fillStyle = "#CBEF6C";
     ctx.font = "800 25px Outfit, Poppins, sans-serif";
-    ctx.fillText("Recruiter's Blessing  ·  SECRET RARE (5%)", boxX + 26, boxY + 42);
+    ctx.fillText("Recruiter's Blessing  ·  SECRET RARE (30%)", boxX + 26, boxY + 42);
 
     ctx.fillStyle = "#F5F5F7";
     ctx.font = "500 25px Poppins, Outfit, sans-serif";
