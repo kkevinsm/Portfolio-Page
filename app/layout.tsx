@@ -53,10 +53,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/cards/kevin_sr.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Kevin Safrisal Maulana Portfolio",
+        url: "/images/og-hero.png",
+        width: 1280,
+        height: 672,
+        alt: "Kevin Safrisal Maulana — Portfolio Hero Preview",
       },
     ],
   },
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     title: "Kevin Safrisal Maulana | Industrial Automation & Web Engineer",
     description:
       "Bridging industrial automation with modern web engineering and enterprise SDLC governance.",
-    images: ["/images/cards/kevin_sr.jpg"],
+    images: ["/images/og-hero.png"],
   },
 };
 
