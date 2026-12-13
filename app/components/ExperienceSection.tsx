@@ -20,7 +20,7 @@ const experiences = [
     accentColor: "#F5F5F7",
     accentBg: "rgba(255, 255, 255, 0.06)",
     accentBorder: "rgba(255, 255, 255, 0.14)",
-    tags: ["Jira", "SDLC Governance", "Critical Path", "GitLab", "REST/SOA API", "Excel Modelling"],
+    tags: ["Jira", "Redmine", "Remedy", "SDLC Governance", "Critical Path", "GitLab", "REST/SOA API", "Excel Modelling"],
     description:
       "Governed master schedules, end-to-end SDLC, and large-scale API & database release readiness across BNIdirect Supply Chain (FSCM) Release 3.",
     highlights: [
@@ -45,7 +45,7 @@ const experiences = [
     accentColor: "#F5F5F7",
     accentBg: "rgba(255, 255, 255, 0.06)",
     accentBorder: "rgba(255, 255, 255, 0.14)",
-    tags: ["Deep Learning", "LSTM Autoencoders", "Node-RED", ".NET Framework", "SQL", "Mitsubishi PLC", "IIoT"],
+    tags: ["Python", "Docker", "Deep Learning", "LSTM Autoencoders", "Node-RED", ".NET Framework", "SQL", "Mitsubishi PLC", "IIoT"],
     description:
       "Engineered industrial AI quality prediction systems and real-time production monitoring dashboards across 22 factory PLCs and HMIs for PT SHARP Electronics Indonesia.",
     highlights: [
