@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import TiltCard from "./TiltCard";
 
 const experiences = [
@@ -267,10 +268,12 @@ export default function ExperienceSection() {
 }
 
 function ExperienceCard({ exp, idx }: { exp: (typeof experiences)[0]; idx: number }) {
+  const [expanded, setExpanded] = useState(false);
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 28, filter: "blur(12px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.7, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
       style={{ position: "relative" }}
@@ -335,32 +338,89 @@ function ExperienceCard({ exp, idx }: { exp: (typeof experiences)[0]; idx: numbe
           </span>
         </div>
 
-        {/* Main Description */}
-        <p style={{ color: "rgba(245, 245, 247, 0.72)", fontSize: "0.84rem", lineHeight: 1.68 }}>
-          {exp.description}
-        </p>
-
-        {/* Highlights List */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "0.55rem" }}>
-          {exp.highlights.map((item, hIdx) => (
-            <div key={hIdx} style={{ display: "flex", gap: "0.65rem", alignItems: "flex-start" }}>
-              <span
-                style={{
-                  color: exp.accentColor,
-                  fontWeight: 700,
-                  fontSize: "0.85rem",
-                  lineHeight: 1.55,
-                  flexShrink: 0,
-                }}
-              >
-                /
-              </span>
-              <span style={{ color: "rgba(245, 245, 247, 0.66)", fontSize: "0.8rem", lineHeight: 1.6 }}>
-                {item}
-              </span>
-            </div>
-          ))}
+        {/* Expand / Collapse Toggle Button */}
+        <div>
+          <button
+            type="button"
+            aria-expanded={expanded}
+            onClick={() => setExpanded((prev) => !prev)}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "0.45rem",
+              padding: "6px 13px",
+              borderRadius: "9999px",
+              background: expanded ? exp.accentBg : "rgba(255, 255, 255, 0.04)",
+              border: `1px solid ${expanded ? exp.accentBorder : "rgba(255, 255, 255, 0.14)"}`,
+              color: expanded ? exp.accentColor : "rgba(245, 245, 247, 0.82)",
+              fontSize: "0.75rem",
+              fontWeight: 600,
+              letterSpacing: "0.02em",
+              cursor: "pointer",
+              transition: "background 0.2s ease, border-color 0.2s ease, color 0.2s ease",
+            }}
+          >
+            <span>{expanded ? "Hide Details" : "View Details"}</span>
+            <motion.svg
+              aria-hidden="true"
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              animate={{ rotate: expanded ? 180 : 0 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </motion.svg>
+          </button>
         </div>
+
+        {/* Collapsible Description & Highlights */}
+        <AnimatePresence initial={false}>
+          {expanded && (
+            <motion.div
+              key="exp-details"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              style={{ overflow: "hidden" }}
+            >
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.95rem", paddingTop: "0.1rem" }}>
+                {/* Main Description */}
+                <p style={{ color: "rgba(245, 245, 247, 0.72)", fontSize: "0.84rem", lineHeight: 1.68 }}>
+                  {exp.description}
+                </p>
+
+                {/* Highlights List */}
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.55rem" }}>
+                  {exp.highlights.map((item, hIdx) => (
+                    <div key={hIdx} style={{ display: "flex", gap: "0.65rem", alignItems: "flex-start" }}>
+                      <span
+                        style={{
+                          color: exp.accentColor,
+                          fontWeight: 700,
+                          fontSize: "0.85rem",
+                          lineHeight: 1.55,
+                          flexShrink: 0,
+                        }}
+                      >
+                        /
+                      </span>
+                      <span style={{ color: "rgba(245, 245, 247, 0.66)", fontSize: "0.8rem", lineHeight: 1.6 }}>
+                        {item}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Stack Deployed */}
         <div
