@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { motion } from "framer-motion";
 import { useCanHover } from "../hooks/useCanHover";
 
@@ -116,6 +116,7 @@ export default function GitHubActivityView() {
   const [hoveredDay, setHoveredDay] = useState<ContributionDay | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const matrixScrollRef = useRef<HTMLDivElement>(null);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -182,6 +183,18 @@ export default function GitHubActivityView() {
   useEffect(() => {
     loadData();
   }, [loadData]);
+
+  // Auto-scroll contribution matrix to the latest (rightmost) weeks on mobile/narrow viewports
+  useEffect(() => {
+    if (weeks.length === 0) return;
+    const rafId = requestAnimationFrame(() => {
+      const el = matrixScrollRef.current;
+      if (el && el.scrollWidth > el.clientWidth) {
+        el.scrollLeft = el.scrollWidth;
+      }
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [weeks]);
 
   return (
     <section
@@ -468,7 +481,7 @@ export default function GitHubActivityView() {
               No contribution data available.
             </div>
           ) : (
-            <div style={{ overflowX: "auto", paddingBottom: "0.25rem" }}>
+            <div ref={matrixScrollRef} style={{ overflowX: "auto", paddingBottom: "0.25rem" }}>
               <div
                 style={{
                   display: "flex",
