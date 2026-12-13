@@ -20,11 +20,13 @@ export default function Navbar() {
   const canHover = useCanHover();
 
   const [scrolled, setScrolled] = useState(false);
+  const [isCompact, setIsCompact] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const scrollAnimRef = useRef<ReturnType<typeof animate> | null>(null);
+  const lastScrollYRef = useRef(0);
 
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
@@ -34,15 +36,39 @@ export default function Navbar() {
   });
 
   useEffect(() => {
+    lastScrollYRef.current = window.scrollY;
+
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      const currentY = window.scrollY;
+      setScrolled(currentY > 20);
+
+      // Dynamic Island scroll-direction logic (with iOS rubber-band guard)
+      const maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      const isAtTop = currentY <= 48;
+      const isBounceBottom = maxScroll > 0 && currentY >= maxScroll - 8;
+      const delta = currentY - lastScrollYRef.current;
+
+      if (isAtTop) {
+        setIsCompact(false);
+        lastScrollYRef.current = currentY;
+      } else if (!isBounceBottom && Math.abs(delta) > 8) {
+        if (delta > 0 && currentY > 88) {
+          setIsCompact(true);
+        } else if (delta < 0) {
+          setIsCompact(false);
+        }
+        lastScrollYRef.current = currentY;
+      }
 
       if (!isHome) {
         setActiveSection(pathname);
         return;
       }
 
-      const scrollOffset = window.scrollY + 220;
+      const scrollOffset = currentY + 220;
       let current = "";
       for (const link of navLinks) {
         if (link.isRoute) continue;
@@ -147,6 +173,10 @@ export default function Navbar() {
     }
   };
 
+  const effectiveCompact = isCompact && !mobileOpen;
+  const activeLinkLabel =
+    navLinks.find((l) => l.href === activeSection)?.label || "Kevin Safrisal";
+
   return (
     <>
       {/* Subtle Top Spectral Scroll Progress Indicator */}
@@ -167,7 +197,11 @@ export default function Navbar() {
         }}
       />
 
-      <header
+      <motion.header
+        animate={{
+          top: effectiveCompact ? "0.75rem" : "1.25rem",
+        }}
+        transition={{ type: "spring", stiffness: 360, damping: 30, mass: 0.8 }}
         style={{
           position: "fixed",
           top: "1.25rem",
@@ -185,38 +219,202 @@ export default function Navbar() {
       >
         <motion.nav
           initial={{ y: -36, opacity: 0, filter: "blur(10px)" }}
-          animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          animate={{
+            y: 0,
+            opacity: 1,
+            filter: "blur(0px)",
+            maxWidth: effectiveCompact ? (isMobile ? 228 : 290) : 900,
+            padding: effectiveCompact ? "0.38rem 0.65rem" : "0.55rem 1.15rem",
+          }}
+          transition={{
+            y: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+            opacity: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+            filter: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+            maxWidth: { type: "spring", stiffness: 360, damping: 30, mass: 0.8 },
+            padding: { type: "spring", stiffness: 360, damping: 30, mass: 0.8 },
+          }}
+          whileHover={
+            effectiveCompact && canHover
+              ? { scale: 1.03 }
+              : undefined
+          }
+          onClick={
+            effectiveCompact
+              ? () => setIsCompact(false)
+              : undefined
+          }
+          role={effectiveCompact ? "button" : undefined}
+          tabIndex={effectiveCompact ? 0 : undefined}
+          aria-label={effectiveCompact ? "Expand navigation bar" : undefined}
+          onKeyDown={
+            effectiveCompact
+              ? (e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setIsCompact(false);
+                  }
+                }
+              : undefined
+          }
           style={{
             pointerEvents: "auto",
             width: "100%",
             maxWidth: "900px",
             borderRadius: "9999px",
-            background: scrolled
+            cursor: effectiveCompact ? "pointer" : "default",
+            background: effectiveCompact
+              ? "rgba(10, 10, 14, 0.94)"
+              : scrolled
               ? "rgba(16, 16, 20, 0.88)"
               : "rgba(20, 20, 24, 0.74)",
             backdropFilter: "blur(20px)",
             WebkitBackdropFilter: "blur(20px)",
-            border: scrolled
+            border: effectiveCompact
+              ? "1px solid rgba(255, 255, 255, 0.2)"
+              : scrolled
               ? "1px solid rgba(255, 255, 255, 0.16)"
               : "1px solid rgba(255, 255, 255, 0.11)",
-            boxShadow: scrolled
+            boxShadow: effectiveCompact
+              ? "0 16px 38px -10px rgba(0,0,0,0.88), 0 0 22px -6px rgba(203,239,108,0.16), inset 0 1px 0 rgba(255,255,255,0.14)"
+              : scrolled
               ? "0 20px 44px -12px rgba(0,0,0,0.78), 0 0 28px -8px rgba(99,102,241,0.22), inset 0 1px 0 rgba(255,255,255,0.12)"
               : "0 14px 32px -8px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.1)",
             transition:
               "background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease",
             padding: "0.55rem 1.15rem",
+            overflow: "hidden",
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              width: "100%",
-              gap: "0.75rem",
-            }}
-          >
+          <AnimatePresence mode="wait" initial={false}>
+            {effectiveCompact ? (
+              <motion.div
+                key="dynamic-island-compact"
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.94 }}
+                transition={{ duration: 0.16, ease: "easeOut" }}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  width: "100%",
+                  gap: "0.55rem",
+                  minHeight: 32,
+                }}
+              >
+                {/* Compact K Badge */}
+                <div
+                  style={{
+                    width: 28,
+                    height: 28,
+                    borderRadius: "50%",
+                    padding: 1.5,
+                    background:
+                      "linear-gradient(135deg, rgba(255,255,255,0.55), rgba(165,180,252,0.35), rgba(255,255,255,0.15))",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  <div
+                    className="font-display"
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      borderRadius: "50%",
+                      background: "#111114",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      color: "#F5F5F7",
+                      fontWeight: 800,
+                      fontSize: "0.75rem",
+                    }}
+                  >
+                    K
+                  </div>
+                </div>
+
+                {/* Active Section Pill / Domain */}
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "0.4rem",
+                    minWidth: 0,
+                  }}
+                >
+                  <span
+                    style={{
+                      width: 6,
+                      height: 6,
+                      borderRadius: "50%",
+                      background: "#CBEF6C",
+                      boxShadow: "0 0 8px rgba(203, 239, 108, 0.75)",
+                      flexShrink: 0,
+                    }}
+                  />
+                  <span
+                    className="font-display"
+                    style={{
+                      color: "#F5F5F7",
+                      fontSize: "0.78rem",
+                      fontWeight: 600,
+                      letterSpacing: "-0.01em",
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                    }}
+                  >
+                    {activeLinkLabel}
+                  </span>
+                </div>
+
+                {/* Expand Hint Icon */}
+                <div
+                  style={{
+                    width: 24,
+                    height: 24,
+                    borderRadius: "50%",
+                    background: "rgba(255, 255, 255, 0.08)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "rgba(245, 245, 247, 0.75)",
+                    flexShrink: 0,
+                  }}
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </div>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="dynamic-island-expanded"
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.16, ease: "easeOut" }}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  width: "100%",
+                  gap: "0.75rem",
+                }}
+              >
             {/* Logo */}
             <motion.a
               href={isHome ? "#overview" : "/"}
@@ -443,7 +641,9 @@ export default function Navbar() {
                 </motion.button>
               )}
             </div>
-          </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.nav>
 
         {/* Smooth GPU-accelerated Mobile Menu Drawer */}
@@ -543,7 +743,7 @@ export default function Navbar() {
             </motion.div>
           )}
         </AnimatePresence>
-      </header>
+      </motion.header>
     </>
   );
 }
