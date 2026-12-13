@@ -251,6 +251,11 @@ const displayItems = [
 
 const sparklePatternBg = `url("data:image/svg+xml,%3Csvg width='240' height='240' viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='44' cy='52' r='0.7' fill-opacity='0.3'/%3E%3Ccircle cx='186' cy='68' r='0.8' fill-opacity='0.34'/%3E%3Ccircle cx='96' cy='168' r='0.65' fill-opacity='0.28'/%3E%3Ccircle cx='204' cy='198' r='0.75' fill-opacity='0.32'/%3E%3Cpath d='M138 104l0.8 2.4 2.4 0.8-2.4 0.8-0.8 2.4-0.8-2.4-2.4-0.8 2.4-0.8z' fill-opacity='0.38'/%3E%3C/g%3E%3C/svg%3E")`;
 
+const goldGlitterSweepBg = `url("data:image/svg+xml,%3Csvg width='150' height='150' viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cg%3E%3Ccircle cx='14' cy='22' r='0.7' fill='%23FFE27A' fill-opacity='0.9'/%3E%3Ccircle cx='38' cy='12' r='0.5' fill='%23FFF2B2' fill-opacity='0.8'/%3E%3Ccircle cx='62' cy='34' r='0.8' fill='%23FFD147' fill-opacity='0.88'/%3E%3Ccircle cx='88' cy='18' r='0.55' fill='%23FFE27A' fill-opacity='0.75'/%3E%3Ccircle cx='118' cy='28' r='0.75' fill='%23FFF2B2' fill-opacity='0.9'/%3E%3Ccircle cx='140' cy='14' r='0.5' fill='%23FFD147' fill-opacity='0.75'/%3E%3Ccircle cx='24' cy='56' r='0.6' fill='%23FFF2B2' fill-opacity='0.85'/%3E%3Ccircle cx='50' cy='68' r='0.85' fill='%23FFE27A' fill-opacity='0.92'/%3E%3Ccircle cx='78' cy='52' r='0.5' fill='%23FFD147' fill-opacity='0.8'/%3E%3Ccircle cx='104' cy='64' r='0.7' fill='%23FFF2B2' fill-opacity='0.88'/%3E%3Ccircle cx='134' cy='58' r='0.6' fill='%23FFE27A' fill-opacity='0.82'/%3E%3Ccircle cx='16' cy='96' r='0.75' fill='%23FFD147' fill-opacity='0.88'/%3E%3Ccircle cx='44' cy='108' r='0.55' fill='%23FFE27A' fill-opacity='0.78'/%3E%3Ccircle cx='70' cy='92' r='0.8' fill='%23FFF2B2' fill-opacity='0.92'/%3E%3Ccircle cx='98' cy='104' r='0.5' fill='%23FFD147' fill-opacity='0.8'/%3E%3Ccircle cx='128' cy='94' r='0.7' fill='%23FFE27A' fill-opacity='0.86'/%3E%3Ccircle cx='28' cy='134' r='0.65' fill='%23FFF2B2' fill-opacity='0.85'/%3E%3Ccircle cx='58' cy='142' r='0.5' fill='%23FFE27A' fill-opacity='0.75'/%3E%3Ccircle cx='86' cy='130' r='0.8' fill='%23FFD147' fill-opacity='0.9'/%3E%3Ccircle cx='116' cy='138' r='0.6' fill='%23FFF2B2' fill-opacity='0.84'/%3E%3Ccircle cx='142' cy='124' r='0.55' fill='%23FFE27A' fill-opacity='0.8'/%3E%3Cpath d='M32 36l0.55 1.85 1.85 0.55-1.85 0.55L32 40.8l-0.55-1.85-1.85-0.55 1.85-0.55z' fill='%23FFE88C' fill-opacity='0.95'/%3E%3Cpath d='M94 38l0.6 2 2 0.6-2 0.6-0.6 2-0.6-2-2-0.6 2-0.6z' fill='%23FFF4C2' fill-opacity='0.92'/%3E%3Cpath d='M64 74l0.65 2.1 2.1 0.65-2.1 0.65L64 79.5l-0.65-2.1-2.1-0.65 2.1-0.65z' fill='%23FFD452' fill-opacity='0.95'/%3E%3Cpath d='M122 76l0.55 1.75 1.75 0.55-1.75 0.55-0.55 1.75-0.55-1.75-1.75-0.55 1.75-0.55z' fill='%23FFE88C' fill-opacity='0.9'/%3E%3Cpath d='M36 116l0.6 1.95 1.95 0.6-1.95 0.6-0.6 1.95-0.6-1.95-1.95-0.6 1.95-0.6z' fill='%23FFF4C2' fill-opacity='0.92'/%3E%3Cpath d='M104 118l0.65 2.1 2.1 0.65-2.1 0.65-0.65 2.1-0.65-2.1-2.1-0.65 2.1-0.65z' fill='%23FFD452' fill-opacity='0.95'/%3E%3C/g%3E%3C/svg%3E")`;
+
+const goldGlitterDiagonalMask =
+  "linear-gradient(132deg, transparent 14%, rgba(0, 0, 0, 0.45) 34%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0.45) 66%, transparent 86%)";
+
 const CHROME_STAR_PATH =
   "M32 2 C33.4 38 35.2 46.6 62 50 C35.2 53.4 33.4 62 32 98 C30.6 62 28.8 53.4 2 50 C28.8 46.6 30.6 38 32 2 Z";
 
@@ -507,6 +512,22 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                 backgroundImage: sparklePatternBg,
                 backgroundSize: "240px 240px",
                 mixBlendMode: "screen",
+                pointerEvents: "none",
+              }}
+            />
+
+            {/* Gold/yellow diagonal glitter trail (bottom-left to top-right, 50% opacity) */}
+            <div
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                inset: 0,
+                backgroundImage: goldGlitterSweepBg,
+                backgroundSize: "150px 150px",
+                opacity: 0.5,
+                mixBlendMode: "screen",
+                maskImage: goldGlitterDiagonalMask,
+                WebkitMaskImage: goldGlitterDiagonalMask,
                 pointerEvents: "none",
               }}
             />
@@ -930,6 +951,22 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                 backgroundImage: sparklePatternBg,
                 backgroundSize: "240px 240px",
                 mixBlendMode: "screen",
+                pointerEvents: "none",
+              }}
+            />
+
+            {/* Gold/yellow diagonal glitter trail (bottom-left to top-right, 50% opacity) */}
+            <div
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                inset: 0,
+                backgroundImage: goldGlitterSweepBg,
+                backgroundSize: "150px 150px",
+                opacity: 0.5,
+                mixBlendMode: "screen",
+                maskImage: goldGlitterDiagonalMask,
+                WebkitMaskImage: goldGlitterDiagonalMask,
                 pointerEvents: "none",
               }}
             />
