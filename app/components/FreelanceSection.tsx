@@ -242,19 +242,15 @@ const portfolioItems: PortfolioItem[] = [
   },
 ];
 
-// Duplicated items for 3-set infinite horizontal loop
+// Duplicated items for 2-set infinite horizontal loop (lighter DOM & GPU footprint on mobile)
 const displayItems = [
   ...portfolioItems.map((item, idx) => ({ ...item, uniqueKey: `set0-${item.id}-${idx}` })),
   ...portfolioItems.map((item, idx) => ({ ...item, uniqueKey: `set1-${item.id}-${idx}` })),
-  ...portfolioItems.map((item, idx) => ({ ...item, uniqueKey: `set2-${item.id}-${idx}` })),
 ];
 
 const sparklePatternBg = `url("data:image/svg+xml,%3Csvg width='240' height='240' viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='44' cy='52' r='0.7' fill-opacity='0.3'/%3E%3Ccircle cx='186' cy='68' r='0.8' fill-opacity='0.34'/%3E%3Ccircle cx='96' cy='168' r='0.65' fill-opacity='0.28'/%3E%3Ccircle cx='204' cy='198' r='0.75' fill-opacity='0.32'/%3E%3Cpath d='M138 104l0.8 2.4 2.4 0.8-2.4 0.8-0.8 2.4-0.8-2.4-2.4-0.8 2.4-0.8z' fill-opacity='0.38'/%3E%3C/g%3E%3C/svg%3E")`;
 
-const goldGlitterSweepBg = `url("data:image/svg+xml,%3Csvg width='150' height='150' viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cg%3E%3Ccircle cx='14' cy='22' r='0.7' fill='%23FFE27A' fill-opacity='0.9'/%3E%3Ccircle cx='38' cy='12' r='0.5' fill='%23FFF2B2' fill-opacity='0.8'/%3E%3Ccircle cx='62' cy='34' r='0.8' fill='%23FFD147' fill-opacity='0.88'/%3E%3Ccircle cx='88' cy='18' r='0.55' fill='%23FFE27A' fill-opacity='0.75'/%3E%3Ccircle cx='118' cy='28' r='0.75' fill='%23FFF2B2' fill-opacity='0.9'/%3E%3Ccircle cx='140' cy='14' r='0.5' fill='%23FFD147' fill-opacity='0.75'/%3E%3Ccircle cx='24' cy='56' r='0.6' fill='%23FFF2B2' fill-opacity='0.85'/%3E%3Ccircle cx='50' cy='68' r='0.85' fill='%23FFE27A' fill-opacity='0.92'/%3E%3Ccircle cx='78' cy='52' r='0.5' fill='%23FFD147' fill-opacity='0.8'/%3E%3Ccircle cx='104' cy='64' r='0.7' fill='%23FFF2B2' fill-opacity='0.88'/%3E%3Ccircle cx='134' cy='58' r='0.6' fill='%23FFE27A' fill-opacity='0.82'/%3E%3Ccircle cx='16' cy='96' r='0.75' fill='%23FFD147' fill-opacity='0.88'/%3E%3Ccircle cx='44' cy='108' r='0.55' fill='%23FFE27A' fill-opacity='0.78'/%3E%3Ccircle cx='70' cy='92' r='0.8' fill='%23FFF2B2' fill-opacity='0.92'/%3E%3Ccircle cx='98' cy='104' r='0.5' fill='%23FFD147' fill-opacity='0.8'/%3E%3Ccircle cx='128' cy='94' r='0.7' fill='%23FFE27A' fill-opacity='0.86'/%3E%3Ccircle cx='28' cy='134' r='0.65' fill='%23FFF2B2' fill-opacity='0.85'/%3E%3Ccircle cx='58' cy='142' r='0.5' fill='%23FFE27A' fill-opacity='0.75'/%3E%3Ccircle cx='86' cy='130' r='0.8' fill='%23FFD147' fill-opacity='0.9'/%3E%3Ccircle cx='116' cy='138' r='0.6' fill='%23FFF2B2' fill-opacity='0.84'/%3E%3Ccircle cx='142' cy='124' r='0.55' fill='%23FFE27A' fill-opacity='0.8'/%3E%3Cpath d='M32 36l0.55 1.85 1.85 0.55-1.85 0.55L32 40.8l-0.55-1.85-1.85-0.55 1.85-0.55z' fill='%23FFE88C' fill-opacity='0.95'/%3E%3Cpath d='M94 38l0.6 2 2 0.6-2 0.6-0.6 2-0.6-2-2-0.6 2-0.6z' fill='%23FFF4C2' fill-opacity='0.92'/%3E%3Cpath d='M64 74l0.65 2.1 2.1 0.65-2.1 0.65L64 79.5l-0.65-2.1-2.1-0.65 2.1-0.65z' fill='%23FFD452' fill-opacity='0.95'/%3E%3Cpath d='M122 76l0.55 1.75 1.75 0.55-1.75 0.55-0.55 1.75-0.55-1.75-1.75-0.55 1.75-0.55z' fill='%23FFE88C' fill-opacity='0.9'/%3E%3Cpath d='M36 116l0.6 1.95 1.95 0.6-1.95 0.6-0.6 1.95-0.6-1.95-1.95-0.6 1.95-0.6z' fill='%23FFF4C2' fill-opacity='0.92'/%3E%3Cpath d='M104 118l0.65 2.1 2.1 0.65-2.1 0.65-0.65 2.1-0.65-2.1-2.1-0.65 2.1-0.65z' fill='%23FFD452' fill-opacity='0.95'/%3E%3C/g%3E%3C/svg%3E")`;
-
-const goldGlitterDiagonalMask =
-  "linear-gradient(132deg, transparent 14%, rgba(0, 0, 0, 0.45) 34%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0.45) 66%, transparent 86%)";
+const goldGlitterDiagonalSvg = `url("data:image/svg+xml,%3Csvg width='300' height='420' viewBox='0 0 300 420' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg%3E%3Ccircle cx='28' cy='386' r='1.1' fill='%23FFE27A' fill-opacity='0.62'/%3E%3Ccircle cx='46' cy='364' r='0.85' fill='%23FFF2B2' fill-opacity='0.55'/%3E%3Ccircle cx='66' cy='392' r='0.95' fill='%23FFD147' fill-opacity='0.58'/%3E%3Ccircle cx='54' cy='338' r='1.2' fill='%23FFE27A' fill-opacity='0.66'/%3E%3Ccircle cx='82' cy='352' r='0.9' fill='%23FFF2B2' fill-opacity='0.62'/%3E%3Ccircle cx='98' cy='318' r='1.15' fill='%23FFD147' fill-opacity='0.68'/%3E%3Ccircle cx='72' cy='306' r='0.8' fill='%23FFE27A' fill-opacity='0.54'/%3E%3Ccircle cx='116' cy='292' r='1.25' fill='%23FFF2B2' fill-opacity='0.7'/%3E%3Ccircle cx='92' cy='272' r='0.9' fill='%23FFD147' fill-opacity='0.62'/%3E%3Ccircle cx='138' cy='264' r='1.1' fill='%23FFE27A' fill-opacity='0.68'/%3E%3Ccircle cx='158' cy='238' r='1.25' fill='%23FFF2B2' fill-opacity='0.72'/%3E%3Ccircle cx='128' cy='232' r='0.85' fill='%23FFD147' fill-opacity='0.58'/%3E%3Ccircle cx='176' cy='214' r='1.1' fill='%23FFE27A' fill-opacity='0.68'/%3E%3Ccircle cx='152' cy='194' r='0.9' fill='%23FFF2B2' fill-opacity='0.64'/%3E%3Ccircle cx='198' cy='182' r='1.2' fill='%23FFD147' fill-opacity='0.7'/%3E%3Ccircle cx='182' cy='154' r='0.85' fill='%23FFE27A' fill-opacity='0.58'/%3E%3Ccircle cx='218' cy='144' r='1.15' fill='%23FFF2B2' fill-opacity='0.68'/%3E%3Ccircle cx='242' cy='116' r='1.2' fill='%23FFD147' fill-opacity='0.66'/%3E%3Ccircle cx='214' cy='108' r='0.8' fill='%23FFE27A' fill-opacity='0.52'/%3E%3Ccircle cx='258' cy='86' r='1.1' fill='%23FFF2B2' fill-opacity='0.62'/%3E%3Ccircle cx='244' cy='58' r='0.9' fill='%23FFD147' fill-opacity='0.55'/%3E%3Ccircle cx='274' cy='42' r='1.05' fill='%23FFE27A' fill-opacity='0.58'/%3E%3Cpath d='M38 368l0.9 2.8 2.8 0.9-2.8 0.9-0.9 2.8-0.9-2.8-2.8-0.9 2.8-0.9z' fill='%23FFE88C' fill-opacity='0.68'/%3E%3Cpath d='M86 332l1 3.1 3.1 1-3.1 1-1 3.1-1-3.1-3.1-1 3.1-1z' fill='%23FFF4C2' fill-opacity='0.7'/%3E%3Cpath d='M118 276l1.05 3.3 3.3 1.05-3.3 1.05-1.05 3.3-1.05-3.3-3.3-1.05 3.3-1.05z' fill='%23FFD452' fill-opacity='0.72'/%3E%3Cpath d='M162 222l1.1 3.4 3.4 1.1-3.4 1.1-1.1 3.4-1.1-3.4-3.4-1.1 3.4-1.1z' fill='%23FFE88C' fill-opacity='0.72'/%3E%3Cpath d='M202 164l1 3.1 3.1 1-3.1 1-1 3.1-1-3.1-3.1-1 3.1-1z' fill='%23FFF4C2' fill-opacity='0.7'/%3E%3Cpath d='M238 122l0.95 2.9 2.9 0.95-2.9 0.95-0.95 2.9-0.95-2.9-2.9-0.95 2.9-0.95z' fill='%23FFD452' fill-opacity='0.66'/%3E%3Cpath d='M264 64l0.85 2.6 2.6 0.85-2.6 0.85-0.85 2.6-0.85-2.6-2.6-0.85 2.6-0.85z' fill='%23FFE88C' fill-opacity='0.62'/%3E%3C/g%3E%3C/svg%3E")`;
 
 const CHROME_STAR_PATH =
   "M32 2 C33.4 38 35.2 46.6 62 50 C35.2 53.4 33.4 62 32 98 C30.6 62 28.8 53.4 2 50 C28.8 46.6 30.6 38 32 2 Z";
@@ -491,29 +487,15 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               gridTemplateColumns: "1fr 34px",
             }}
           >
-            {/* Combined static glossy foil sheen + sparse stardust (single GPU-light layer) */}
+            {/* Combined static glossy foil sheen + sparse stardust + diagonal gold glitter (single GPU-light layer, zero maskImage) */}
             <div
               aria-hidden="true"
               style={{
                 position: "absolute",
                 inset: 0,
-                backgroundImage: `${sparklePatternBg}, linear-gradient(122deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 24%, transparent 42%, rgba(168,242,255,0.1) 56%, rgba(255,255,255,0.15) 61%, rgba(244,180,255,0.08) 68%, transparent 82%)`,
-                backgroundSize: "240px 240px, 100% 100%",
-                pointerEvents: "none",
-              }}
-            />
-
-            {/* Gold/yellow diagonal glitter trail (bottom-left to top-right, 70% opacity) */}
-            <div
-              aria-hidden="true"
-              style={{
-                position: "absolute",
-                inset: 0,
-                backgroundImage: goldGlitterSweepBg,
-                backgroundSize: "150px 150px",
-                opacity: 0.7,
-                maskImage: goldGlitterDiagonalMask,
-                WebkitMaskImage: goldGlitterDiagonalMask,
+                backgroundImage: `${goldGlitterDiagonalSvg}, ${sparklePatternBg}, linear-gradient(122deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 24%, transparent 42%, rgba(168,242,255,0.1) 56%, rgba(255,255,255,0.15) 61%, rgba(244,180,255,0.08) 68%, transparent 82%)`,
+                backgroundSize: "100% 100%, 240px 240px, 100% 100%",
+                backgroundRepeat: "no-repeat, repeat, no-repeat",
                 pointerEvents: "none",
               }}
             />
@@ -913,29 +895,15 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                 gridTemplateColumns: "34px 1fr",
               }}
             >
-              {/* Combined static glossy foil sheen + sparse stardust */}
+              {/* Combined static glossy foil sheen + sparse stardust + diagonal gold glitter */}
               <div
                 aria-hidden="true"
                 style={{
                   position: "absolute",
                   inset: 0,
-                  backgroundImage: `${sparklePatternBg}, linear-gradient(122deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.03) 24%, transparent 42%, rgba(168,242,255,0.09) 56%, rgba(255,255,255,0.13) 61%, rgba(244,180,255,0.07) 68%, transparent 82%)`,
-                  backgroundSize: "240px 240px, 100% 100%",
-                  pointerEvents: "none",
-                }}
-              />
-
-              {/* Gold/yellow diagonal glitter trail (bottom-left to top-right, 70% opacity) */}
-              <div
-                aria-hidden="true"
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  backgroundImage: goldGlitterSweepBg,
-                  backgroundSize: "150px 150px",
-                  opacity: 0.7,
-                  maskImage: goldGlitterDiagonalMask,
-                  WebkitMaskImage: goldGlitterDiagonalMask,
+                  backgroundImage: `${goldGlitterDiagonalSvg}, ${sparklePatternBg}, linear-gradient(122deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.03) 24%, transparent 42%, rgba(168,242,255,0.09) 56%, rgba(255,255,255,0.13) 61%, rgba(244,180,255,0.07) 68%, transparent 82%)`,
+                  backgroundSize: "100% 100%, 240px 240px, 100% 100%",
+                  backgroundRepeat: "no-repeat, repeat, no-repeat",
                   pointerEvents: "none",
                 }}
               />
@@ -1342,9 +1310,9 @@ export default function FreelanceSection() {
       if (progress < 1) {
         requestAnimationFrame(animateStep);
       } else {
-        if (container.scrollLeft >= setWidth * 2 - 15) {
+        if (container.scrollLeft >= setWidth * 2 - container.clientWidth - 15) {
           container.scrollLeft = container.scrollLeft - setWidth;
-        } else if (container.scrollLeft < setWidth - 15) {
+        } else if (container.scrollLeft < 15) {
           container.scrollLeft = container.scrollLeft + setWidth;
         }
 
