@@ -292,20 +292,15 @@ export function renderPokedexCardTextures(
   card: PokedexCard,
   artworkImg: HTMLImageElement | null
 ): { colorTex: THREE.CanvasTexture; holoTex: THREE.CanvasTexture } {
-  const texScale =
-    typeof window !== "undefined" && window.innerWidth < 768 ? 0.5 : 1;
-
   const colorCanvas = document.createElement("canvas");
-  colorCanvas.width = Math.round(CARD_TEX_W * texScale);
-  colorCanvas.height = Math.round(CARD_TEX_H * texScale);
+  colorCanvas.width = CARD_TEX_W;
+  colorCanvas.height = CARD_TEX_H;
   const ctx = colorCanvas.getContext("2d")!;
-  if (texScale !== 1) ctx.scale(texScale, texScale);
 
   const holoCanvas = document.createElement("canvas");
-  holoCanvas.width = Math.round(CARD_TEX_W * texScale);
-  holoCanvas.height = Math.round(CARD_TEX_H * texScale);
+  holoCanvas.width = CARD_TEX_W;
+  holoCanvas.height = CARD_TEX_H;
   const hCtx = holoCanvas.getContext("2d")!;
-  if (texScale !== 1) hCtx.scale(texScale, texScale);
 
   const isSecret = card.rarity === "SECRET RARE";
 
@@ -855,13 +850,10 @@ export function renderPokedexCardTextures(
  * Draw authentic collectible TCG Card Back (deep indigo-obsidian + silver/Acid Lime K-Emblem)
  */
 export function renderCardBackTexture(): THREE.CanvasTexture {
-  const texScale =
-    typeof window !== "undefined" && window.innerWidth < 768 ? 0.5 : 1;
   const canvas = document.createElement("canvas");
-  canvas.width = Math.round(CARD_TEX_W * texScale);
-  canvas.height = Math.round(CARD_TEX_H * texScale);
+  canvas.width = CARD_TEX_W;
+  canvas.height = CARD_TEX_H;
   const ctx = canvas.getContext("2d")!;
-  if (texScale !== 1) ctx.scale(texScale, texScale);
 
   const bg = ctx.createRadialGradient(
     CARD_TEX_W / 2,

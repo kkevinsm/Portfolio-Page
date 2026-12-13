@@ -289,8 +289,6 @@ function createPackTextures(): {
 } {
   const W = 1024;
   const H = 1500;
-  const texScale =
-    typeof window !== "undefined" && window.innerWidth < 768 ? 0.5 : 1;
 
   const paintFoilBase = (ctx: CanvasRenderingContext2D, isBack: boolean) => {
     const baseGrad = ctx.createLinearGradient(0, 0, W, H);
@@ -403,17 +401,15 @@ function createPackTextures(): {
   };
 
   const frontColorCanvas = document.createElement("canvas");
-  frontColorCanvas.width = Math.round(W * texScale);
-  frontColorCanvas.height = Math.round(H * texScale);
+  frontColorCanvas.width = W;
+  frontColorCanvas.height = H;
   const fCtx = frontColorCanvas.getContext("2d")!;
-  if (texScale !== 1) fCtx.scale(texScale, texScale);
   paintFoilBase(fCtx, false);
 
   const frontInkCanvas = document.createElement("canvas");
-  frontInkCanvas.width = Math.round(W * texScale);
-  frontInkCanvas.height = Math.round(H * texScale);
+  frontInkCanvas.width = W;
+  frontInkCanvas.height = H;
   const fiCtx = frontInkCanvas.getContext("2d")!;
-  if (texScale !== 1) fiCtx.scale(texScale, texScale);
   fiCtx.fillStyle = "#000000";
   fiCtx.fillRect(0, 0, W, H);
 
@@ -487,17 +483,15 @@ function createPackTextures(): {
   drawFrontPrint(fiCtx, "#FFFFFF");
 
   const backColorCanvas = document.createElement("canvas");
-  backColorCanvas.width = Math.round(W * texScale);
-  backColorCanvas.height = Math.round(H * texScale);
+  backColorCanvas.width = W;
+  backColorCanvas.height = H;
   const bCtx = backColorCanvas.getContext("2d")!;
-  if (texScale !== 1) bCtx.scale(texScale, texScale);
   paintFoilBase(bCtx, true);
 
   const backInkCanvas = document.createElement("canvas");
-  backInkCanvas.width = Math.round(W * texScale);
-  backInkCanvas.height = Math.round(H * texScale);
+  backInkCanvas.width = W;
+  backInkCanvas.height = H;
   const biCtx = backInkCanvas.getContext("2d")!;
-  if (texScale !== 1) biCtx.scale(texScale, texScale);
   biCtx.fillStyle = "#000000";
   biCtx.fillRect(0, 0, W, H);
 
