@@ -139,13 +139,13 @@ export default function TiltCard({
           position: "relative",
           width: "100%",
           height: "100%",
-          willChange: "transform",
+          willChange: isActive ? "transform" : "auto",
           ...style,
         }}
         className={className}
       >
-        {/* Dynamic glare spotlight */}
-        {showGlare && (
+        {/* Dynamic glare spotlight (mounted only while active to save mobile GPU memory) */}
+        {showGlare && isActive && (
           <motion.div
             style={{
               position: "absolute",
@@ -155,15 +155,15 @@ export default function TiltCard({
               overflow: "hidden",
               pointerEvents: "none",
               zIndex: 10,
-              opacity: isActive ? sheenOpacity : 0,
-              transition: "opacity 0.35s ease-out",
+              opacity: sheenOpacity,
+              transition: "opacity 0.25s ease-out",
               background: glareBackground,
             }}
           />
         )}
 
-        {/* Optional Holographic Foil Sheen layer */}
-        {holographic && (
+        {/* Optional Holographic Foil Sheen layer (mounted only while active to save mobile GPU memory) */}
+        {holographic && isActive && (
           <motion.div
             style={{
               position: "absolute",
@@ -173,8 +173,8 @@ export default function TiltCard({
               overflow: "hidden",
               pointerEvents: "none",
               zIndex: 11,
-              opacity: (isActive ? 0.95 : 0.28) * sheenOpacity,
-              transition: "opacity 0.35s ease-out",
+              opacity: 0.95 * sheenOpacity,
+              transition: "opacity 0.25s ease-out",
               background: holoSheenBackground,
               mixBlendMode: "screen",
             }}

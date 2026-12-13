@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { useRef, useEffect, useState, useId } from "react";
+import { useRef, useEffect, useState } from "react";
 import TiltCard from "./TiltCard";
 import { useCanHover } from "../hooks/useCanHover";
 
@@ -259,6 +259,86 @@ const goldGlitterDiagonalMask =
 const CHROME_STAR_PATH =
   "M32 2 C33.4 38 35.2 46.6 62 50 C35.2 53.4 33.4 62 32 98 C30.6 62 28.8 53.4 2 50 C28.8 46.6 30.6 38 32 2 Z";
 
+function ChromeSparkleDefs() {
+  return (
+    <svg
+      aria-hidden="true"
+      width="0"
+      height="0"
+      style={{ position: "absolute", width: 0, height: 0, overflow: "hidden", pointerEvents: "none" }}
+    >
+      <defs>
+        <clipPath id="chrome-sparkle-clip">
+          <path d={CHROME_STAR_PATH} />
+        </clipPath>
+        <linearGradient id="chrome-sparkle-tl" x1="12" y1="26" x2="34" y2="50" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#E4ECF8" />
+          <stop offset="36%" stopColor="#8594B4" />
+          <stop offset="62%" stopColor="#172040" />
+          <stop offset="82%" stopColor="#0B46FF" />
+          <stop offset="100%" stopColor="#6EF2FF" />
+        </linearGradient>
+        <linearGradient id="chrome-sparkle-tr" x1="31" y1="20" x2="56" y2="51" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFF0D8" />
+          <stop offset="30%" stopColor="#FF7A1A" />
+          <stop offset="52%" stopColor="#261E30" />
+          <stop offset="72%" stopColor="#EFF8FF" />
+          <stop offset="90%" stopColor="#2EE8FF" />
+          <stop offset="100%" stopColor="#0E4BFF" />
+        </linearGradient>
+        <linearGradient id="chrome-sparkle-bl" x1="6" y1="50" x2="32" y2="88" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#0B44FF" />
+          <stop offset="28%" stopColor="#46ECFF" />
+          <stop offset="56%" stopColor="#F4F9FF" />
+          <stop offset="78%" stopColor="#6D7A9C" />
+          <stop offset="100%" stopColor="#141F48" />
+        </linearGradient>
+        <linearGradient id="chrome-sparkle-br" x1="32" y1="50" x2="54" y2="84" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="22%" stopColor="#FF7A18" />
+          <stop offset="48%" stopColor="#DAE8FA" />
+          <stop offset="72%" stopColor="#2AE5FF" />
+          <stop offset="100%" stopColor="#0C45FF" />
+        </linearGradient>
+        <linearGradient id="chrome-sparkle-vspine" x1="32" y1="4" x2="32" y2="96" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="26%" stopColor="#90F4FF" />
+          <stop offset="50%" stopColor="#FFFFFF" />
+          <stop offset="74%" stopColor="#4CEBFF" />
+          <stop offset="100%" stopColor="#FFFFFF" />
+        </linearGradient>
+        <linearGradient id="chrome-sparkle-hspine" x1="4" y1="50" x2="60" y2="50" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#58ECFF" />
+          <stop offset="35%" stopColor="#FFFFFF" />
+          <stop offset="52%" stopColor="#FFFFFF" />
+          <stop offset="74%" stopColor="#74F2FF" />
+          <stop offset="100%" stopColor="#FFFFFF" />
+        </linearGradient>
+        <radialGradient id="chrome-sparkle-blue" cx="27.5" cy="50" r="12" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#003BFF" stopOpacity="0.95" />
+          <stop offset="52%" stopColor="#007BFF" stopOpacity="0.52" />
+          <stop offset="100%" stopColor="#00C8FF" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="chrome-sparkle-orange" cx="36.5" cy="52.5" r="11.5" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FF7315" stopOpacity="0.94" />
+          <stop offset="52%" stopColor="#FFB04C" stopOpacity="0.44" />
+          <stop offset="100%" stopColor="#FF7315" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="chrome-sparkle-core" cx="32.4" cy="49.7" r="5.2" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
+          <stop offset="55%" stopColor="#FFFFFF" stopOpacity="0.72" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="chrome-sparkle-halo" cx="32" cy="50" r="24" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.65" />
+          <stop offset="40%" stopColor="#74F2FF" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="#74F2FF" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+    </svg>
+  );
+}
+
 function ChromeSparkle({
   size = 34,
   rotate = -4,
@@ -268,7 +348,6 @@ function ChromeSparkle({
   rotate?: number;
   style?: React.CSSProperties;
 }) {
-  const uid = useId().replace(/:/g, "");
   const width = Math.round(size * 0.64);
 
   return (
@@ -284,96 +363,17 @@ function ChromeSparkle({
         ...style,
       }}
     >
-      <defs>
-        <clipPath id={`${uid}-clip`}>
-          <path d={CHROME_STAR_PATH} />
-        </clipPath>
-        {/* Top-Left bevel facet: cool silver -> dark chrome horizon -> electric cobalt -> cyan */}
-        <linearGradient id={`${uid}-tl`} x1="12" y1="26" x2="34" y2="50" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#E4ECF8" />
-          <stop offset="36%" stopColor="#8594B4" />
-          <stop offset="62%" stopColor="#172040" />
-          <stop offset="82%" stopColor="#0B46FF" />
-          <stop offset="100%" stopColor="#6EF2FF" />
-        </linearGradient>
-        {/* Top-Right bevel facet: warm ivory -> copper orange -> dark crease -> ice white -> cyan */}
-        <linearGradient id={`${uid}-tr`} x1="31" y1="20" x2="56" y2="51" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFF0D8" />
-          <stop offset="30%" stopColor="#FF7A1A" />
-          <stop offset="52%" stopColor="#261E30" />
-          <stop offset="72%" stopColor="#EFF8FF" />
-          <stop offset="90%" stopColor="#2EE8FF" />
-          <stop offset="100%" stopColor="#0E4BFF" />
-        </linearGradient>
-        {/* Bottom-Left bevel facet: electric blue -> bright cyan -> chrome white -> slate -> dark rim */}
-        <linearGradient id={`${uid}-bl`} x1="6" y1="50" x2="32" y2="88" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#0B44FF" />
-          <stop offset="28%" stopColor="#46ECFF" />
-          <stop offset="56%" stopColor="#F4F9FF" />
-          <stop offset="78%" stopColor="#6D7A9C" />
-          <stop offset="100%" stopColor="#141F48" />
-        </linearGradient>
-        {/* Bottom-Right bevel facet: bright specular -> fiery amber -> silver -> cyan -> cobalt tip */}
-        <linearGradient id={`${uid}-br`} x1="32" y1="50" x2="54" y2="84" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFFFFF" />
-          <stop offset="22%" stopColor="#FF7A18" />
-          <stop offset="48%" stopColor="#DAE8FA" />
-          <stop offset="72%" stopColor="#2AE5FF" />
-          <stop offset="100%" stopColor="#0C45FF" />
-        </linearGradient>
-        {/* Vertical ridge specular highlight */}
-        <linearGradient id={`${uid}-vspine`} x1="32" y1="4" x2="32" y2="96" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFFFFF" />
-          <stop offset="26%" stopColor="#90F4FF" />
-          <stop offset="50%" stopColor="#FFFFFF" />
-          <stop offset="74%" stopColor="#4CEBFF" />
-          <stop offset="100%" stopColor="#FFFFFF" />
-        </linearGradient>
-        {/* Horizontal ridge specular highlight */}
-        <linearGradient id={`${uid}-hspine`} x1="4" y1="50" x2="60" y2="50" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#58ECFF" />
-          <stop offset="35%" stopColor="#FFFFFF" />
-          <stop offset="52%" stopColor="#FFFFFF" />
-          <stop offset="74%" stopColor="#74F2FF" />
-          <stop offset="100%" stopColor="#FFFFFF" />
-        </linearGradient>
-        {/* Vivid cobalt blue left-core reflection (pure gradient, zero blur filter) */}
-        <radialGradient id={`${uid}-blue`} cx="27.5" cy="50" r="12" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#003BFF" stopOpacity="0.95" />
-          <stop offset="52%" stopColor="#007BFF" stopOpacity="0.52" />
-          <stop offset="100%" stopColor="#00C8FF" stopOpacity="0" />
-        </radialGradient>
-        {/* Warm copper-orange right-core reflection */}
-        <radialGradient id={`${uid}-orange`} cx="36.5" cy="52.5" r="11.5" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FF7315" stopOpacity="0.94" />
-          <stop offset="52%" stopColor="#FFB04C" stopOpacity="0.44" />
-          <stop offset="100%" stopColor="#FF7315" stopOpacity="0" />
-        </radialGradient>
-        {/* Soft white center specular bloom */}
-        <radialGradient id={`${uid}-core`} cx="32.4" cy="49.7" r="5.2" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
-          <stop offset="55%" stopColor="#FFFFFF" stopOpacity="0.72" />
-          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
-        </radialGradient>
-        {/* Outer luminous halo (filter-free for iOS GPU safety) */}
-        <radialGradient id={`${uid}-halo`} cx="32" cy="50" r="24" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.65" />
-          <stop offset="40%" stopColor="#74F2FF" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#74F2FF" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-
-      <circle cx="32" cy="50" r="24" fill={`url(#${uid}-halo)`} />
-      <g clipPath={`url(#${uid}-clip)`}>
+      <circle cx="32" cy="50" r="24" fill="url(#chrome-sparkle-halo)" />
+      <g clipPath="url(#chrome-sparkle-clip)">
         {/* 4 Beveled Quadrants */}
-        <path d="M32 2 L32 50 L2 50 C28.8 46.6 30.6 38 32 2 Z" fill={`url(#${uid}-tl)`} />
-        <path d="M32 2 C33.4 38 35.2 46.6 62 50 L32 50 Z" fill={`url(#${uid}-tr)`} />
-        <path d="M2 50 L32 50 L32 98 C30.6 62 28.8 53.4 2 50 Z" fill={`url(#${uid}-bl)`} />
-        <path d="M62 50 C35.2 53.4 33.4 62 32 98 L32 50 Z" fill={`url(#${uid}-br)`} />
+        <path d="M32 2 L32 50 L2 50 C28.8 46.6 30.6 38 32 2 Z" fill="url(#chrome-sparkle-tl)" />
+        <path d="M32 2 C33.4 38 35.2 46.6 62 50 L32 50 Z" fill="url(#chrome-sparkle-tr)" />
+        <path d="M2 50 L32 50 L32 98 C30.6 62 28.8 53.4 2 50 Z" fill="url(#chrome-sparkle-bl)" />
+        <path d="M62 50 C35.2 53.4 33.4 62 32 98 L32 50 Z" fill="url(#chrome-sparkle-br)" />
 
         {/* Liquid Chrome Horizon Reflections (filter-free for iOS GPU safety) */}
-        <ellipse cx="27.5" cy="50" rx="7.5" ry="12" fill={`url(#${uid}-blue)`} />
-        <ellipse cx="36.5" cy="52.5" rx="7" ry="10.5" fill={`url(#${uid}-orange)`} />
+        <ellipse cx="27.5" cy="50" rx="7.5" ry="12" fill="url(#chrome-sparkle-blue)" />
+        <ellipse cx="36.5" cy="52.5" rx="7" ry="10.5" fill="url(#chrome-sparkle-orange)" />
 
         {/* Upper-right warm copper ridge & lower-left electric cobalt ridge */}
         <path
@@ -394,15 +394,15 @@ function ChromeSparkle({
         {/* Sharp White-Cyan Specular Ridges */}
         <path
           d="M32 4 C32.7 36 32.9 46 32.6 50 C32.9 54 32.7 64 32 96 C31.5 64 31.3 54 31.6 50 C31.3 46 31.5 36 32 4 Z"
-          fill={`url(#${uid}-vspine)`}
+          fill="url(#chrome-sparkle-vspine)"
           opacity="0.96"
         />
         <path
           d="M5 50 C22 49.1 29 48.9 32 49.5 C35 48.9 42 49.1 59 50 C42 50.9 35 50.9 32 50.5 C29 50.9 22 50.9 5 50 Z"
-          fill={`url(#${uid}-hspine)`}
+          fill="url(#chrome-sparkle-hspine)"
           opacity="0.94"
         />
-        <circle cx="32.4" cy="49.7" r="4.6" fill={`url(#${uid}-core)`} />
+        <circle cx="32.4" cy="49.7" r="4.6" fill="url(#chrome-sparkle-core)" />
       </g>
     </svg>
   );
@@ -410,8 +410,12 @@ function ChromeSparkle({
 
 function TradingCard({ item }: { item: PortfolioItem }) {
   const [flipped, setFlipped] = useState(false);
+  const [hasFlipped, setHasFlipped] = useState(false);
 
-  const toggleFlip = () => setFlipped((prev) => !prev);
+  const toggleFlip = () => {
+    setHasFlipped(true);
+    setFlipped((prev) => !prev);
+  };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Enter" || e.key === " ") {
@@ -478,7 +482,6 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               pointerEvents: flipped ? "none" : "auto",
               transition: "opacity 0.18s ease",
               borderRadius: "2.85rem 1.1rem 1.1rem 1.1rem",
-              clipPath: "inset(0 round 2.85rem 1.1rem 1.1rem 1.1rem)",
               background: item.frontGradient,
               boxShadow:
                 "0 24px 48px -14px rgba(0, 0, 0, 0.85), inset 0 1.5px 0 rgba(255, 255, 255, 0.72), inset 1px 0 0 rgba(255, 255, 255, 0.3)",
@@ -488,35 +491,19 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               gridTemplateColumns: "1fr 34px",
             }}
           >
-            {/* Glossy diagonal foil & glass reflection */}
+            {/* Combined static glossy foil sheen + sparse stardust (single GPU-light layer) */}
             <div
               aria-hidden="true"
-              className="card-gloss-sweep"
-              style={{
-                position: "absolute",
-                inset: "-20%",
-                background:
-                  "linear-gradient(122deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.06) 24%, transparent 42%, rgba(168,242,255,0.22) 56%, rgba(255,255,255,0.34) 61%, rgba(244,180,255,0.16) 68%, transparent 82%)",
-                mixBlendMode: "screen",
-                pointerEvents: "none",
-              }}
-            />
-
-            {/* Subtle sparse stardust texture */}
-            <div
-              aria-hidden="true"
-              className="card-glitter-twinkle"
               style={{
                 position: "absolute",
                 inset: 0,
-                backgroundImage: sparklePatternBg,
-                backgroundSize: "240px 240px",
-                mixBlendMode: "screen",
+                backgroundImage: `${sparklePatternBg}, linear-gradient(122deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 24%, transparent 42%, rgba(168,242,255,0.1) 56%, rgba(255,255,255,0.15) 61%, rgba(244,180,255,0.08) 68%, transparent 82%)`,
+                backgroundSize: "240px 240px, 100% 100%",
                 pointerEvents: "none",
               }}
             />
 
-            {/* Gold/yellow diagonal glitter trail (bottom-left to top-right, 50% opacity) */}
+            {/* Gold/yellow diagonal glitter trail (bottom-left to top-right, 70% opacity) */}
             <div
               aria-hidden="true"
               style={{
@@ -524,8 +511,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                 inset: 0,
                 backgroundImage: goldGlitterSweepBg,
                 backgroundSize: "150px 150px",
-                opacity: 0.5,
-                mixBlendMode: "screen",
+                opacity: 0.7,
                 maskImage: goldGlitterDiagonalMask,
                 WebkitMaskImage: goldGlitterDiagonalMask,
                 pointerEvents: "none",
@@ -903,73 +889,56 @@ function TradingCard({ item }: { item: PortfolioItem }) {
             </div>
           </div>
 
-          {/* ═══════════════ BACK FACE (FLIPPED 180°) ═══════════════ */}
-          <div
-            aria-hidden={!flipped}
-            style={{
-              position: "absolute",
-              inset: 0,
-              backfaceVisibility: "hidden",
-              WebkitBackfaceVisibility: "hidden",
-              transform: "rotateY(180deg) translateZ(1px)",
-              opacity: flipped ? 1 : 0,
-              zIndex: flipped ? 2 : 0,
-              pointerEvents: flipped ? "auto" : "none",
-              transition: "opacity 0.18s ease",
-              borderRadius: "1.1rem 2.85rem 1.1rem 1.1rem",
-              clipPath: "inset(0 round 1.1rem 2.85rem 1.1rem 1.1rem)",
-              background: item.backGradient,
-              boxShadow:
-                "0 24px 48px -14px rgba(0, 0, 0, 0.85), inset 0 1.5px 0 rgba(255, 255, 255, 0.65), inset -1px 0 0 rgba(255, 255, 255, 0.25)",
-              border: "1px solid rgba(255, 255, 255, 0.42)",
-              overflow: "hidden",
-              display: "grid",
-              gridTemplateColumns: "34px 1fr",
-            }}
-          >
-            {/* Glossy diagonal foil & glass reflection */}
+          {/* ═══════════════ BACK FACE (FLIPPED 180°, lazy-mounted on first flip for mobile GPU safety) ═══════════════ */}
+          {hasFlipped && (
             <div
-              aria-hidden="true"
-              className="card-gloss-sweep"
-              style={{
-                position: "absolute",
-                inset: "-20%",
-                background:
-                  "linear-gradient(122deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.05) 24%, transparent 42%, rgba(168,242,255,0.2) 56%, rgba(255,255,255,0.3) 61%, rgba(244,180,255,0.14) 68%, transparent 82%)",
-                mixBlendMode: "screen",
-                pointerEvents: "none",
-              }}
-            />
-
-            {/* Subtle sparse stardust texture */}
-            <div
-              aria-hidden="true"
-              className="card-glitter-twinkle"
+              aria-hidden={!flipped}
               style={{
                 position: "absolute",
                 inset: 0,
-                backgroundImage: sparklePatternBg,
-                backgroundSize: "240px 240px",
-                mixBlendMode: "screen",
-                pointerEvents: "none",
+                backfaceVisibility: "hidden",
+                WebkitBackfaceVisibility: "hidden",
+                transform: "rotateY(180deg) translateZ(1px)",
+                opacity: flipped ? 1 : 0,
+                zIndex: flipped ? 2 : 0,
+                pointerEvents: flipped ? "auto" : "none",
+                transition: "opacity 0.18s ease",
+                borderRadius: "1.1rem 2.85rem 1.1rem 1.1rem",
+                background: item.backGradient,
+                boxShadow:
+                  "0 24px 48px -14px rgba(0, 0, 0, 0.85), inset 0 1.5px 0 rgba(255, 255, 255, 0.65), inset -1px 0 0 rgba(255, 255, 255, 0.25)",
+                border: "1px solid rgba(255, 255, 255, 0.42)",
+                overflow: "hidden",
+                display: "grid",
+                gridTemplateColumns: "34px 1fr",
               }}
-            />
+            >
+              {/* Combined static glossy foil sheen + sparse stardust */}
+              <div
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  backgroundImage: `${sparklePatternBg}, linear-gradient(122deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.03) 24%, transparent 42%, rgba(168,242,255,0.09) 56%, rgba(255,255,255,0.13) 61%, rgba(244,180,255,0.07) 68%, transparent 82%)`,
+                  backgroundSize: "240px 240px, 100% 100%",
+                  pointerEvents: "none",
+                }}
+              />
 
-            {/* Gold/yellow diagonal glitter trail (bottom-left to top-right, 50% opacity) */}
-            <div
-              aria-hidden="true"
-              style={{
-                position: "absolute",
-                inset: 0,
-                backgroundImage: goldGlitterSweepBg,
-                backgroundSize: "150px 150px",
-                opacity: 0.5,
-                mixBlendMode: "screen",
-                maskImage: goldGlitterDiagonalMask,
-                WebkitMaskImage: goldGlitterDiagonalMask,
-                pointerEvents: "none",
-              }}
-            />
+              {/* Gold/yellow diagonal glitter trail (bottom-left to top-right, 70% opacity) */}
+              <div
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  backgroundImage: goldGlitterSweepBg,
+                  backgroundSize: "150px 150px",
+                  opacity: 0.7,
+                  maskImage: goldGlitterDiagonalMask,
+                  WebkitMaskImage: goldGlitterDiagonalMask,
+                  pointerEvents: "none",
+                }}
+              />
 
             {/* Back face Chrome Sparkles */}
             <ChromeSparkle
@@ -1312,6 +1281,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               </div>
             </div>
           </div>
+          )}
         </motion.div>
       </div>
     </TiltCard>
@@ -1404,6 +1374,7 @@ export default function FreelanceSection() {
       />
 
       <div className="section-container">
+        <ChromeSparkleDefs />
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 24, filter: "blur(12px)" }}
