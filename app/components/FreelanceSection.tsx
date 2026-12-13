@@ -249,9 +249,7 @@ const displayItems = [
   ...portfolioItems.map((item, idx) => ({ ...item, uniqueKey: `set2-${item.id}-${idx}` })),
 ];
 
-const sparklePatternBg = `url("data:image/svg+xml,%3Csvg width='110' height='110' viewBox='0 0 110 110' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='12' cy='18' r='1.1' fill-opacity='0.72'/%3E%3Ccircle cx='34' cy='10' r='0.9' fill-opacity='0.55'/%3E%3Ccircle cx='58' cy='22' r='1.3' fill-opacity='0.82'/%3E%3Ccircle cx='88' cy='14' r='0.9' fill-opacity='0.6'/%3E%3Ccircle cx='101' cy='34' r='1.1' fill-opacity='0.75'/%3E%3Ccircle cx='22' cy='46' r='1' fill-opacity='0.65'/%3E%3Ccircle cx='48' cy='40' r='0.8' fill-opacity='0.52'/%3E%3Ccircle cx='74' cy='50' r='1.3' fill-opacity='0.85'/%3E%3Ccircle cx='94' cy='66' r='0.9' fill-opacity='0.62'/%3E%3Ccircle cx='14' cy='76' r='1.2' fill-opacity='0.78'/%3E%3Ccircle cx='42' cy='72' r='0.85' fill-opacity='0.58'/%3E%3Ccircle cx='66' cy='86' r='1.1' fill-opacity='0.74'/%3E%3Ccircle cx='98' cy='96' r='1.2' fill-opacity='0.8'/%3E%3Ccircle cx='28' cy='98' r='0.9' fill-opacity='0.6'/%3E%3Cpath d='M18 32l1.1 3.4L22.5 36.5 19.1 37.6 18 41l-1.1-3.4-3.4-1.1 3.4-1.1z' fill-opacity='0.82'/%3E%3Cpath d='M82 28l1.3 4.1 4.1 1.3-4.1 1.3L82 38.8l-1.3-4.1-4.1-1.3 4.1-1.3z' fill-opacity='0.9'/%3E%3Cpath d='M52 56l1 3.2 3.2 1-3.2 1-1 3.2-1-3.2-3.2-1 3.2-1z' fill-opacity='0.76'/%3E%3Cpath d='M26 84l1.2 3.6 3.6 1.2-3.6 1.2-1.2 3.6-1.2-3.6-3.6-1.2 3.6-1.2z' fill-opacity='0.85'/%3E%3Cpath d='M84 78l1.1 3.3 3.3 1.1-3.3 1.1-1.1 3.3-1.1-3.3-3.3-1.1 3.3-1.1z' fill-opacity='0.8'/%3E%3C/g%3E%3C/svg%3E")`;
-
-const sparkleGlowPatternBg = `url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg%3E%3Ccircle cx='24' cy='26' r='1.6' fill='%23ffffff' fill-opacity='0.92'/%3E%3Ccircle cx='92' cy='20' r='1.4' fill='%239cf6ff' fill-opacity='0.88'/%3E%3Ccircle cx='62' cy='70' r='1.7' fill='%23ffffff' fill-opacity='0.95'/%3E%3Ccircle cx='122' cy='54' r='1.3' fill='%23fff3b8' fill-opacity='0.85'/%3E%3Ccircle cx='34' cy='112' r='1.5' fill='%239cf6ff' fill-opacity='0.88'/%3E%3Ccircle cx='106' cy='118' r='1.6' fill='%23ffffff' fill-opacity='0.92'/%3E%3Cpath d='M44 16l1.6 5.2 5.2 1.6-5.2 1.6L44 29.6l-1.6-5.2-5.2-1.6 5.2-1.6z' fill='%23ffffff' fill-opacity='0.95'/%3E%3Cpath d='M110 82l1.8 5.6 5.6 1.8-5.6 1.8-1.8 5.6-1.8-5.6-5.6-1.8 5.6-1.8z' fill='%239cf6ff' fill-opacity='0.92'/%3E%3Cpath d='M18 68l1.4 4.4 4.4 1.4-4.4 1.4L18 79.6l-1.4-4.4-4.4-1.4 4.4-1.4z' fill='%23fff3b8' fill-opacity='0.9'/%3E%3Cpath d='M74 114l1.5 4.8 4.8 1.5-4.8 1.5-1.5 4.8-1.5-4.8-4.8-1.5 4.8-1.5z' fill='%23ffffff' fill-opacity='0.92'/%3E%3C/g%3E%3C/svg%3E")`;
+const sparklePatternBg = `url("data:image/svg+xml,%3Csvg width='240' height='240' viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='44' cy='52' r='0.7' fill-opacity='0.3'/%3E%3Ccircle cx='186' cy='68' r='0.8' fill-opacity='0.34'/%3E%3Ccircle cx='96' cy='168' r='0.65' fill-opacity='0.28'/%3E%3Ccircle cx='204' cy='198' r='0.75' fill-opacity='0.32'/%3E%3Cpath d='M138 104l0.8 2.4 2.4 0.8-2.4 0.8-0.8 2.4-0.8-2.4-2.4-0.8 2.4-0.8z' fill-opacity='0.38'/%3E%3C/g%3E%3C/svg%3E")`;
 
 const CHROME_STAR_PATH =
   "M32 2 C33.4 38 35.2 46.6 62 50 C35.2 53.4 33.4 62 32 98 C30.6 62 28.8 53.4 2 50 C28.8 46.6 30.6 38 32 2 Z";
@@ -422,7 +420,8 @@ function TradingCard({ item }: { item: PortfolioItem }) {
       maxTilt={6}
       showGlare={true}
       holographic={true}
-      glowColor="rgba(255, 255, 255, 0.28)"
+      sheenOpacity={0.5}
+      glowColor="rgba(255, 255, 255, 0.14)"
       style={{
         height: "100%",
         minHeight: "396px",
@@ -474,6 +473,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               pointerEvents: flipped ? "none" : "auto",
               transition: "opacity 0.18s ease",
               borderRadius: "2.85rem 1.1rem 1.1rem 1.1rem",
+              clipPath: "inset(0 round 2.85rem 1.1rem 1.1rem 1.1rem)",
               background: item.frontGradient,
               boxShadow:
                 "0 24px 48px -14px rgba(0, 0, 0, 0.85), inset 0 1.5px 0 rgba(255, 255, 255, 0.72), inset 1px 0 0 rgba(255, 255, 255, 0.3)",
@@ -497,27 +497,15 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               }}
             />
 
-            {/* Glitter micro-starfield texture (Base + Glowing Twinkle Layer) */}
-            <div
-              aria-hidden="true"
-              style={{
-                position: "absolute",
-                inset: 0,
-                backgroundImage: sparklePatternBg,
-                backgroundSize: "110px 110px",
-                mixBlendMode: "screen",
-                pointerEvents: "none",
-              }}
-            />
+            {/* Subtle sparse stardust texture */}
             <div
               aria-hidden="true"
               className="card-glitter-twinkle"
               style={{
                 position: "absolute",
                 inset: 0,
-                backgroundImage: sparkleGlowPatternBg,
-                backgroundSize: "140px 140px",
-                backgroundPosition: "22px 18px",
+                backgroundImage: sparklePatternBg,
+                backgroundSize: "240px 240px",
                 mixBlendMode: "screen",
                 pointerEvents: "none",
               }}
@@ -908,6 +896,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               pointerEvents: flipped ? "auto" : "none",
               transition: "opacity 0.18s ease",
               borderRadius: "1.1rem 2.85rem 1.1rem 1.1rem",
+              clipPath: "inset(0 round 1.1rem 2.85rem 1.1rem 1.1rem)",
               background: item.backGradient,
               boxShadow:
                 "0 24px 48px -14px rgba(0, 0, 0, 0.85), inset 0 1.5px 0 rgba(255, 255, 255, 0.65), inset -1px 0 0 rgba(255, 255, 255, 0.25)",
@@ -931,27 +920,15 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               }}
             />
 
-            {/* Glitter micro-starfield texture (Base + Glowing Twinkle Layer) */}
-            <div
-              aria-hidden="true"
-              style={{
-                position: "absolute",
-                inset: 0,
-                backgroundImage: sparklePatternBg,
-                backgroundSize: "110px 110px",
-                mixBlendMode: "screen",
-                pointerEvents: "none",
-              }}
-            />
+            {/* Subtle sparse stardust texture */}
             <div
               aria-hidden="true"
               className="card-glitter-twinkle"
               style={{
                 position: "absolute",
                 inset: 0,
-                backgroundImage: sparkleGlowPatternBg,
-                backgroundSize: "140px 140px",
-                backgroundPosition: "22px 18px",
+                backgroundImage: sparklePatternBg,
+                backgroundSize: "240px 240px",
                 mixBlendMode: "screen",
                 pointerEvents: "none",
               }}

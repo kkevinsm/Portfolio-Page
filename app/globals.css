@@ -439,11 +439,11 @@ select:focus-visible,
 
 @keyframes cardGlossSweep {
   0%, 100% {
-    opacity: 0.42;
+    opacity: 0.21;
     transform: translate3d(-6%, -6%, 0);
   }
   50% {
-    opacity: 0.72;
+    opacity: 0.36;
     transform: translate3d(6%, 6%, 0);
   }
 }

@@ -18,6 +18,7 @@ interface TiltCardProps {
   glowColor?: string;
   showGlare?: boolean;
   holographic?: boolean;
+  sheenOpacity?: number;
   perspective?: number;
   stiffness?: number;
   damping?: number;
@@ -33,6 +34,7 @@ export default function TiltCard({
   glowColor = "rgba(165, 161, 245, 0.35)",
   showGlare = true,
   holographic = false,
+  sheenOpacity = 1,
   perspective = 1000,
   stiffness = 180,
   damping = 12,
@@ -78,6 +80,11 @@ export default function TiltCard({
     x.set(0.5);
     y.set(0.5);
   };
+
+  const overlayClipPath =
+    typeof style.borderRadius === "string" || typeof style.borderRadius === "number"
+      ? `inset(0 round ${style.borderRadius})`
+      : undefined;
 
   return (
     <div
@@ -143,10 +150,12 @@ export default function TiltCard({
             style={{
               position: "absolute",
               inset: 0,
-              borderRadius: "inherit",
+              borderRadius: style.borderRadius ?? "inherit",
+              clipPath: overlayClipPath,
+              overflow: "hidden",
               pointerEvents: "none",
               zIndex: 10,
-              opacity: isActive ? 1 : 0,
+              opacity: isActive ? sheenOpacity : 0,
               transition: "opacity 0.35s ease-out",
               background: glareBackground,
             }}
@@ -159,10 +168,12 @@ export default function TiltCard({
             style={{
               position: "absolute",
               inset: 0,
-              borderRadius: "inherit",
+              borderRadius: style.borderRadius ?? "inherit",
+              clipPath: overlayClipPath,
+              overflow: "hidden",
               pointerEvents: "none",
               zIndex: 11,
-              opacity: isActive ? 0.95 : 0.28,
+              opacity: (isActive ? 0.95 : 0.28) * sheenOpacity,
               transition: "opacity 0.35s ease-out",
               background: holoSheenBackground,
               mixBlendMode: "screen",
