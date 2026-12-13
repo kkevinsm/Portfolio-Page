@@ -427,6 +427,35 @@ select:focus-visible,
   animation: auraDriftB 16s ease-in-out infinite;
 }
 
+/* Shimmering glitter & glossy foil sweep for portfolio cards */
+@keyframes glitterTwinkle {
+  0%, 100% {
+    opacity: 0.62;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes cardGlossSweep {
+  0%, 100% {
+    opacity: 0.42;
+    transform: translate3d(-6%, -6%, 0);
+  }
+  50% {
+    opacity: 0.72;
+    transform: translate3d(6%, 6%, 0);
+  }
+}
+
+.card-glitter-twinkle {
+  animation: glitterTwinkle 3.4s ease-in-out infinite;
+}
+
+.card-gloss-sweep {
+  animation: cardGlossSweep 6.5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;

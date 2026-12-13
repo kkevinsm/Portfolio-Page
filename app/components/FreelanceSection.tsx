@@ -249,7 +249,9 @@ const displayItems = [
   ...portfolioItems.map((item, idx) => ({ ...item, uniqueKey: `set2-${item.id}-${idx}` })),
 ];
 
-const sparklePatternBg = `url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.32'%3E%3Ccircle cx='18' cy='24' r='1'/%3E%3Ccircle cx='46' cy='14' r='0.8'/%3E%3Ccircle cx='82' cy='30' r='1.1'/%3E%3Ccircle cx='104' cy='16' r='0.7'/%3E%3Ccircle cx='28' cy='62' r='0.9'/%3E%3Ccircle cx='66' cy='54' r='1.2'/%3E%3Ccircle cx='96' cy='72' r='0.8'/%3E%3Ccircle cx='16' cy='98' r='1'/%3E%3Ccircle cx='52' cy='88' r='0.7'/%3E%3Ccircle cx='84' cy='106' r='1.1'/%3E%3Cpath d='M62 28l1.2 3.8L67 33l-3.8 1.2L62 38l-1.2-3.8L57 33l3.8-1.2z' fill-opacity='0.45'/%3E%3Cpath d='M24 82l0.9 2.6 2.6 0.9-2.6 0.9-0.9 2.6-0.9-2.6-2.6-0.9 2.6-0.9z' fill-opacity='0.38'/%3E%3C/g%3E%3C/svg%3E")`;
+const sparklePatternBg = `url("data:image/svg+xml,%3Csvg width='110' height='110' viewBox='0 0 110 110' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='12' cy='18' r='1.1' fill-opacity='0.72'/%3E%3Ccircle cx='34' cy='10' r='0.9' fill-opacity='0.55'/%3E%3Ccircle cx='58' cy='22' r='1.3' fill-opacity='0.82'/%3E%3Ccircle cx='88' cy='14' r='0.9' fill-opacity='0.6'/%3E%3Ccircle cx='101' cy='34' r='1.1' fill-opacity='0.75'/%3E%3Ccircle cx='22' cy='46' r='1' fill-opacity='0.65'/%3E%3Ccircle cx='48' cy='40' r='0.8' fill-opacity='0.52'/%3E%3Ccircle cx='74' cy='50' r='1.3' fill-opacity='0.85'/%3E%3Ccircle cx='94' cy='66' r='0.9' fill-opacity='0.62'/%3E%3Ccircle cx='14' cy='76' r='1.2' fill-opacity='0.78'/%3E%3Ccircle cx='42' cy='72' r='0.85' fill-opacity='0.58'/%3E%3Ccircle cx='66' cy='86' r='1.1' fill-opacity='0.74'/%3E%3Ccircle cx='98' cy='96' r='1.2' fill-opacity='0.8'/%3E%3Ccircle cx='28' cy='98' r='0.9' fill-opacity='0.6'/%3E%3Cpath d='M18 32l1.1 3.4L22.5 36.5 19.1 37.6 18 41l-1.1-3.4-3.4-1.1 3.4-1.1z' fill-opacity='0.82'/%3E%3Cpath d='M82 28l1.3 4.1 4.1 1.3-4.1 1.3L82 38.8l-1.3-4.1-4.1-1.3 4.1-1.3z' fill-opacity='0.9'/%3E%3Cpath d='M52 56l1 3.2 3.2 1-3.2 1-1 3.2-1-3.2-3.2-1 3.2-1z' fill-opacity='0.76'/%3E%3Cpath d='M26 84l1.2 3.6 3.6 1.2-3.6 1.2-1.2 3.6-1.2-3.6-3.6-1.2 3.6-1.2z' fill-opacity='0.85'/%3E%3Cpath d='M84 78l1.1 3.3 3.3 1.1-3.3 1.1-1.1 3.3-1.1-3.3-3.3-1.1 3.3-1.1z' fill-opacity='0.8'/%3E%3C/g%3E%3C/svg%3E")`;
+
+const sparkleGlowPatternBg = `url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg%3E%3Ccircle cx='24' cy='26' r='1.6' fill='%23ffffff' fill-opacity='0.92'/%3E%3Ccircle cx='92' cy='20' r='1.4' fill='%239cf6ff' fill-opacity='0.88'/%3E%3Ccircle cx='62' cy='70' r='1.7' fill='%23ffffff' fill-opacity='0.95'/%3E%3Ccircle cx='122' cy='54' r='1.3' fill='%23fff3b8' fill-opacity='0.85'/%3E%3Ccircle cx='34' cy='112' r='1.5' fill='%239cf6ff' fill-opacity='0.88'/%3E%3Ccircle cx='106' cy='118' r='1.6' fill='%23ffffff' fill-opacity='0.92'/%3E%3Cpath d='M44 16l1.6 5.2 5.2 1.6-5.2 1.6L44 29.6l-1.6-5.2-5.2-1.6 5.2-1.6z' fill='%23ffffff' fill-opacity='0.95'/%3E%3Cpath d='M110 82l1.8 5.6 5.6 1.8-5.6 1.8-1.8 5.6-1.8-5.6-5.6-1.8 5.6-1.8z' fill='%239cf6ff' fill-opacity='0.92'/%3E%3Cpath d='M18 68l1.4 4.4 4.4 1.4-4.4 1.4L18 79.6l-1.4-4.4-4.4-1.4 4.4-1.4z' fill='%23fff3b8' fill-opacity='0.9'/%3E%3Cpath d='M74 114l1.5 4.8 4.8 1.5-4.8 1.5-1.5 4.8-1.5-4.8-4.8-1.5 4.8-1.5z' fill='%23ffffff' fill-opacity='0.92'/%3E%3C/g%3E%3C/svg%3E")`;
 
 const CHROME_STAR_PATH =
   "M32 2 C33.4 38 35.2 46.6 62 50 C35.2 53.4 33.4 62 32 98 C30.6 62 28.8 53.4 2 50 C28.8 46.6 30.6 38 32 2 Z";
@@ -345,13 +347,20 @@ function ChromeSparkle({
           <stop offset="100%" stopColor="#FF7315" stopOpacity="0" />
         </radialGradient>
         {/* Soft white center specular bloom */}
-        <radialGradient id={`${uid}-core`} cx="32.4" cy="49.7" r="4.6" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.98" />
-          <stop offset="55%" stopColor="#FFFFFF" stopOpacity="0.65" />
+        <radialGradient id={`${uid}-core`} cx="32.4" cy="49.7" r="5.2" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
+          <stop offset="55%" stopColor="#FFFFFF" stopOpacity="0.72" />
           <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+        </radialGradient>
+        {/* Outer luminous halo (filter-free for iOS GPU safety) */}
+        <radialGradient id={`${uid}-halo`} cx="32" cy="50" r="24" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.65" />
+          <stop offset="40%" stopColor="#74F2FF" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="#74F2FF" stopOpacity="0" />
         </radialGradient>
       </defs>
 
+      <circle cx="32" cy="50" r="24" fill={`url(#${uid}-halo)`} />
       <g clipPath={`url(#${uid}-clip)`}>
         {/* 4 Beveled Quadrants */}
         <path d="M32 2 L32 50 L2 50 C28.8 46.6 30.6 38 32 2 Z" fill={`url(#${uid}-tl)`} />
@@ -411,8 +420,9 @@ function TradingCard({ item }: { item: PortfolioItem }) {
   return (
     <TiltCard
       maxTilt={6}
-      showGlare={false}
-      holographic={false}
+      showGlare={true}
+      holographic={true}
+      glowColor="rgba(255, 255, 255, 0.28)"
       style={{
         height: "100%",
         minHeight: "396px",
@@ -466,23 +476,73 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               borderRadius: "2.85rem 1.1rem 1.1rem 1.1rem",
               background: item.frontGradient,
               boxShadow:
-                "0 22px 44px -16px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.45)",
-              border: "1px solid rgba(255, 255, 255, 0.28)",
+                "0 24px 48px -14px rgba(0, 0, 0, 0.85), inset 0 1.5px 0 rgba(255, 255, 255, 0.72), inset 1px 0 0 rgba(255, 255, 255, 0.3)",
+              border: "1px solid rgba(255, 255, 255, 0.44)",
               overflow: "hidden",
               display: "grid",
               gridTemplateColumns: "1fr 34px",
             }}
           >
-            {/* Glitter micro-starfield texture */}
+            {/* Glossy diagonal foil & glass reflection */}
+            <div
+              aria-hidden="true"
+              className="card-gloss-sweep"
+              style={{
+                position: "absolute",
+                inset: "-20%",
+                background:
+                  "linear-gradient(122deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.06) 24%, transparent 42%, rgba(168,242,255,0.22) 56%, rgba(255,255,255,0.34) 61%, rgba(244,180,255,0.16) 68%, transparent 82%)",
+                mixBlendMode: "screen",
+                pointerEvents: "none",
+              }}
+            />
+
+            {/* Glitter micro-starfield texture (Base + Glowing Twinkle Layer) */}
             <div
               aria-hidden="true"
               style={{
                 position: "absolute",
                 inset: 0,
                 backgroundImage: sparklePatternBg,
-                backgroundSize: "120px 120px",
+                backgroundSize: "110px 110px",
+                mixBlendMode: "screen",
                 pointerEvents: "none",
               }}
+            />
+            <div
+              aria-hidden="true"
+              className="card-glitter-twinkle"
+              style={{
+                position: "absolute",
+                inset: 0,
+                backgroundImage: sparkleGlowPatternBg,
+                backgroundSize: "140px 140px",
+                backgroundPosition: "22px 18px",
+                mixBlendMode: "screen",
+                pointerEvents: "none",
+              }}
+            />
+
+            {/* Accent Chrome Sparkles across card */}
+            <ChromeSparkle
+              size={20}
+              rotate={8}
+              style={{ position: "absolute", top: "48%", left: 4, zIndex: 3 }}
+            />
+            <ChromeSparkle
+              size={44}
+              rotate={-4}
+              style={{ position: "absolute", bottom: 38, right: 20, zIndex: 3 }}
+            />
+            <ChromeSparkle
+              size={16}
+              rotate={12}
+              style={{ position: "absolute", bottom: 78, right: 42, zIndex: 3 }}
+            />
+            <ChromeSparkle
+              size={17}
+              rotate={5}
+              style={{ position: "absolute", top: 10, right: 26, zIndex: 3 }}
             />
 
             {/* Main Front Column */}
@@ -561,19 +621,24 @@ function TradingCard({ item }: { item: PortfolioItem }) {
 
                 {/* Chrome 4-Point 3D Liquid-Metal Sparkles */}
                 <ChromeSparkle
-                  size={38}
+                  size={42}
                   rotate={-5}
-                  style={{ position: "absolute", top: -16, right: -11, zIndex: 3 }}
+                  style={{ position: "absolute", top: -18, right: -12, zIndex: 3 }}
                 />
                 <ChromeSparkle
-                  size={19}
+                  size={20}
                   rotate={7}
-                  style={{ position: "absolute", top: -21, right: 12, zIndex: 3 }}
+                  style={{ position: "absolute", top: -22, right: 14, zIndex: 3 }}
                 />
                 <ChromeSparkle
-                  size={28}
+                  size={30}
                   rotate={-6}
-                  style={{ position: "absolute", bottom: -12, left: -9, zIndex: 3 }}
+                  style={{ position: "absolute", bottom: -13, left: -10, zIndex: 3 }}
+                />
+                <ChromeSparkle
+                  size={15}
+                  rotate={10}
+                  style={{ position: "absolute", bottom: 6, left: -15, zIndex: 3 }}
                 />
               </div>
 
@@ -754,8 +819,8 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               style={{
                 position: "relative",
                 zIndex: 1,
-                background: item.spineGradient,
-                borderLeft: "1px solid rgba(255, 255, 255, 0.32)",
+                backgroundImage: `linear-gradient(90deg, rgba(255, 255, 255, 0.34) 0%, transparent 38%, rgba(255, 255, 255, 0.16) 100%), ${item.spineGradient}`,
+                borderLeft: "1px solid rgba(255, 255, 255, 0.48)",
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
@@ -845,23 +910,68 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               borderRadius: "1.1rem 2.85rem 1.1rem 1.1rem",
               background: item.backGradient,
               boxShadow:
-                "0 22px 44px -16px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.38)",
-              border: "1px solid rgba(255, 255, 255, 0.28)",
+                "0 24px 48px -14px rgba(0, 0, 0, 0.85), inset 0 1.5px 0 rgba(255, 255, 255, 0.65), inset -1px 0 0 rgba(255, 255, 255, 0.25)",
+              border: "1px solid rgba(255, 255, 255, 0.42)",
               overflow: "hidden",
               display: "grid",
               gridTemplateColumns: "34px 1fr",
             }}
           >
-            {/* Glitter micro-starfield texture */}
+            {/* Glossy diagonal foil & glass reflection */}
+            <div
+              aria-hidden="true"
+              className="card-gloss-sweep"
+              style={{
+                position: "absolute",
+                inset: "-20%",
+                background:
+                  "linear-gradient(122deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.05) 24%, transparent 42%, rgba(168,242,255,0.2) 56%, rgba(255,255,255,0.3) 61%, rgba(244,180,255,0.14) 68%, transparent 82%)",
+                mixBlendMode: "screen",
+                pointerEvents: "none",
+              }}
+            />
+
+            {/* Glitter micro-starfield texture (Base + Glowing Twinkle Layer) */}
             <div
               aria-hidden="true"
               style={{
                 position: "absolute",
                 inset: 0,
                 backgroundImage: sparklePatternBg,
-                backgroundSize: "120px 120px",
+                backgroundSize: "110px 110px",
+                mixBlendMode: "screen",
                 pointerEvents: "none",
               }}
+            />
+            <div
+              aria-hidden="true"
+              className="card-glitter-twinkle"
+              style={{
+                position: "absolute",
+                inset: 0,
+                backgroundImage: sparkleGlowPatternBg,
+                backgroundSize: "140px 140px",
+                backgroundPosition: "22px 18px",
+                mixBlendMode: "screen",
+                pointerEvents: "none",
+              }}
+            />
+
+            {/* Back face Chrome Sparkles */}
+            <ChromeSparkle
+              size={34}
+              rotate={-6}
+              style={{ position: "absolute", top: 14, right: 14, zIndex: 3 }}
+            />
+            <ChromeSparkle
+              size={18}
+              rotate={8}
+              style={{ position: "absolute", top: 10, right: 42, zIndex: 3 }}
+            />
+            <ChromeSparkle
+              size={28}
+              rotate={5}
+              style={{ position: "absolute", bottom: 64, left: 24, zIndex: 3 }}
             />
 
             {/* Left Vertical Foil Spine (Mirrored Back) */}
@@ -869,8 +979,8 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               style={{
                 position: "relative",
                 zIndex: 1,
-                background: item.spineGradient,
-                borderRight: "1px solid rgba(255, 255, 255, 0.3)",
+                backgroundImage: `linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0%, transparent 62%, rgba(255, 255, 255, 0.34) 100%), ${item.spineGradient}`,
+                borderRight: "1px solid rgba(255, 255, 255, 0.45)",
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
