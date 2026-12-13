@@ -201,7 +201,7 @@ export default function Navbar() {
         animate={{
           top: effectiveCompact ? "0.75rem" : "1.25rem",
         }}
-        transition={{ type: "spring", stiffness: 360, damping: 30, mass: 0.8 }}
+        transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
         style={{
           position: "fixed",
           top: "1.25rem",
@@ -218,20 +218,18 @@ export default function Navbar() {
         }}
       >
         <motion.nav
-          initial={{ y: -36, opacity: 0, filter: "blur(10px)" }}
+          initial={{ y: -36, opacity: 0 }}
           animate={{
             y: 0,
             opacity: 1,
-            filter: "blur(0px)",
             maxWidth: effectiveCompact ? (isMobile ? 228 : 290) : 900,
             padding: effectiveCompact ? "0.38rem 0.65rem" : "0.55rem 1.15rem",
           }}
           transition={{
             y: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
             opacity: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
-            filter: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
-            maxWidth: { type: "spring", stiffness: 360, damping: 30, mass: 0.8 },
-            padding: { type: "spring", stiffness: 360, damping: 30, mass: 0.8 },
+            maxWidth: { duration: 0.58, ease: [0.22, 1, 0.36, 1] },
+            padding: { duration: 0.58, ease: [0.22, 1, 0.36, 1] },
           }}
           whileHover={
             effectiveCompact && canHover
@@ -292,7 +290,7 @@ export default function Navbar() {
                 initial={{ opacity: 0, scale: 0.94 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.94 }}
-                transition={{ duration: 0.16, ease: "easeOut" }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 style={{
                   display: "flex",
                   alignItems: "center",
@@ -406,7 +404,7 @@ export default function Navbar() {
                 initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.16, ease: "easeOut" }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 style={{
                   display: "flex",
                   alignItems: "center",

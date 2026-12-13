@@ -79,8 +79,8 @@ export default function SkillsSection() {
       <div className="section-container">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 24, filter: "blur(12px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           style={{ textAlign: "center", marginBottom: "4rem" }}
@@ -130,8 +130,8 @@ export default function SkillsSection() {
             <motion.div
               key={cat.id}
               id={cat.id}
-              initial={{ opacity: 0, y: 26, filter: "blur(10px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              initial={{ opacity: 0, y: 26 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.7, delay: catIdx * 0.1, ease: [0.22, 1, 0.36, 1] }}
             >

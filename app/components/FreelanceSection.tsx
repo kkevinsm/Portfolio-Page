@@ -53,7 +53,7 @@ const portfolioItems: PortfolioItem[] = [
       "linear-gradient(215deg, #7485df 0%, #4b43b8 46%, #4c42b6 76%, #667bd8 100%)",
     spineGradient:
       "linear-gradient(180deg, rgba(226,245,255,0.68) 0%, rgba(162,155,245,0.52) 55%, rgba(186,232,148,0.65) 100%)",
-    screenshot: "/images/freelance/skm.png",
+    screenshot: "/images/freelance/skm.webp",
     screenshotAlt: "Safarikaryamaju.id website screenshot",
     status: "Live",
   },
@@ -79,7 +79,7 @@ const portfolioItems: PortfolioItem[] = [
       "linear-gradient(215deg, #986ed8 0%, #583eb5 48%, #4747a8 78%, #6e8ad8 100%)",
     spineGradient:
       "linear-gradient(180deg, rgba(255,220,208,0.68) 0%, rgba(190,152,245,0.5) 55%, rgba(154,230,242,0.62) 100%)",
-    screenshot: "/images/freelance/rekaruang.png",
+    screenshot: "/images/freelance/rekaruang.webp",
     screenshotAlt: "Rekaruang.space website screenshot",
     status: "Live",
   },
@@ -106,7 +106,7 @@ const portfolioItems: PortfolioItem[] = [
       "linear-gradient(215deg, #8e61b5 0%, #523b8f 48%, #3c4899 78%, #6482c9 100%)",
     spineGradient:
       "linear-gradient(180deg, rgba(255,235,186,0.7) 0%, rgba(212,148,186,0.5) 55%, rgba(176,232,150,0.62) 100%)",
-    screenshot: "/images/freelance/sharp.png",
+    screenshot: "/images/freelance/sharp.webp",
     screenshotAlt: "Sharp Electronics production monitoring dashboard screenshot",
     status: "Live",
   },
@@ -132,7 +132,7 @@ const portfolioItems: PortfolioItem[] = [
       "linear-gradient(215deg, #649be0 0%, #414fb8 48%, #4c42b0 78%, #70a6d4 100%)",
     spineGradient:
       "linear-gradient(180deg, rgba(206,248,238,0.7) 0%, rgba(140,185,245,0.5) 55%, rgba(205,238,142,0.64) 100%)",
-    screenshot: "/images/freelance/eraport.png",
+    screenshot: "/images/freelance/eraport.webp",
     screenshotAlt: "E-Raport 2026 academic dashboard screenshot",
     status: "Live",
   },
@@ -158,7 +158,7 @@ const portfolioItems: PortfolioItem[] = [
       "linear-gradient(215deg, #7d6be0 0%, #4e44b8 48%, #3e52ab 78%, #6d9bd6 100%)",
     spineGradient:
       "linear-gradient(180deg, rgba(235,214,255,0.72) 0%, rgba(242,226,162,0.54) 55%, rgba(164,234,222,0.65) 100%)",
-    screenshot: "/images/freelance/genmagang.png",
+    screenshot: "/images/freelance/genmagang.webp",
     screenshotAlt: "GenMagang AI agents suite landing page screenshot",
     status: "Live",
   },
@@ -236,7 +236,7 @@ const portfolioItems: PortfolioItem[] = [
       "linear-gradient(215deg, #c97d5a 0%, #563eb3 48%, #3c4da3 78%, #6d9c98 100%)",
     spineGradient:
       "linear-gradient(180deg, rgba(255,228,176,0.72) 0%, rgba(235,168,132,0.52) 55%, rgba(164,232,202,0.64) 100%)",
-    screenshot: "/images/freelance/catering-order-app.png",
+    screenshot: "/images/freelance/catering-order-app.webp",
     screenshotAlt: "Catering Order App (Pesan Masakan Tante) website screenshot",
     status: "Live",
   },
@@ -1377,8 +1377,8 @@ export default function FreelanceSection() {
         <ChromeSparkleDefs />
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 24, filter: "blur(12px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           style={{ marginBottom: "3rem" }}

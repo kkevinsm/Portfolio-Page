@@ -99,8 +99,8 @@ export default function EducationSection() {
       <div className="section-container">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 24, filter: "blur(12px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           style={{ textAlign: "center", marginBottom: "3.75rem" }}
@@ -146,8 +146,8 @@ export default function EducationSection() {
 
         {/* Main Education Aura Card */}
         <motion.div
-          initial={{ opacity: 0, y: 32, filter: "blur(14px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           style={{ maxWidth: "58rem", margin: "0 auto 4rem", position: "relative" }}
@@ -487,8 +487,8 @@ export default function EducationSection() {
             <motion.div
               key={project.id}
               id={project.id}
-              initial={{ opacity: 0, y: 26, filter: "blur(10px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              initial={{ opacity: 0, y: 26 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.65, delay: idx * 0.09, ease: [0.22, 1, 0.36, 1] }}
             >

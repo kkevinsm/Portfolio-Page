@@ -37,8 +37,8 @@ export default function AboutSection() {
       <div className="section-container two-col-grid">
         {/* Left — Text */}
         <motion.div
-          initial={{ opacity: 0, x: -30, filter: "blur(16px)" }}
-          whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col gap-6"
@@ -82,8 +82,8 @@ export default function AboutSection() {
 
         {/* Right — Info Card */}
         <motion.div
-          initial={{ opacity: 0, x: 30, filter: "blur(16px)" }}
-          whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+          initial={{ opacity: 0, x: 30 }}
+          whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
         >

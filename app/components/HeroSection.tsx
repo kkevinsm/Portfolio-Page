@@ -61,8 +61,7 @@ export default function HeroSection() {
             height: "34rem",
             borderRadius: "50%",
             background:
-              "radial-gradient(circle, rgba(99,102,241,0.14) 0%, rgba(79,70,229,0.06) 52%, transparent 80%)",
-            filter: "blur(76px)",
+              "radial-gradient(circle, rgba(99,102,241,0.13) 0%, rgba(79,70,229,0.05) 40%, transparent 72%)",
           }}
         />
         <div
@@ -75,8 +74,7 @@ export default function HeroSection() {
             height: "32rem",
             borderRadius: "50%",
             background:
-              "radial-gradient(circle, rgba(148,163,184,0.1) 0%, rgba(99,102,241,0.08) 48%, transparent 80%)",
-            filter: "blur(80px)",
+              "radial-gradient(circle, rgba(148,163,184,0.09) 0%, rgba(99,102,241,0.07) 40%, transparent 72%)",
           }}
         />
       </div>
@@ -87,8 +85,8 @@ export default function HeroSection() {
       >
         {/* Left Column */}
         <motion.div
-          initial={{ opacity: 0, y: 28, filter: "blur(16px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           style={{ display: "flex", flexDirection: "column", gap: "1.35rem" }}
         >
@@ -200,8 +198,8 @@ export default function HeroSection() {
             {heroStats.map((item, i) => (
               <motion.div
                 key={item.label}
-                initial={{ opacity: 0, y: 18, filter: "blur(10px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.45 + i * 0.1, duration: 0.65 }}
                 whileHover={canHover ? { y: -3, borderColor: `${item.accent}66` } : undefined}
                 style={{
