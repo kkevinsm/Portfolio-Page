@@ -41,7 +41,7 @@ const portfolioItems: PortfolioItem[] = [
     type: "Company Profile",
     category: "Business Website",
     primaryStack: "Web / SEO",
-    delivery: "BPJ Vendor",
+    delivery: "Wakelabs",
     year: "2025",
     description:
       "Company profile website built for Safari Karya Maju, presenting their services, portfolio, and brand identity online.",
@@ -67,7 +67,7 @@ const portfolioItems: PortfolioItem[] = [
     type: "Interior Platform",
     category: "Service Platform",
     primaryStack: "Next.js / UI",
-    delivery: "BPJ Vendor",
+    delivery: "Wakelabs",
     year: "2025",
     description:
       "Service platform for an interior design studio, featuring a portfolio gallery, service catalog, and client inquiry system.",
@@ -1388,11 +1388,11 @@ export default function FreelanceSection() {
                 Web <span style={{ color: "rgba(245, 245, 247, 0.55)" }}>Development</span> Portfolio
               </h2>
               <p style={{ color: "rgba(245, 245, 247, 0.65)", fontSize: "0.92rem", marginTop: "0.6rem" }}>
-                Client websites and custom web applications delivered under Bangun Program Jaya.
+                Client websites and custom web applications delivered under Wakelabs.
               </p>
             </div>
 
-            {/* Right Controls + BPJ Vendor Badge */}
+            {/* Right Controls + Wakelabs Studio Badge */}
             <div style={{ display: "flex", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "0.55rem" }}>
                 <motion.button
@@ -1441,8 +1441,18 @@ export default function FreelanceSection() {
                 </motion.button>
               </div>
 
-              {/* BPJ Vendor Badge */}
-              <div
+              {/* Wakelabs Studio Badge */}
+              <motion.a
+                href="https://wakelabs.web.id"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Wakelabs — Web Development Studio (wakelabs.web.id)"
+                whileHover={
+                  canHover
+                    ? { borderColor: "rgba(255, 255, 255, 0.32)", backgroundColor: "#1a1a20" }
+                    : undefined
+                }
+                whileTap={{ scale: 0.98 }}
                 style={{
                   display: "flex",
                   alignItems: "center",
@@ -1452,6 +1462,8 @@ export default function FreelanceSection() {
                   borderRadius: "1rem",
                   padding: "0.6rem 1.1rem",
                   flexShrink: 0,
+                  textDecoration: "none",
+                  transition: "border-color 0.2s ease, background-color 0.2s ease",
                 }}
               >
                 <div
@@ -1465,16 +1477,17 @@ export default function FreelanceSection() {
                   }}
                 >
                   <Image
-                    src="/bpj_logo.png"
-                    alt="Bangun Program Jaya"
+                    src="/wakelabs_logo.svg"
+                    alt="Wakelabs"
                     width={36}
                     height={36}
                     style={{ objectFit: "cover", width: "100%", height: "100%" }}
                   />
                 </div>
                 <div>
-                  <div style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.84rem", lineHeight: 1.2 }}>
-                    Bangun Program Jaya
+                  <div style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.84rem", lineHeight: 1.2, display: "flex", alignItems: "center", gap: "0.35rem" }}>
+                    <span>Wakelabs</span>
+                    <span aria-hidden="true" style={{ fontSize: "0.75rem", color: "rgba(245, 245, 247, 0.55)" }}>↗</span>
                   </div>
                   <div
                     className="font-condensed"
@@ -1487,10 +1500,10 @@ export default function FreelanceSection() {
                       letterSpacing: "0.08em",
                     }}
                   >
-                    Web Development Vendor
+                    Web Development Studio
                   </div>
                 </div>
-              </div>
+              </motion.a>
             </div>
           </div>
         </motion.div>
