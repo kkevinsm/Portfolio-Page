@@ -52,7 +52,7 @@ const portfolioItems: PortfolioItem[] = [
     backGradient:
       "linear-gradient(215deg, #151a36 0%, #0f1328 48%, #0c0f20 78%, #0a0d1a 100%)",
     spineGradient:
-      "linear-gradient(180deg, rgba(226,245,255,0.68) 0%, rgba(162,155,245,0.52) 55%, rgba(186,232,148,0.65) 100%)",
+      "linear-gradient(180deg, #a9d8f5 0%, #8f86f0 55%, #a9dd7c 100%)",
     screenshot: "/images/freelance/skm.webp",
     screenshotAlt: "Safarikaryamaju.id website screenshot",
     status: "Live",
@@ -78,7 +78,7 @@ const portfolioItems: PortfolioItem[] = [
     backGradient:
       "linear-gradient(215deg, #151a36 0%, #0f1328 48%, #0c0f20 78%, #0a0d1a 100%)",
     spineGradient:
-      "linear-gradient(180deg, rgba(255,220,208,0.68) 0%, rgba(190,152,245,0.5) 55%, rgba(154,230,242,0.62) 100%)",
+      "linear-gradient(180deg, #f7b9a3 0%, #a67ff0 55%, #7fd6e8 100%)",
     screenshot: "/images/freelance/rekaruang.webp",
     screenshotAlt: "Rekaruang.space website screenshot",
     status: "Live",
@@ -105,7 +105,7 @@ const portfolioItems: PortfolioItem[] = [
     backGradient:
       "linear-gradient(215deg, #151a36 0%, #0f1328 48%, #0c0f20 78%, #0a0d1a 100%)",
     spineGradient:
-      "linear-gradient(180deg, rgba(255,235,186,0.7) 0%, rgba(212,148,186,0.5) 55%, rgba(176,232,150,0.62) 100%)",
+      "linear-gradient(180deg, #f5cf78 0%, #cc7fae 55%, #9bd97a 100%)",
     screenshot: "/images/freelance/sharp.webp",
     screenshotAlt: "Sharp Electronics production monitoring dashboard screenshot",
     status: "Live",
@@ -131,7 +131,7 @@ const portfolioItems: PortfolioItem[] = [
     backGradient:
       "linear-gradient(215deg, #151a36 0%, #0f1328 48%, #0c0f20 78%, #0a0d1a 100%)",
     spineGradient:
-      "linear-gradient(180deg, rgba(206,248,238,0.7) 0%, rgba(140,185,245,0.5) 55%, rgba(205,238,142,0.64) 100%)",
+      "linear-gradient(180deg, #8fe6cf 0%, #6fa0f0 55%, #c3e070 100%)",
     screenshot: "/images/freelance/eraport.webp",
     screenshotAlt: "E-Raport 2026 academic dashboard screenshot",
     status: "Live",
@@ -157,7 +157,7 @@ const portfolioItems: PortfolioItem[] = [
     backGradient:
       "linear-gradient(215deg, #151a36 0%, #0f1328 48%, #0c0f20 78%, #0a0d1a 100%)",
     spineGradient:
-      "linear-gradient(180deg, rgba(235,214,255,0.72) 0%, rgba(242,226,162,0.54) 55%, rgba(164,234,222,0.65) 100%)",
+      "linear-gradient(180deg, #c9a3f7 0%, #ecd17a 55%, #84dccb 100%)",
     screenshot: "/images/freelance/genmagang.webp",
     screenshotAlt: "GenMagang AI agents suite landing page screenshot",
     status: "Live",
@@ -183,7 +183,7 @@ const portfolioItems: PortfolioItem[] = [
     backGradient:
       "linear-gradient(215deg, #151a36 0%, #0f1328 48%, #0c0f20 78%, #0a0d1a 100%)",
     spineGradient:
-      "linear-gradient(180deg, rgba(252,206,194,0.72) 0%, rgba(176,170,248,0.52) 55%, rgba(206,236,144,0.64) 100%)",
+      "linear-gradient(180deg, #f5a993 0%, #9590f2 55%, #bfe073 100%)",
     screenshot: null,
     screenshotAlt: "RAGMON preview coming soon",
     status: "Open Source",
@@ -209,7 +209,7 @@ const portfolioItems: PortfolioItem[] = [
     backGradient:
       "linear-gradient(215deg, #151a36 0%, #0f1328 48%, #0c0f20 78%, #0a0d1a 100%)",
     spineGradient:
-      "linear-gradient(180deg, rgba(224,248,176,0.7) 0%, rgba(145,204,224,0.52) 55%, rgba(242,188,162,0.62) 100%)",
+      "linear-gradient(180deg, #c7ea7a 0%, #6fbfdf 55%, #eea283 100%)",
     screenshot: null,
     screenshotAlt: "Organization E-Vote platform preview",
     status: "Live",
@@ -235,7 +235,7 @@ const portfolioItems: PortfolioItem[] = [
     backGradient:
       "linear-gradient(215deg, #151a36 0%, #0f1328 48%, #0c0f20 78%, #0a0d1a 100%)",
     spineGradient:
-      "linear-gradient(180deg, rgba(255,228,176,0.72) 0%, rgba(235,168,132,0.52) 55%, rgba(164,232,202,0.64) 100%)",
+      "linear-gradient(180deg, #f7cf82 0%, #e6926a 55%, #85d9b4 100%)",
     screenshot: "/images/freelance/catering-order-app.webp",
     screenshotAlt: "Catering Order App (Pesan Masakan Tante) website screenshot",
     status: "Live",
