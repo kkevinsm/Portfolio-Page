@@ -48,9 +48,9 @@ const portfolioItems: PortfolioItem[] = [
     tags: ["Company Profile", "Responsive", "SEO"],
     accentColor: "#7CE8FF",
     frontGradient:
-      "linear-gradient(145deg, #f3d285 0%, #99b8f7 28%, #544cc9 68%, #6379d8 88%, #a9df9e 100%)",
+      "linear-gradient(145deg, #171c3a 0%, #12162e 38%, #0d1021 72%, #0a0d1a 100%)",
     backGradient:
-      "linear-gradient(215deg, #7485df 0%, #4b43b8 46%, #4c42b6 76%, #667bd8 100%)",
+      "linear-gradient(215deg, #151a36 0%, #0f1328 48%, #0c0f20 78%, #0a0d1a 100%)",
     spineGradient:
       "linear-gradient(180deg, rgba(226,245,255,0.68) 0%, rgba(162,155,245,0.52) 55%, rgba(186,232,148,0.65) 100%)",
     screenshot: "/images/freelance/skm.webp",
@@ -74,9 +74,9 @@ const portfolioItems: PortfolioItem[] = [
     tags: ["Interior Design", "Portfolio Gallery", "Service Catalog"],
     accentColor: "#F49B8B",
     frontGradient:
-      "linear-gradient(145deg, #f5b699 0%, #d48fe6 32%, #5e44bd 70%, #4d67c7 88%, #8ce0db 100%)",
+      "linear-gradient(145deg, #171c3a 0%, #12162e 38%, #0d1021 72%, #0a0d1a 100%)",
     backGradient:
-      "linear-gradient(215deg, #986ed8 0%, #583eb5 48%, #4747a8 78%, #6e8ad8 100%)",
+      "linear-gradient(215deg, #151a36 0%, #0f1328 48%, #0c0f20 78%, #0a0d1a 100%)",
     spineGradient:
       "linear-gradient(180deg, rgba(255,220,208,0.68) 0%, rgba(190,152,245,0.5) 55%, rgba(154,230,242,0.62) 100%)",
     screenshot: "/images/freelance/rekaruang.webp",
@@ -101,9 +101,9 @@ const portfolioItems: PortfolioItem[] = [
     tags: ["Node-RED", ".NET Framework", "Real-time", "PLC", "IIoT"],
     accentColor: "#F7C46C",
     frontGradient:
-      "linear-gradient(145deg, #f7d688 0%, #e89b82 32%, #68429e 70%, #3d52a8 88%, #a6e38f 100%)",
+      "linear-gradient(145deg, #171c3a 0%, #12162e 38%, #0d1021 72%, #0a0d1a 100%)",
     backGradient:
-      "linear-gradient(215deg, #8e61b5 0%, #523b8f 48%, #3c4899 78%, #6482c9 100%)",
+      "linear-gradient(215deg, #151a36 0%, #0f1328 48%, #0c0f20 78%, #0a0d1a 100%)",
     spineGradient:
       "linear-gradient(180deg, rgba(255,235,186,0.7) 0%, rgba(212,148,186,0.5) 55%, rgba(176,232,150,0.62) 100%)",
     screenshot: "/images/freelance/sharp.webp",
@@ -127,9 +127,9 @@ const portfolioItems: PortfolioItem[] = [
     tags: ["Laravel", "Report Card", "Web App", "Academic"],
     accentColor: "#7CE8FF",
     frontGradient:
-      "linear-gradient(145deg, #b8f2dc 0%, #7ec9f5 32%, #4754c4 70%, #614ec2 88%, #d4f08c 100%)",
+      "linear-gradient(145deg, #171c3a 0%, #12162e 38%, #0d1021 72%, #0a0d1a 100%)",
     backGradient:
-      "linear-gradient(215deg, #649be0 0%, #414fb8 48%, #4c42b0 78%, #70a6d4 100%)",
+      "linear-gradient(215deg, #151a36 0%, #0f1328 48%, #0c0f20 78%, #0a0d1a 100%)",
     spineGradient:
       "linear-gradient(180deg, rgba(206,248,238,0.7) 0%, rgba(140,185,245,0.5) 55%, rgba(205,238,142,0.64) 100%)",
     screenshot: "/images/freelance/eraport.webp",
@@ -153,9 +153,9 @@ const portfolioItems: PortfolioItem[] = [
     tags: ["TypeScript", "AI Agents", "GenMonev", "GenNotulis"],
     accentColor: "#A5A1F5",
     frontGradient:
-      "linear-gradient(145deg, #e5c6ff 0%, #f5e299 30%, #5b52cf 70%, #4465c7 88%, #9ae8d8 100%)",
+      "linear-gradient(145deg, #171c3a 0%, #12162e 38%, #0d1021 72%, #0a0d1a 100%)",
     backGradient:
-      "linear-gradient(215deg, #7d6be0 0%, #4e44b8 48%, #3e52ab 78%, #6d9bd6 100%)",
+      "linear-gradient(215deg, #151a36 0%, #0f1328 48%, #0c0f20 78%, #0a0d1a 100%)",
     spineGradient:
       "linear-gradient(180deg, rgba(235,214,255,0.72) 0%, rgba(242,226,162,0.54) 55%, rgba(164,234,222,0.65) 100%)",
     screenshot: "/images/freelance/genmagang.webp",
@@ -179,9 +179,9 @@ const portfolioItems: PortfolioItem[] = [
     tags: ["FastAPI", "Inngest", "Qdrant", "LlamaIndex"],
     accentColor: "#F49B8B",
     frontGradient:
-      "linear-gradient(145deg, #f5b3a2 0%, #a5a1f5 34%, #3d48b5 72%, #5944b5 88%, #cbe889 100%)",
+      "linear-gradient(145deg, #171c3a 0%, #12162e 38%, #0d1021 72%, #0a0d1a 100%)",
     backGradient:
-      "linear-gradient(215deg, #9174d6 0%, #4544ab 48%, #4d3da6 78%, #7794c4 100%)",
+      "linear-gradient(215deg, #151a36 0%, #0f1328 48%, #0c0f20 78%, #0a0d1a 100%)",
     spineGradient:
       "linear-gradient(180deg, rgba(252,206,194,0.72) 0%, rgba(176,170,248,0.52) 55%, rgba(206,236,144,0.64) 100%)",
     screenshot: null,
@@ -205,9 +205,9 @@ const portfolioItems: PortfolioItem[] = [
     tags: ["Laravel", "React", "E-Voting", "Real-time"],
     accentColor: "#CBEF6C",
     frontGradient:
-      "linear-gradient(145deg, #d7f28a 0%, #7ad8cb 32%, #4d50bd 70%, #6b49ba 88%, #f2b499 100%)",
+      "linear-gradient(145deg, #171c3a 0%, #12162e 38%, #0d1021 72%, #0a0d1a 100%)",
     backGradient:
-      "linear-gradient(215deg, #6aa8b8 0%, #494bb0 48%, #5a42ad 78%, #84a89e 100%)",
+      "linear-gradient(215deg, #151a36 0%, #0f1328 48%, #0c0f20 78%, #0a0d1a 100%)",
     spineGradient:
       "linear-gradient(180deg, rgba(224,248,176,0.7) 0%, rgba(145,204,224,0.52) 55%, rgba(242,188,162,0.62) 100%)",
     screenshot: null,
@@ -231,9 +231,9 @@ const portfolioItems: PortfolioItem[] = [
     tags: ["Express", "Supabase", "SSE", "ExcelJS"],
     accentColor: "#F7C46C",
     frontGradient:
-      "linear-gradient(145deg, #f7d08a 0%, #ea9364 32%, #5c46b8 70%, #3e54ad 88%, #9ee6c8 100%)",
+      "linear-gradient(145deg, #171c3a 0%, #12162e 38%, #0d1021 72%, #0a0d1a 100%)",
     backGradient:
-      "linear-gradient(215deg, #c97d5a 0%, #563eb3 48%, #3c4da3 78%, #6d9c98 100%)",
+      "linear-gradient(215deg, #151a36 0%, #0f1328 48%, #0c0f20 78%, #0a0d1a 100%)",
     spineGradient:
       "linear-gradient(180deg, rgba(255,228,176,0.72) 0%, rgba(235,168,132,0.52) 55%, rgba(164,232,202,0.64) 100%)",
     screenshot: "/images/freelance/catering-order-app.webp",
