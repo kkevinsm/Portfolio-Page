@@ -480,8 +480,8 @@ function TradingCard({ item }: { item: PortfolioItem }) {
               borderRadius: "2.85rem 1.1rem 1.1rem 1.1rem",
               background: item.frontGradient,
               boxShadow:
-                "0 24px 48px -14px rgba(0, 0, 0, 0.85), inset 0 1.5px 0 rgba(255, 255, 255, 0.72), inset 1px 0 0 rgba(255, 255, 255, 0.3)",
-              border: "1px solid rgba(255, 255, 255, 0.44)",
+                "0 24px 48px -14px rgba(0, 0, 0, 0.85), inset 0 0.75px 0 rgba(255, 255, 255, 0.36), inset 0.5px 0 0 rgba(255, 255, 255, 0.15)",
+              border: "0.5px solid rgba(255, 255, 255, 0.22)",
               overflow: "hidden",
               display: "grid",
               gridTemplateColumns: "1fr 34px",
@@ -888,8 +888,8 @@ function TradingCard({ item }: { item: PortfolioItem }) {
                 borderRadius: "1.1rem 2.85rem 1.1rem 1.1rem",
                 background: item.backGradient,
                 boxShadow:
-                  "0 24px 48px -14px rgba(0, 0, 0, 0.85), inset 0 1.5px 0 rgba(255, 255, 255, 0.65), inset -1px 0 0 rgba(255, 255, 255, 0.25)",
-                border: "1px solid rgba(255, 255, 255, 0.42)",
+                  "0 24px 48px -14px rgba(0, 0, 0, 0.85), inset 0 0.75px 0 rgba(255, 255, 255, 0.32), inset -0.5px 0 0 rgba(255, 255, 255, 0.12)",
+                border: "0.5px solid rgba(255, 255, 255, 0.21)",
                 overflow: "hidden",
                 display: "grid",
                 gridTemplateColumns: "34px 1fr",
