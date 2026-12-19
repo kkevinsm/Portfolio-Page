@@ -185,11 +185,15 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                     </a>
                     <span style={{ color: "rgba(255,255,255,0.25)" }}>|</span>
                     <a href="https://www.linkedin.com/in/kevinsafrisal/" target="_blank" rel="noreferrer" style={{ color: "#F5F5F7", textDecoration: "none" }}>
-                      linkedin.com/in/kevinsafrisal
+                      linkedin.com/in/kevinsafrisal/
                     </a>
                     <span style={{ color: "rgba(255,255,255,0.25)" }}>|</span>
                     <a href="https://github.com/kkevinsm" target="_blank" rel="noreferrer" style={{ color: "#F5F5F7", textDecoration: "none" }}>
                       github.com/kkevinsm
+                    </a>
+                    <span style={{ color: "rgba(255,255,255,0.25)" }}>|</span>
+                    <a href="https://kevinsafrisal.web.id" target="_blank" rel="noreferrer" style={{ color: "#F5F5F7", textDecoration: "none" }}>
+                      kevinsafrisal.web.id
                     </a>
                   </div>
                   <div style={{ color: "rgba(245, 245, 247, 0.55)", fontSize: "0.8rem", marginTop: "0.4rem" }}>
@@ -222,13 +226,28 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                         <span style={{ color: "rgba(245, 245, 247, 0.58)", fontSize: "0.8rem", fontWeight: 600 }}>Sep 2026 – Present</span>
                       </div>
                       <div style={{ color: "rgba(245, 245, 247, 0.72)", fontStyle: "italic", fontSize: "0.82rem", marginBottom: "0.5rem" }}>
-                        IT Strategy &amp; Architecture (IT Project Manager Intern) - Maganghub by KEMNAKER RI
+                        IT Project Manager Intern - Maganghub by KEMNAKER RI
                       </div>
                       <ul style={{ color: "rgba(245, 245, 247, 0.78)", fontSize: "0.82rem", lineHeight: 1.65, paddingLeft: "1.25rem", margin: 0, display: "flex", flexDirection: "column", gap: "0.35rem" }}>
                         <li>Governed a 241-working-day master schedule and testing plan for 8,904 test cases (10 testers) across BNIdirect Supply Chain apps (FSCM) Release 3 using Jira and Excel critical path models.</li>
                         <li>Coordinated end-to-end SDLC across 4 parallel development streams and 10+ divisions for BNIdirect Supply Chain, verifying GitLab code sign-offs, Delivery Forms (DF), and microservices readiness to accelerate time-to-market by 6 to 11 weeks.</li>
                         <li>Collaborated with developers and QA team to triage production incidents, coordinate query optimization in Pre-Production environments (reducing response latency to &lt;30s), and manage controlled rollback/re-promotion workflows.</li>
                         <li>Aligned technical specifications and validation workflows for REST/SOA API integrations and large-scale database migrations (239,000+ records), resolving 14–15 data discrepancies ahead of year-end change freezes.</li>
+                      </ul>
+                    </div>
+
+                    {/* Freelance Full-Stack Web Developer */}
+                    <div>
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "0.5rem" }}>
+                        <span style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.9rem" }}>
+                          Freelance Full-Stack Web Developer <span style={{ fontWeight: 400, color: "rgba(245,245,247,0.58)" }}>(Remote)</span>
+                        </span>
+                        <span style={{ color: "rgba(245, 245, 247, 0.58)", fontSize: "0.8rem", fontWeight: 600 }}>Aug 2025 – Present</span>
+                      </div>
+                      <ul style={{ color: "rgba(245, 245, 247, 0.78)", fontSize: "0.82rem", lineHeight: 1.65, paddingLeft: "1.25rem", margin: "0.4rem 0 0 0", display: "flex", flexDirection: "column", gap: "0.35rem" }}>
+                        <li>Delivered end-to-end for clients: PRD, Figma prototype, frontend, backend/API, database, deployment.</li>
+                        <li>Built a lot of Company profile website, order-tracking app, Industrial level dashboard, Custom e-commerce site for local perfume brand, E-Raport system for Highschool, Catering order management system, etc.</li>
+                        <li>Built and operate GenMagang (<a href="https://genmagang.web.id" target="_blank" rel="noreferrer" style={{ color: "#F5F5F7", textDecoration: "underline" }}>genmagang.web.id</a>), an AI generator platform for MagangHub participants with real users.</li>
                       </ul>
                     </div>
 
@@ -286,16 +305,6 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                         <li>Executed comprehensive maintenance and system troubleshooting on the ARSY B MARK II&apos;s hull and propulsion mechanisms to ensure maximum operational readiness and reliability.</li>
                         <li>Integrated an advanced vision camera system into the remote-controlled buoy, enhancing real-time monitoring capabilities and enabling more precise navigation control.</li>
                         <li>Engineered and implemented an automated &quot;return-to-home&quot; feature, significantly improving the device&apos;s operational efficiency and ensuring secure recovery protocols.</li>
-                      </ul>
-                    </div>
-
-                    {/* Freelance Full-Stack Web Developer */}
-                    <div>
-                      <div style={{ color: "#F5F5F7", fontWeight: 700, fontSize: "0.9rem", marginBottom: "0.35rem" }}>
-                        Freelance Full-Stack Web Developer <span style={{ fontWeight: 400, color: "rgba(245,245,247,0.58)" }}>(Remote/Surabaya)</span>
-                      </div>
-                      <ul style={{ color: "rgba(245, 245, 247, 0.78)", fontSize: "0.82rem", lineHeight: 1.65, paddingLeft: "1.25rem", margin: 0 }}>
-                        <li><strong style={{ color: "#F5F5F7" }}>Modern Full-Stack Web Development &amp; UI/UX:</strong> Architected, prototyped (Figma), and built responsive full-stack web applications including Company profile, Project management trackers, online voting systems, real-time IoT dashboards, etc. Proficient in utilizing frameworks to create dynamic, functional, and responsive web applications.</li>
                       </ul>
                     </div>
                   </div>
@@ -444,13 +453,16 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                   </div>
                   <ul style={{ color: "rgba(245, 245, 247, 0.8)", fontSize: "0.82rem", lineHeight: 1.7, paddingLeft: "1.25rem", margin: "0 0 0.75rem 0", display: "flex", flexDirection: "column", gap: "0.35rem" }}>
                     <li><strong style={{ color: "#F5F5F7" }}>Programming Languages:</strong> Web Development Frontend/Backend (HTML5, CSS3, JavaScript, TypeScript, PHP, SQL), PLC Programming, Automation/IoT Programming (C, C++, C#), and Python.</li>
-                    <li><strong style={{ color: "#F5F5F7" }}>Database Management:</strong> MySQL, PostgreSQL, Cloudflare R2.</li>
-                    <li><strong style={{ color: "#F5F5F7" }}>Frameworks &amp; Libraries:</strong> Laravel, NextJS, ReactJS, Tailwind CSS, .NET Framework, Node-RED, Socket.IO.</li>
-                    <li><strong style={{ color: "#F5F5F7" }}>Cloud, Deployment &amp; DevOps:</strong> Vercel, Cloudflare Workers, Docker, Git/Gitlab, WebSockets.</li>
-                    <li><strong style={{ color: "#F5F5F7" }}>AI &amp; Machine Learning:</strong> Deep Learning (LSTM Autoencoders), Computer Vision.</li>
+                    <li><strong style={{ color: "#F5F5F7" }}>Databases:</strong> MySQL, PostgreSQL/Supabase, Qdrant (vector DB)</li>
+                    <li><strong style={{ color: "#F5F5F7" }}>Frameworks &amp; Libraries:</strong> Laravel, Next.JS, React.JS, Node.JS, Tailwind CSS, .NET Framework, Socket.IO.</li>
+                    <li><strong style={{ color: "#F5F5F7" }}>Cloud, Deployment &amp; DevOps:</strong> Docker, Git/Gitlab, WebSockets, Vercel, Cloudflare Workers.</li>
+                    <li><strong style={{ color: "#F5F5F7" }}>Machine Learning:</strong> Deep Learning (LSTM Autoencoders), Computer Vision.</li>
+                    <li><strong style={{ color: "#F5F5F7" }}>AI Tools:</strong> Claude Code, Google AI Studio/Gemini, Github Copilot.</li>
+                    <li><strong style={{ color: "#F5F5F7" }}>LLM &amp; RAG:</strong> Claude API, hybrid search (vector + BM25), Inngest, OCR (Tesseract).</li>
                     <li><strong style={{ color: "#F5F5F7" }}>Project &amp; IT Governance:</strong> IT Project Management, SDLC Governance, Critical Path Scheduling, Test Capacity Planning, Risk Mitigation, Cross-Functional Stakeholder Management.</li>
                     <li><strong style={{ color: "#F5F5F7" }}>Project Tools:</strong> Jira, Microsoft Excel (Advanced Tracker Modelling), Microsoft Teams, SharePoint, PVCS, Remedy.</li>
-                    <li><strong style={{ color: "#F5F5F7" }}>Tools:</strong> Autodesk Fusion, Adobe Creative Software, Microsoft Office, Google Workspace, SCADA.</li>
+                    <li><strong style={{ color: "#F5F5F7" }}>Industrial / IoT:</strong> Mitsubishi PLC (MC Protocol), HMI/SCADA, Node-RED.</li>
+                    <li><strong style={{ color: "#F5F5F7" }}>Tools:</strong> Autodesk Fusion, Adobe Creative Software, Microsoft Office, Google Workspace.</li>
                   </ul>
 
                   <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem", color: "rgba(245, 245, 247, 0.8)", fontSize: "0.82rem", lineHeight: 1.65 }}>
