@@ -668,12 +668,6 @@ textarea:focus {
 }
 @media (min-width: 600px) {
   .portfolio-carousel-item {
-    flex: 0 0 calc(50% - 0.5rem) !important;
-    max-width: calc(50% - 0.5rem) !important;
-  }
-}
-@media (min-width: 900px) {
-  .portfolio-carousel-item {
     flex: 0 0 calc(33.333% - 0.67rem) !important;
     max-width: calc(33.333% - 0.67rem) !important;
   }
