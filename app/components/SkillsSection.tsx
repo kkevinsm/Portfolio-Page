@@ -130,14 +130,13 @@ export default function SkillsSection() {
             <motion.div
               key={cat.id}
               id={cat.id}
-              data-snow
-              style={{ borderRadius: "1.35rem" }}
               initial={{ opacity: 0, y: 26 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.7, delay: catIdx * 0.1, ease: [0.22, 1, 0.36, 1] }}
             >
               <TiltCard
+                snow
                 maxTilt={4}
                 glowColor="rgba(255, 255, 255, 0.12)"
                 style={{

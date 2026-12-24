@@ -488,20 +488,18 @@ export default function EducationSection() {
             <motion.div
               key={project.id}
               id={project.id}
-              data-snow
-              style={{ borderRadius: "1.25rem" }}
               initial={{ opacity: 0, y: 26 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.65, delay: idx * 0.09, ease: [0.22, 1, 0.36, 1] }}
             >
               <TiltCard
+                snow
                 glowColor={`${project.accentColor}38`}
                 style={{
                   background: "#14131A",
                   border: "1px solid rgba(255, 255, 255, 0.1)",
                   borderRadius: "1.25rem",
-                  overflow: "hidden",
                   height: "100%",
                   display: "flex",
                   flexDirection: "column",

@@ -276,8 +276,7 @@ function ExperienceCard({ exp, idx }: { exp: (typeof experiences)[0]; idx: numbe
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.7, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
-      data-snow
-      style={{ position: "relative", borderRadius: "1.3rem" }}
+      style={{ position: "relative" }}
     >
       {/* Subtle Aura Rim Glow */}
       <div
@@ -294,6 +293,7 @@ function ExperienceCard({ exp, idx }: { exp: (typeof experiences)[0]; idx: numbe
       />
 
       <TiltCard
+        snow
         maxTilt={4}
         glowColor={`${exp.accentColor}35`}
         style={{
@@ -301,7 +301,6 @@ function ExperienceCard({ exp, idx }: { exp: (typeof experiences)[0]; idx: numbe
           background: "#141418",
           border: `1px solid ${exp.accentBorder}`,
           borderRadius: "1.3rem",
-          overflow: "hidden",
           padding: "1.6rem",
           display: "flex",
           flexDirection: "column",

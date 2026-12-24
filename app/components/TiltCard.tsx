@@ -23,6 +23,8 @@ interface TiltCardProps {
   stiffness?: number;
   damping?: number;
   mass?: number;
+  /** Snow settles on the tilting element itself (Snow.tsx). Not with `overflow: hidden`, which would cut it off. */
+  snow?: boolean;
 }
 
 export default function TiltCard({
@@ -39,6 +41,7 @@ export default function TiltCard({
   stiffness = 180,
   damping = 12,
   mass = 0.5,
+  snow = false,
 }: TiltCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isActive, setIsActive] = useState(false);
@@ -96,6 +99,7 @@ export default function TiltCard({
     >
       <motion.div
         ref={cardRef}
+        data-snow={snow || undefined}
         onPointerEnter={(e) => {
           if (e.pointerType !== "mouse") return;
           setIsActive(true);
