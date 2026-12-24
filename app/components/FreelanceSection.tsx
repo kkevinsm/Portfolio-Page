@@ -1531,6 +1531,7 @@ export default function FreelanceSection() {
             <motion.div
               key={item.uniqueKey}
               id={item.id}
+              data-snow
               initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
@@ -1541,6 +1542,7 @@ export default function FreelanceSection() {
                 maxWidth: "100%",
                 display: "flex",
                 flexDirection: "column",
+                borderRadius: "2.85rem 1.1rem 1.1rem 1.1rem",
               }}
               className="portfolio-carousel-item"
             >

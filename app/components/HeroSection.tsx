@@ -149,6 +149,7 @@ export default function HeroSection() {
             <motion.a
               href="#freelance"
               id="view-projects-btn"
+              data-snow
               whileHover={canHover ? { scale: 1.04, boxShadow: "0 0 26px rgba(255, 255, 255, 0.25)" } : undefined}
               whileTap={{ scale: 0.97 }}
               style={{
@@ -167,6 +168,7 @@ export default function HeroSection() {
             </motion.a>
             <motion.button
               id="download-cv-btn"
+              data-snow
               onClick={() => setIsCvModalOpen(true)}
               whileHover={
                 canHover
@@ -198,6 +200,7 @@ export default function HeroSection() {
             {heroStats.map((item, i) => (
               <motion.div
                 key={item.label}
+                data-snow
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.45 + i * 0.1, duration: 0.65 }}

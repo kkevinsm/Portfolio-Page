@@ -130,6 +130,8 @@ export default function SkillsSection() {
             <motion.div
               key={cat.id}
               id={cat.id}
+              data-snow
+              style={{ borderRadius: "1.35rem" }}
               initial={{ opacity: 0, y: 26 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}

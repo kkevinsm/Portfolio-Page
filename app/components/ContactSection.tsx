@@ -235,6 +235,7 @@ export default function ContactSection() {
             {contactChannels.map((ch) => (
               <motion.a
                 key={ch.id}
+                data-snow
                 href={ch.href}
                 target={ch.external ? "_blank" : undefined}
                 rel={ch.external ? "noopener noreferrer" : undefined}
@@ -357,6 +358,7 @@ export default function ContactSection() {
             />
 
             <motion.div
+              data-snow
               initial={{ opacity: 0, y: 26 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
@@ -500,6 +502,7 @@ export default function ContactSection() {
                     <motion.button
                       type="submit"
                       id="send-message-btn"
+                      data-snow
                       disabled={isSending}
                       whileHover={canHover && !isSending ? { scale: 1.015, boxShadow: "0 0 24px rgba(203, 239, 108, 0.38)" } : undefined}
                       whileTap={!isSending ? { scale: 0.985 } : {}}
@@ -517,7 +520,7 @@ export default function ContactSection() {
                         transition: "all 0.2s",
                       }}
                     >
-                      {isSending ? "Sending message..." : "Send Message"}
+                      <span>{isSending ? "Sending message..." : "Send Message"}</span>
                     </motion.button>
                   </form>
                 )}

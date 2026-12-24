@@ -276,7 +276,8 @@ function ExperienceCard({ exp, idx }: { exp: (typeof experiences)[0]; idx: numbe
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.7, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
-      style={{ position: "relative" }}
+      data-snow
+      style={{ position: "relative", borderRadius: "1.3rem" }}
     >
       {/* Subtle Aura Rim Glow */}
       <div

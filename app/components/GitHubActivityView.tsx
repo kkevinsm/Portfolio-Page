@@ -406,6 +406,7 @@ export default function GitHubActivityView() {
 
         {/* 26-Week Contribution Matrix Heatmap */}
         <motion.div
+          data-snow
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
@@ -537,6 +538,7 @@ export default function GitHubActivityView() {
         >
           {/* Left Panel: Recently Updated Repositories */}
           <div
+            data-snow
             style={{
               background: "#131317",
               border: "1px solid rgba(255, 255, 255, 0.11)",
@@ -677,6 +679,7 @@ export default function GitHubActivityView() {
 
           {/* Right Panel: Recent Public Activity */}
           <div
+            data-snow
             style={{
               background: "#131317",
               border: "1px solid rgba(255, 255, 255, 0.11)",

@@ -8,6 +8,7 @@ import SkillsSection from "./components/SkillsSection";
 import GitHubActivityView from "./components/GitHubActivityView";
 import ContactSection from "./components/ContactSection";
 import Footer from "./components/Footer";
+import Snow from "./components/Snow";
 
 export default function Home() {
   return (
@@ -31,6 +32,7 @@ export default function Home() {
         <GitHubActivityView />
         <ContactSection />
         <Footer />
+        <Snow />
       </main>
     </MotionProvider>
   );
