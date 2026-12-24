@@ -422,7 +422,6 @@ function TradingCard({ item }: { item: PortfolioItem }) {
 
   return (
     <TiltCard
-      snow
       maxTilt={6}
       showGlare={true}
       holographic={true}
@@ -454,6 +453,7 @@ function TradingCard({ item }: { item: PortfolioItem }) {
         }}
       >
         <motion.div
+          data-snow
           animate={{ rotateY: flipped ? 180 : 0 }}
           transition={{ type: "spring", stiffness: 260, damping: 24, mass: 0.85 }}
           style={{
@@ -461,6 +461,8 @@ function TradingCard({ item }: { item: PortfolioItem }) {
             width: "100%",
             height: "100%",
             minHeight: "396px",
+            // the front face's corners, for the snow; rotating mirrors them onto the back face
+            borderRadius: "2.85rem 1.1rem 1.1rem 1.1rem",
             transformStyle: "preserve-3d",
             WebkitTransformStyle: "preserve-3d",
           }}

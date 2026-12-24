@@ -720,10 +720,10 @@ section[id] {
   backface-visibility: hidden;
 }
 
-/* Snow on a tilting card (Snow.tsx) sits just in front of the card faces in 3D, and mirrors when a trading card is flipped. */
+/* Snow on a 3D card (Snow.tsx) sits just in front of the faces; a flipped trading card turns it around, so "in front" is the other way. */
 [data-snow] > canvas {
   transform: translateZ(2px);
 }
-[data-snow]:has(> [aria-pressed="true"]) > canvas {
-  transform: scaleX(-1) translateZ(2px);
+[aria-pressed="true"] > [data-snow] > canvas {
+  transform: translateZ(-2px);
 }
